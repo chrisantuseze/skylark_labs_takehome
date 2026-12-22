@@ -5,10 +5,10 @@
 palm:
   site: "{side}_palm: centroid of the finger-root link origins, wrist_yaw_link axes (both hands)"
   axes: {x: finger direction, y: depth below the palm (grasp approach), z: lateral}
-  grasp_depth_m: {dex3: 0.085, revo2: 0.055}   # aperture-grasp depth below the palm (configs/grasp_postures.json)
-  virtual_palm_offset_m:                       # Revo2 palm = virtual Dex3 palm + R_palm @ [0, offset, 0]
+  grasp_depth_m: {dex3: 0.085, revo2: 0.075}   # aperture-grasp (pinch centre) depth below the palm (configs/grasp_postures.json)
+  virtual_palm_offset_m:                       # Revo2 palm = virtual Dex3 palm + R_palm @ [0, +-offset, 0] (left palm frame mirrored)
     naive: 0.0
-    opt: 0.03                                  # = 0.085 - 0.055: keeps the grasp frame (object inside the shorter fingers)
+    opt_and_chain: 0.01                        # = 0.085 - 0.075, the difference of the grasp depths (keeps the grasp frame)
 
 fingertips:                                    # source tip -> target tip (palm-frame positions)
   thumb: thumb
@@ -25,6 +25,9 @@ joints:
     middle_proximal: [middle_0, middle_1]
     ring_proximal: [middle_0, middle_1]
     pinky_proximal: [middle_0, middle_1]
+  chain:
+    method: "grasp synergy: project the Dex3 command onto the Dex3 aperture chain (progress k in links, squeeze past the end in rad); Revo2 command = Revo2 chain posture at k (+ the same squeeze)"
+    chains: "configs/grasp_postures.json 'aperture' (8 cm -> 0.5 cm thumb-finger aperture); Revo2 chain has the thumb metacarpal fully rotated (opposition)"
   opt:
     method: "least squares over the 6 Revo2 actuators (coupled distal joints via equality constraints)"
     residuals: "2x thumb, 1x index, 1x middle fingertip position; thumb->index and thumb->middle vectors (weight 1); ring/pinky term (weight 0.3)"
@@ -37,7 +40,8 @@ contacts:                                      # Dex3 tip touch sensor <- Revo2 
   middle: max(middle, ring, pinky)
 
 observations_inverse_map:
-  hand_q: "naive: inverse linear map; opt: Dex3 configuration whose fingertips (least squares) match the measured Revo2 fingertips shifted by the palm offset"
+  hand_q: "naive: inverse linear map; opt: Dex3 configuration whose fingertips (least squares) match the measured Revo2 fingertips shifted by the palm offset; chain: inverse chain map (Revo2 progress -> Dex3 chain posture)"
+  hand_q_contact_aware: "chain option: while the Revo2 hand holds the object, report the closed Dex3 posture (chain end), the grasp-completion cue the source policy learned on Dex3"
   tips_in_palm: "Dex3 forward kinematics of the inverse-mapped configuration"
   palm_pos / target_dpos / obj_in_palm: "re-expressed for the virtual Dex3 palm"
   unchanged: [arm_q, arm_qd, palm_rot, target_drot, object state, target, handover point, flags, object extents, phase, phase clock]

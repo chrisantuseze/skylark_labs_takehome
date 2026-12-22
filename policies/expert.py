@@ -41,15 +41,15 @@ class ExpertParams:
     handover_jitter: tuple = (0.0, 0.0, 0.0)
 
     @classmethod
-    def for_object(cls, obj: str) -> "ExpertParams":
+    def for_object(cls, obj: str, hand: str = "dex3") -> "ExpertParams":
         """Nominal per-object grasp parameters (privileged: the expert knows the object)."""
-        dx, ddz, sq = OBJ_GRASP.get(obj, OBJ_GRASP["_default"])["nominal"]
+        dx, ddz, sq = _grasp_table(hand, obj)["nominal"]
         return cls(dx=dx, ddz=ddz, squeeze=sq)
 
     @classmethod
-    def sample(cls, rng: np.random.Generator, obj: str = "_default") -> "ExpertParams":
+    def sample(cls, rng: np.random.Generator, obj: str = "_default", hand: str = "dex3") -> "ExpertParams":
         """Demonstration diversity: jitter around the object's nominal grasp, random speeds."""
-        g = OBJ_GRASP.get(obj, OBJ_GRASP["_default"])
+        g = _grasp_table(hand, obj)
         dx, ddz, sq = g["nominal"]
         jx, jz, js = g["jitter"]
         return cls(dx=dx + rng.uniform(-jx, jx), ddz=ddz + rng.uniform(-jz, jz),
@@ -72,6 +72,16 @@ OBJ_GRASP = {
     "thick_rod": dict(nominal=(0.005, -0.02, 0.35), jitter=(0.002, 0.002, 0.1)),
     "_default":  dict(nominal=(0.005, -0.015, 0.35), jitter=(0.002, 0.002, 0.1)),
 }
+
+
+# Revo2 (reference controller only; never used to train the Revo2 policy's base): one setting for
+# all objects from a sweep with the opposition aperture chain (32 episodes per setting; 84% at the
+# best setting vs 0% with the Dex3 settings).
+HAND_GRASP = {"revo2": dict(nominal=(0.0, -0.02, 0.5), jitter=(0.003, 0.004, 0.1))}
+
+
+def _grasp_table(hand: str, obj: str) -> dict:
+    return HAND_GRASP.get(hand) or OBJ_GRASP.get(obj, OBJ_GRASP["_default"])
 
 
 def rot_z(a: float) -> np.ndarray:
@@ -107,8 +117,8 @@ class HandoverExpert:
     def reset(self):
         env = self.env
         if self.fixed is None:
-            self.p = (ExpertParams.sample(self.rng, env.obj) if self.rng is not None
-                      else ExpertParams.for_object(env.obj))
+            self.p = (ExpertParams.sample(self.rng, env.obj, env.hand) if self.rng is not None
+                      else ExpertParams.for_object(env.obj, env.hand))
         self.stage = {"right": "approach", "left": "wait"}
         self.t_stage = {"right": 0, "left": 0}
         self.retries = {"right": 0, "left": 0}

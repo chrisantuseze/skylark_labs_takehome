@@ -35,7 +35,13 @@ sys.path.insert(0, str(ROOT))
 from envs.handover import HandoverEnv  # noqa: E402
 
 MIRROR = np.diag([1.0, -1.0, 1.0])     # right palm frame -> left palm frame
-APERTURE_DEPTH = {"dex3": 0.085, "revo2": 0.055}
+APERTURE_DEPTH = {"dex3": 0.085, "revo2": 0.075}
+# Revo2 (Dec 22): the first search used 0.055 and all four fingers, warm-started from one random
+# start; it converged to a thumb 9 cm lateral to the fingers (no opposition; Stage B 'chain'
+# could not lift). Revo2 now uses index+middle for the aperture (ring/pinky follow the middle),
+# a stronger lateral-centring weight and a second start with the thumb metacarpal fully rotated,
+# which opposes the thumb under the palm. The pinch is diagonal (thumb tip ~9 cm, fingertips ~6 cm
+# below the palm); 0.075 is the depth of the pinch centre.
 APERTURES = [0.08, 0.07, 0.06, 0.05, 0.04, 0.03, 0.02, 0.01, 0.005]
 MIRROR_SIGN = {"dex3": np.array([1, -1, -1, -1, -1, -1, -1.0]), "revo2": np.ones(6)}
 
@@ -105,13 +111,19 @@ def search(hand: str, seed: int = 0) -> dict:
     fi = list(range(1, R.tips(Q[0]).shape[0]))
     opp = [1, 2]                                   # thumb opposes index and middle
 
+    revo2 = hand == "revo2"
+    if revo2:
+        fi = [1, 2]
+
     def ap_cost(a):
         def c(q):
             t = R.tips(q)
             f = t[fi][:, :2]
             cost = np.abs(f[:, 0] - (xc + a / 2)).sum() + np.abs(f[:, 1] - D).sum()
             cost += 2 * (abs(t[0][0] - (xc - a / 2)) + abs(t[0][1] - D))
-            cost += 0.5 * abs(t[0][2] - t[opp][:, 2].mean())       # thumb laterally centred
+            cost += (2.0 if revo2 else 0.5) * abs(t[0][2] - t[opp][:, 2].mean())   # thumb laterally centred
+            if revo2:                                              # ring/pinky flex like the middle finger
+                cost += 0.2 * (abs(q[4] - q[3]) + abs(q[5] - q[3]))
             return cost
         return c
     chain, q_prev = [], None
@@ -123,6 +135,11 @@ def search(hand: str, seed: int = 0) -> dict:
         else:
             q0 = q_prev
         q, val = R.refine(cost, q0, rng, iters=4000, sigma=0.03 if q_prev is not None else 0.05)
+        if revo2:                                                  # second start: thumb fully opposed
+            q1 = q0.copy(); q1[0] = R.range[0, 1]
+            q1, v1 = R.refine(cost, q1, rng, iters=4000, sigma=0.03 if q_prev is not None else 0.05)
+            if v1 < val:
+                q, val = q1, v1
         t = R.tips(q)
         chain.append(dict(aperture=a, q=q.round(4).tolist(), cost=float(val),
                           thumb=t[0].round(4).tolist(), fingers=t[fi].mean(0).round(4).tolist()))

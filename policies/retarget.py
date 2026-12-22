@@ -2,10 +2,10 @@
 
 Correspondence (configs/correspondence.yaml, report table):
   wrist/palm  Both palm sites share one convention (centroid of the finger-root links, wrist_yaw
-              frame axes: x = finger direction, y = depth below the palm). 'opt' modes also
+              frame axes: x = finger direction, y = depth below the palm). 'opt' and 'chain' also
               preserve the *grasp frame*: the source policy controls a virtual Dex3 palm placed
-              `depth_offset` above the Revo2 palm (Dex3 aperture grasps happen 8.5 cm below the
-              palm, Revo2's at 5.5 cm), so the object ends up inside the shorter Revo2 fingers.
+              `depth_offset` above the Revo2 palm, the difference of the two hands' aperture-grasp
+              depths (configs/grasp_postures.json: Dex3 8.5 cm, Revo2 7.5 cm -> 1 cm).
   fingertips  Dex3 thumb/index/middle -> Revo2 thumb/index/middle. Ring and pinky have no
               counterpart: 'follow' (track the middle finger's flexion) or 'tuck' (stay open).
   joints      naive: name/normalised-range linear map, per joint.
@@ -106,16 +106,23 @@ def chain_point(chain: list[np.ndarray], k: float, sq: float = 0.0) -> np.ndarra
 
 
 class Retargeter:
-    def __init__(self, env_tgt: HandoverEnv, mode: str = "opt", rp: str = "follow", depth_offset: float | None = None):
+    def __init__(self, env_tgt: HandoverEnv, mode: str = "opt", rp: str = "follow", depth_offset: float | None = None,
+                 contact_aware: bool = False):
         assert env_tgt.hand == "revo2"
         self.env = env_tgt
         self.src_env = HandoverEnv("dex3")          # kinematics + observation layout of the source robot
         self.kt, self.ks = HandKin(env_tgt), HandKin(self.src_env)
         self.mode, self.rp = mode, rp
-        if depth_offset is None:
-            depth_offset = 0.0 if mode == "naive" else 0.03
+        # contact-aware inverse map (chain): while the Revo2 hand holds the object, the source policy
+        # is shown a closed Dex3 hand. Dex3 fingers reach the chain end on the bar (measured progress
+        # 7.8-8.0 of 8) and the policy learned to squeeze and lift on that cue; Revo2 fingers stall on
+        # the bar at about 6, so a pure joint-state map never shows the cue and the policy keeps closing.
+        self.contact_aware = contact_aware
         import json, pathlib
         post = json.loads((pathlib.Path(__file__).resolve().parents[1] / "configs" / "grasp_postures.json").read_text())
+        if depth_offset is None:      # grasp-frame correspondence: difference of the aperture-grasp depths
+            depth_offset = 0.0 if mode == "naive" else \
+                post["dex3"]["right"]["aperture"]["depth"] - post["revo2"]["right"]["aperture"]["depth"]
         self.chain = {h: {s: [np.array(c["q"]) for c in post[h][s]["aperture"]["chain"]] for s in SIDES}
                       for h in ("dex3", "revo2")}
         # virtual Dex3 palm -> Revo2 palm offset, in each palm frame (the left palm frame is mirrored:
@@ -179,6 +186,8 @@ class Retargeter:
         """Measured Revo2 hand joints -> the Dex3 hand configuration shown to the source policy."""
         if self.mode == "chain":
             k, sq = chain_project(self.chain["revo2"][s], q_tgt)
+            if self.contact_aware and self.env.holding(s):
+                k = len(self.chain["dex3"][s]) - 1
             return np.clip(chain_point(self.chain["dex3"][s], k, sq), self.ks.lo[s], self.ks.hi[s])
         if self.mode == "naive":
             u = self.kt.norm(s, q_tgt)
@@ -248,14 +257,14 @@ class Retargeter:
 class RetargetAgent:
     """Stage B: frozen Dex3 source policy + retargeting layer, no fine-tuning."""
 
-    def __init__(self, hand, ckpt, mode="opt", rp="follow", depth_offset=None, **kw):
+    def __init__(self, hand, ckpt, mode="opt", rp="follow", depth_offset=None, contact_aware=False, **kw):
         import torch
         from policies.mlp import MLPPolicy
         torch.set_num_threads(1)
         assert hand == "revo2"
         self.pol = MLPPolicy.load(ckpt)
         assert self.pol.meta["hand"] == "dex3"
-        self.kw = dict(mode=mode, rp=rp, depth_offset=depth_offset)
+        self.kw = dict(mode=mode, rp=rp, depth_offset=depth_offset, contact_aware=contact_aware)
         self.rt = None
 
     def reset(self, env):
