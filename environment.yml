@@ -1,0 +1,24 @@
+name: skylark
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - ffmpeg
+  - pip:
+      - mujoco==4.2.0
+      - numpy<2.3
+      - scipy
+      - gymnasium>=1.0
+      - torch==2.6.0
+      - stable-baselines3==2.7.1
+      - mink
+      - dex-retargeting
+      - imageio[ffmpeg]
+      - matplotlib
+      - pandas
+      - pyyaml
+      - tqdm
+      - pytest
+      - huggingface_hub
+      - pyarrow

@@ -1,0 +1,13 @@
+# confidential assignment brief - do not publish
+*.pdf
+third_party/
+checkpoints/*.pt
+results/videos/*.mp4
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+wandb/
+runs/
+condaenv.*.requirements.txt
+MUJOCO_LOG.TXT
+assets/build/

@@ -1,0 +1,22 @@
+# G1_29DoF: Dex3-1 → BrainCo Revo2 Touch hand retargeting and simulation fine-tuning
+
+**Assigned task:** Skylark Labs Robotics take-home, **Assignment 1**: manipulation embodiment transfer
+(bimanual object handover) from Unitree Dex3-1 hands to BrainCo Revo2 Touch hands on a fixed-base
+Unitree G1_29DoF, in MuJoCo.
+
+> Work in progress. See `PLAN.md` for the execution plan and `THIRD_PARTY.md` for provenance.
+
+## Quickstart
+```bash
+make setup && conda activate skylark
+make assets test spec render
+```
+
+## Status
+- [x] Official G1+Dex3 and G1+Revo2 models built and validated (`tests/test_assets.py`)
+- [x] Hand spec table (1.1): `results/hand_spec.md`
+- [ ] Handover environment
+- [ ] Stage 0 / A: Dex3 source policy
+- [ ] Stage B: retargeting only
+- [ ] Stage C: retargeting + fine-tuning
+- [ ] Evaluation, videos, report
