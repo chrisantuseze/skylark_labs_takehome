@@ -1,5 +1,7 @@
 # Model card: `dex3_source_v1`
 
+> **Superseded by `dex3_source_v2`** (DEVIATIONS.md L12–L13). Kept for the record; it expects the old 136-D observation and does not run in the current environment.
+
 Frozen Stage 0 / Stage A source policy (see DEVIATIONS.md D1: no public Dex3 bimanual checkpoint exists, so it was built and released here, recruiter-approved).
 
 | Field | Value |

@@ -1,0 +1,97 @@
+{
+ "name": "dex3_source_v2",
+ "embodiment": "Unitree G1_29DoF (fixed base) + dex3",
+ "hand": "dex3",
+ "obs_dim": 137,
+ "act_dim": 26,
+ "control_hz": 50,
+ "action_layout": {
+  "per_side": [
+   "dpos(3) x MAX_DPOS",
+   "drot(3) x MAX_DROT",
+   "hand targets(7) in [-1,1]"
+  ],
+  "sides": [
+   "right",
+   "left"
+  ]
+ },
+ "task": "bimanual handover: right hand picks bar from stand, hands over to left, left places on target stand",
+ "train_config": {
+  "objects": [
+   "bar",
+   "plank",
+   "rod",
+   "thick_rod"
+  ],
+  "obj_xy_noise": 0.05,
+  "obj_yaw_range": [
+   -0.52,
+   0.52
+  ],
+  "target_noise": 0.04,
+  "mass_scale": [
+   0.5,
+   2.0
+  ],
+  "friction": [
+   0.6,
+   1.2
+  ],
+  "actuator_gain_scale": [
+   0.8,
+   1.2
+  ],
+  "size_scale": [
+   0.85,
+   1.15
+  ],
+  "length_scale": [
+   0.92,
+   1.08
+  ]
+ },
+ "method": "BC on DART-noised expert demonstrations (policies/expert.py); DAgger rounds 1-3 trained and evaluated but not selected (they degrade, see DEVIATIONS.md L12)",
+ "rounds": 3,
+ "selected_round": 0,
+ "n_expert_episodes": 1000,
+ "n_dagger_episodes_per_round": 500,
+ "dagger_mix": "switch",
+ "warm_start": true,
+ "bc_seed": 0,
+ "dart_noise": [
+  0.0,
+  0.03,
+  0.06,
+  0.1
+ ],
+ "samples": 321147,
+ "data_sha256": "c8d5674129e9a090dbbcd4dc12042a5bff9b746760b81216f352e8d96ba0ebc2",
+ "history": [
+  {
+   "round": 0,
+   "samples": 321147,
+   "student_success": 0.87
+  },
+  {
+   "round": 1,
+   "samples": 485312,
+   "student_success": 0.44
+  },
+  {
+   "round": 2,
+   "samples": 657747,
+   "student_success": 0.12666666666666668
+  },
+  {
+   "round": 3,
+   "samples": 872201,
+   "student_success": 0.15666666666666668
+  }
+ ],
+ "selection": "best of rounds 0-3 by student success on 300 training-distribution episodes (seeds 900000+, disjoint from the evaluation-matrix seeds)",
+ "git_commit": "206e38a4afce72b42c42a7e438781712155d33f8 + working-tree changes (size randomisation, phase clock, expert label fix), released in the commit that adds this checkpoint",
+ "frozen": true,
+ "sha256": "6f93c36764804794eadb72661e7a353d963a3e0290140c55b7c9ded701162e47",
+ "trained_as": "dex3_source_v3b (train_source.py --mix switch --warm-start); round 0 = BC+DART"
+}

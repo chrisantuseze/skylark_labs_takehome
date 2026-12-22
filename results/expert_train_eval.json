@@ -1,39 +1,42 @@
 {
  "summary": {
   "n": 240,
-  "success": 0.8958333333333334,
+  "success": 0.8583333333333333,
   "bar": {
    "n": 50,
-   "success": 0.88,
+   "success": 0.94,
    "failures": {
-    "release_R/drop": 4,
+    "place/drop": 1,
     "lift/drop": 1,
-    "place": 1
+    "release_R/drop": 1
    }
   },
   "plank": {
    "n": 57,
-   "success": 0.9824561403508771,
+   "success": 0.9473684210526315,
    "failures": {
-    "release_R/drop": 1
+    "lift": 1,
+    "release_R/drop": 2
    }
   },
   "rod": {
    "n": 69,
-   "success": 0.927536231884058,
+   "success": 0.855072463768116,
    "failures": {
-    "release_R/drop": 3,
-    "lift/drop": 2
+    "both_hold/drop": 1,
+    "lift/drop": 3,
+    "place/drop": 1,
+    "release_R/drop": 5
    }
   },
   "thick_rod": {
    "n": 64,
-   "success": 0.796875,
+   "success": 0.71875,
    "failures": {
-    "release_R/drop": 9,
+    "release_R/drop": 10,
+    "lift/drop": 5,
     "grasp_R/drop": 1,
-    "place/drop": 2,
-    "lift/drop": 1
+    "place": 2
    }
   }
  },
@@ -43,7 +46,7 @@
    "obj": "thick_rod",
    "success": true,
    "phase": "done",
-   "t": 7.12,
+   "t": 6.74,
    "drop": null,
    "retries": {
     "right": 0,
@@ -51,7 +54,7 @@
    },
    "stage": {
     "right": "retreat",
-    "left": "lower"
+    "left": "release"
    }
   },
   {
@@ -59,7 +62,7 @@
    "obj": "plank",
    "success": true,
    "phase": "done",
-   "t": 6.24,
+   "t": 6.12,
    "drop": null,
    "retries": {
     "right": 0,
@@ -73,33 +76,33 @@
   {
    "seed": 2,
    "obj": "thick_rod",
-   "success": false,
-   "phase": "release_R",
-   "t": 6.72,
-   "drop": "release_R",
+   "success": true,
+   "phase": "done",
+   "t": 7.28,
+   "drop": null,
    "retries": {
     "right": 0,
     "left": 0
    },
    "stage": {
     "right": "retreat",
-    "left": "carry"
+    "left": "retreat"
    }
   },
   {
    "seed": 3,
    "obj": "thick_rod",
-   "success": false,
-   "phase": "release_R",
-   "t": 6.0,
-   "drop": "release_R",
+   "success": true,
+   "phase": "done",
+   "t": 6.5200000000000005,
+   "drop": null,
    "retries": {
     "right": 0,
     "left": 0
    },
    "stage": {
     "right": "retreat",
-    "left": "carry"
+    "left": "release"
    }
   },
   {
@@ -107,7 +110,7 @@
    "obj": "rod",
    "success": true,
    "phase": "done",
-   "t": 6.94,
+   "t": 8.9,
    "drop": null,
    "retries": {
     "right": 0,
@@ -121,17 +124,17 @@
   {
    "seed": 5,
    "obj": "rod",
-   "success": true,
-   "phase": "done",
-   "t": 6.48,
-   "drop": null,
+   "success": false,
+   "phase": "both_hold",
+   "t": 5.78,
+   "drop": "both_hold",
    "retries": {
     "right": 0,
     "left": 0
    },
    "stage": {
-    "right": "retreat",
-    "left": "release"
+    "right": "hold",
+    "left": "close"
    }
   },
   {
@@ -139,7 +142,7 @@
    "obj": "plank",
    "success": true,
    "phase": "done",
-   "t": 6.26,
+   "t": 5.72,
    "drop": null,
    "retries": {
     "right": 0,
@@ -154,16 +157,16 @@
    "seed": 7,
    "obj": "thick_rod",
    "success": false,
-   "phase": "grasp_R",
-   "t": 4.4,
-   "drop": "grasp_R",
+   "phase": "release_R",
+   "t": 4.72,
+   "drop": "release_R",
    "retries": {
-    "right": 1,
+    "right": 0,
     "left": 0
    },
    "stage": {
-    "right": "approach",
-    "left": "wait"
+    "right": "retreat",
+    "left": "carry"
    }
   },
   {
@@ -171,39 +174,7 @@
    "obj": "rod",
    "success": true,
    "phase": "done",
-   "t": 6.32,
-   "drop": null,
-   "retries": {
-    "right": 0,
-    "left": 0
-   },
-   "stage": {
-    "right": "retreat",
-    "left": "release"
-   }
-  },
-  {
-   "seed": 9,
-   "obj": "plank",
-   "success": true,
-   "phase": "done",
-   "t": 7.38,
-   "drop": null,
-   "retries": {
-    "right": 0,
-    "left": 0
-   },
-   "stage": {
-    "right": "retreat",
-    "left": "release"
-   }
-  },
-  {
-   "seed": 10,
-   "obj": "thick_rod",
-   "success": true,
-   "phase": "done",
-   "t": 8.02,
+   "t": 6.5200000000000005,
    "drop": null,
    "retries": {
     "right": 0,
@@ -215,11 +186,43 @@
    }
   },
   {
+   "seed": 9,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 7.1000000000000005,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "lower"
+   }
+  },
+  {
+   "seed": 10,
+   "obj": "thick_rod",
+   "success": false,
+   "phase": "release_R",
+   "t": 6.5600000000000005,
+   "drop": "release_R",
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "carry"
+   }
+  },
+  {
    "seed": 11,
    "obj": "bar",
    "success": true,
    "phase": "done",
-   "t": 7.1000000000000005,
+   "t": 6.68,
    "drop": null,
    "retries": {
     "right": 0,
@@ -233,17 +236,17 @@
   {
    "seed": 12,
    "obj": "rod",
-   "success": true,
-   "phase": "done",
-   "t": 11.24,
-   "drop": null,
+   "success": false,
+   "phase": "lift",
+   "t": 5.36,
+   "drop": "lift",
    "retries": {
     "right": 0,
     "left": 0
    },
    "stage": {
-    "right": "retreat",
-    "left": "retreat"
+    "right": "hold",
+    "left": "close"
    }
   },
   {
@@ -251,7 +254,7 @@
    "obj": "thick_rod",
    "success": true,
    "phase": "done",
-   "t": 7.3,
+   "t": 7.72,
    "drop": null,
    "retries": {
     "right": 0,
@@ -267,7 +270,7 @@
    "obj": "bar",
    "success": true,
    "phase": "done",
-   "t": 6.140000000000001,
+   "t": 5.98,
    "drop": null,
    "retries": {
     "right": 0,
@@ -283,7 +286,7 @@
    "obj": "thick_rod",
    "success": true,
    "phase": "done",
-   "t": 6.86,
+   "t": 7.34,
    "drop": null,
    "retries": {
     "right": 0,
@@ -291,7 +294,7 @@
    },
    "stage": {
     "right": "retreat",
-    "left": "release"
+    "left": "retreat"
    }
   },
   {
@@ -299,23 +302,7 @@
    "obj": "rod",
    "success": true,
    "phase": "done",
-   "t": 8.14,
-   "drop": null,
-   "retries": {
-    "right": 0,
-    "left": 0
-   },
-   "stage": {
-    "right": "retreat",
-    "left": "retreat"
-   }
-  },
-  {
-   "seed": 17,
-   "obj": "rod",
-   "success": true,
-   "phase": "done",
-   "t": 6.86,
+   "t": 6.34,
    "drop": null,
    "retries": {
     "right": 0,
@@ -327,11 +314,11 @@
    }
   },
   {
-   "seed": 18,
-   "obj": "thick_rod",
+   "seed": 17,
+   "obj": "rod",
    "success": true,
    "phase": "done",
-   "t": 7.92,
+   "t": 6.96,
    "drop": null,
    "retries": {
     "right": 0,
@@ -343,11 +330,27 @@
    }
   },
   {
+   "seed": 18,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.16,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
    "seed": 19,
    "obj": "rod",
    "success": true,
    "phase": "done",
-   "t": 5.82,
+   "t": 5.88,
    "drop": null,
    "retries": {
     "right": 0,
@@ -363,7 +366,7 @@
    "obj": "thick_rod",
    "success": true,
    "phase": "done",
-   "t": 7.74,
+   "t": 7.0,
    "drop": null,
    "retries": {
     "right": 0,
@@ -371,7 +374,7 @@
    },
    "stage": {
     "right": "retreat",
-    "left": "retreat"
+    "left": "release"
    }
   },
   {
@@ -379,7 +382,7 @@
    "obj": "plank",
    "success": true,
    "phase": "done",
-   "t": 5.82,
+   "t": 5.9,
    "drop": null,
    "retries": {
     "right": 0,
@@ -395,7 +398,7 @@
    "obj": "thick_rod",
    "success": true,
    "phase": "done",
-   "t": 6.08,
+   "t": 5.9,
    "drop": null,
    "retries": {
     "right": 0,
@@ -411,7 +414,7 @@
    "obj": "bar",
    "success": true,
    "phase": "done",
-   "t": 6.8,
+   "t": 6.4,
    "drop": null,
    "retries": {
     "right": 0,
@@ -427,7 +430,7 @@
    "obj": "plank",
    "success": true,
    "phase": "done",
-   "t": 6.640000000000001,
+   "t": 6.94,
    "drop": null,
    "retries": {
     "right": 0,
@@ -443,7 +446,7 @@
    "obj": "rod",
    "success": true,
    "phase": "done",
-   "t": 5.94,
+   "t": 6.86,
    "drop": null,
    "retries": {
     "right": 0,
@@ -459,7 +462,7 @@
    "obj": "thick_rod",
    "success": true,
    "phase": "done",
-   "t": 7.42,
+   "t": 7.0600000000000005,
    "drop": null,
    "retries": {
     "right": 0,
@@ -475,7 +478,7 @@
    "obj": "bar",
    "success": true,
    "phase": "done",
-   "t": 5.98,
+   "t": 5.28,
    "drop": null,
    "retries": {
     "right": 0,
@@ -483,7 +486,7 @@
    },
    "stage": {
     "right": "retreat",
-    "left": "release"
+    "left": "lower"
    }
   },
   {
@@ -491,7 +494,7 @@
    "obj": "rod",
    "success": true,
    "phase": "done",
-   "t": 6.32,
+   "t": 6.12,
    "drop": null,
    "retries": {
     "right": 0,
@@ -507,7 +510,7 @@
    "obj": "thick_rod",
    "success": true,
    "phase": "done",
-   "t": 6.54,
+   "t": 7.46,
    "drop": null,
    "retries": {
     "right": 0,
@@ -521,17 +524,17 @@
   {
    "seed": 30,
    "obj": "bar",
-   "success": false,
-   "phase": "release_R",
-   "t": 6.74,
-   "drop": "release_R",
+   "success": true,
+   "phase": "done",
+   "t": 6.86,
+   "drop": null,
    "retries": {
     "right": 0,
     "left": 0
    },
    "stage": {
     "right": "retreat",
-    "left": "carry"
+    "left": "release"
    }
   },
   {
@@ -539,7 +542,7 @@
    "obj": "rod",
    "success": true,
    "phase": "done",
-   "t": 6.5600000000000005,
+   "t": 6.28,
    "drop": null,
    "retries": {
     "right": 0,
@@ -555,7 +558,7 @@
    "obj": "thick_rod",
    "success": false,
    "phase": "release_R",
-   "t": 7.18,
+   "t": 7.0600000000000005,
    "drop": "release_R",
    "retries": {
     "right": 0,
@@ -571,7 +574,7 @@
    "obj": "thick_rod",
    "success": true,
    "phase": "done",
-   "t": 5.9,
+   "t": 5.5,
    "drop": null,
    "retries": {
     "right": 0,
@@ -579,7 +582,7 @@
    },
    "stage": {
     "right": "retreat",
-    "left": "release"
+    "left": "lower"
    }
   },
   {
@@ -587,7 +590,7 @@
    "obj": "bar",
    "success": true,
    "phase": "done",
-   "t": 7.28,
+   "t": 7.0600000000000005,
    "drop": null,
    "retries": {
     "right": 0,
@@ -603,7 +606,7 @@
    "obj": "bar",
    "success": true,
    "phase": "done",
-   "t": 6.46,
+   "t": 6.78,
    "drop": null,
    "retries": {
     "right": 0,
@@ -619,7 +622,7 @@
    "obj": "plank",
    "success": true,
    "phase": "done",
-   "t": 5.92,
+   "t": 6.48,
    "drop": null,
    "retries": {
     "right": 0,
@@ -627,7 +630,7 @@
    },
    "stage": {
     "right": "retreat",
-    "left": "release"
+    "left": "lower"
    }
   },
   {
@@ -649,17 +652,17 @@
   {
    "seed": 38,
    "obj": "bar",
-   "success": false,
-   "phase": "lift",
-   "t": 4.68,
-   "drop": "lift",
+   "success": true,
+   "phase": "done",
+   "t": 6.7,
+   "drop": null,
    "retries": {
     "right": 0,
     "left": 0
    },
    "stage": {
-    "right": "lift",
-    "left": "wait"
+    "right": "retreat",
+    "left": "release"
    }
   },
   {
@@ -667,7 +670,7 @@
    "obj": "thick_rod",
    "success": true,
    "phase": "done",
-   "t": 6.76,
+   "t": 6.4,
    "drop": null,
    "retries": {
     "right": 0,
@@ -683,7 +686,7 @@
    "obj": "rod",
    "success": true,
    "phase": "done",
-   "t": 5.86,
+   "t": 5.4,
    "drop": null,
    "retries": {
     "right": 0,
@@ -691,7 +694,7 @@
    },
    "stage": {
     "right": "retreat",
-    "left": "release"
+    "left": "lower"
    }
   },
   {
@@ -699,7 +702,7 @@
    "obj": "rod",
    "success": true,
    "phase": "done",
-   "t": 8.700000000000001,
+   "t": 8.1,
    "drop": null,
    "retries": {
     "right": 0,
@@ -715,7 +718,7 @@
    "obj": "bar",
    "success": true,
    "phase": "done",
-   "t": 6.5600000000000005,
+   "t": 6.8,
    "drop": null,
    "retries": {
     "right": 0,
@@ -731,7 +734,7 @@
    "obj": "rod",
    "success": true,
    "phase": "done",
-   "t": 6.22,
+   "t": 6.34,
    "drop": null,
    "retries": {
     "right": 0,
@@ -739,47 +742,31 @@
    },
    "stage": {
     "right": "retreat",
-    "left": "release"
+    "left": "lower"
    }
   },
   {
    "seed": 44,
    "obj": "rod",
-   "success": false,
-   "phase": "release_R",
-   "t": 5.58,
-   "drop": "release_R",
+   "success": true,
+   "phase": "done",
+   "t": 6.54,
+   "drop": null,
    "retries": {
     "right": 0,
     "left": 0
    },
    "stage": {
     "right": "retreat",
-    "left": "carry"
+    "left": "lower"
    }
   },
   {
    "seed": 45,
    "obj": "thick_rod",
-   "success": false,
-   "phase": "release_R",
-   "t": 6.42,
-   "drop": "release_R",
-   "retries": {
-    "right": 0,
-    "left": 0
-   },
-   "stage": {
-    "right": "retreat",
-    "left": "carry"
-   }
-  },
-  {
-   "seed": 46,
-   "obj": "rod",
    "success": true,
    "phase": "done",
-   "t": 8.98,
+   "t": 6.94,
    "drop": null,
    "retries": {
     "right": 0,
@@ -791,11 +778,11 @@
    }
   },
   {
-   "seed": 47,
-   "obj": "bar",
+   "seed": 46,
+   "obj": "rod",
    "success": true,
    "phase": "done",
-   "t": 5.96,
+   "t": 7.0,
    "drop": null,
    "retries": {
     "right": 0,
@@ -807,11 +794,27 @@
    }
   },
   {
+   "seed": 47,
+   "obj": "bar",
+   "success": false,
+   "phase": "place",
+   "t": 5.0200000000000005,
+   "drop": "release_R",
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "carry"
+   }
+  },
+  {
    "seed": 48,
    "obj": "bar",
    "success": true,
    "phase": "done",
-   "t": 6.72,
+   "t": 6.5200000000000005,
    "drop": null,
    "retries": {
     "right": 0,
@@ -827,7 +830,7 @@
    "obj": "bar",
    "success": true,
    "phase": "done",
-   "t": 7.44,
+   "t": 7.0600000000000005,
    "drop": null,
    "retries": {
     "right": 0,
@@ -843,7 +846,7 @@
    "obj": "thick_rod",
    "success": true,
    "phase": "done",
-   "t": 8.620000000000001,
+   "t": 6.24,
    "drop": null,
    "retries": {
     "right": 0,
@@ -851,7 +854,7 @@
    },
    "stage": {
     "right": "retreat",
-    "left": "retreat"
+    "left": "release"
    }
   },
   {
@@ -859,7 +862,7 @@
    "obj": "plank",
    "success": true,
    "phase": "done",
-   "t": 7.640000000000001,
+   "t": 7.04,
    "drop": null,
    "retries": {
     "right": 0,
@@ -875,23 +878,7 @@
    "obj": "thick_rod",
    "success": true,
    "phase": "done",
-   "t": 6.640000000000001,
-   "drop": null,
-   "retries": {
-    "right": 0,
-    "left": 0
-   },
-   "stage": {
-    "right": "retreat",
-    "left": "retreat"
-   }
-  },
-  {
-   "seed": 53,
-   "obj": "thick_rod",
-   "success": true,
-   "phase": "done",
-   "t": 6.8,
+   "t": 5.76,
    "drop": null,
    "retries": {
     "right": 0,
@@ -903,11 +890,27 @@
    }
   },
   {
+   "seed": 53,
+   "obj": "thick_rod",
+   "success": false,
+   "phase": "release_R",
+   "t": 7.42,
+   "drop": "release_R",
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "carry"
+   }
+  },
+  {
    "seed": 54,
    "obj": "plank",
    "success": true,
    "phase": "done",
-   "t": 7.0,
+   "t": 8.88,
    "drop": null,
    "retries": {
     "right": 0,
@@ -921,33 +924,33 @@
   {
    "seed": 55,
    "obj": "thick_rod",
-   "success": true,
-   "phase": "done",
-   "t": 8.16,
-   "drop": null,
+   "success": false,
+   "phase": "lift",
+   "t": 10.16,
+   "drop": "lift",
    "retries": {
     "right": 0,
-    "left": 0
+    "left": 1
    },
    "stage": {
-    "right": "retreat",
-    "left": "retreat"
+    "right": "hold",
+    "left": "approach"
    }
   },
   {
    "seed": 56,
    "obj": "plank",
-   "success": true,
-   "phase": "done",
-   "t": 6.24,
+   "success": false,
+   "phase": "lift",
+   "t": 12.0,
    "drop": null,
    "retries": {
-    "right": 0,
+    "right": 1,
     "left": 0
    },
    "stage": {
-    "right": "retreat",
-    "left": "release"
+    "right": "lift",
+    "left": "wait"
    }
   },
   {
@@ -955,7 +958,7 @@
    "obj": "bar",
    "success": true,
    "phase": "done",
-   "t": 5.5,
+   "t": 5.32,
    "drop": null,
    "retries": {
     "right": 0,
@@ -971,23 +974,7 @@
    "obj": "rod",
    "success": true,
    "phase": "done",
-   "t": 6.42,
-   "drop": null,
-   "retries": {
-    "right": 0,
-    "left": 0
-   },
-   "stage": {
-    "right": "retreat",
-    "left": "retreat"
-   }
-  },
-  {
-   "seed": 59,
-   "obj": "thick_rod",
-   "success": true,
-   "phase": "done",
-   "t": 7.1000000000000005,
+   "t": 5.46,
    "drop": null,
    "retries": {
     "right": 0,
@@ -999,11 +986,27 @@
    }
   },
   {
+   "seed": 59,
+   "obj": "thick_rod",
+   "success": false,
+   "phase": "lift",
+   "t": 4.24,
+   "drop": "lift",
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "hold",
+    "left": "descend"
+   }
+  },
+  {
    "seed": 60,
    "obj": "bar",
    "success": true,
    "phase": "done",
-   "t": 8.94,
+   "t": 7.3,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1019,7 +1022,7 @@
    "obj": "plank",
    "success": true,
    "phase": "done",
-   "t": 6.42,
+   "t": 6.3,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1035,7 +1038,7 @@
    "obj": "plank",
    "success": true,
    "phase": "done",
-   "t": 6.66,
+   "t": 6.640000000000001,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1051,7 +1054,7 @@
    "obj": "plank",
    "success": true,
    "phase": "done",
-   "t": 6.74,
+   "t": 6.66,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1065,17 +1068,17 @@
   {
    "seed": 64,
    "obj": "rod",
-   "success": false,
-   "phase": "lift",
-   "t": 9.88,
-   "drop": "lift",
+   "success": true,
+   "phase": "done",
+   "t": 6.5200000000000005,
+   "drop": null,
    "retries": {
-    "right": 1,
+    "right": 0,
     "left": 0
    },
    "stage": {
-    "right": "hold",
-    "left": "approach"
+    "right": "retreat",
+    "left": "release"
    }
   },
   {
@@ -1083,7 +1086,7 @@
    "obj": "bar",
    "success": true,
    "phase": "done",
-   "t": 5.94,
+   "t": 5.66,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1099,7 +1102,7 @@
    "obj": "thick_rod",
    "success": true,
    "phase": "done",
-   "t": 6.0,
+   "t": 5.44,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1115,7 +1118,7 @@
    "obj": "thick_rod",
    "success": true,
    "phase": "done",
-   "t": 6.58,
+   "t": 6.46,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1131,7 +1134,7 @@
    "obj": "plank",
    "success": true,
    "phase": "done",
-   "t": 5.88,
+   "t": 5.3,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1147,7 +1150,7 @@
    "obj": "bar",
    "success": true,
    "phase": "done",
-   "t": 5.7,
+   "t": 6.0,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1163,7 +1166,7 @@
    "obj": "rod",
    "success": true,
    "phase": "done",
-   "t": 7.34,
+   "t": 5.92,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1171,7 +1174,7 @@
    },
    "stage": {
     "right": "retreat",
-    "left": "retreat"
+    "left": "lower"
    }
   },
   {
@@ -1179,7 +1182,7 @@
    "obj": "thick_rod",
    "success": true,
    "phase": "done",
-   "t": 5.54,
+   "t": 5.5200000000000005,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1195,23 +1198,7 @@
    "obj": "thick_rod",
    "success": true,
    "phase": "done",
-   "t": 6.54,
-   "drop": null,
-   "retries": {
-    "right": 0,
-    "left": 0
-   },
-   "stage": {
-    "right": "retreat",
-    "left": "retreat"
-   }
-  },
-  {
-   "seed": 73,
-   "obj": "thick_rod",
-   "success": true,
-   "phase": "done",
-   "t": 6.74,
+   "t": 6.18,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1223,51 +1210,67 @@
    }
   },
   {
+   "seed": 73,
+   "obj": "thick_rod",
+   "success": false,
+   "phase": "lift",
+   "t": 6.08,
+   "drop": "lift",
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "lift",
+    "left": "approach"
+   }
+  },
+  {
    "seed": 74,
    "obj": "bar",
-   "success": false,
-   "phase": "release_R",
-   "t": 6.82,
-   "drop": "release_R",
+   "success": true,
+   "phase": "done",
+   "t": 7.26,
+   "drop": null,
    "retries": {
     "right": 0,
     "left": 0
    },
    "stage": {
     "right": "retreat",
-    "left": "carry"
+    "left": "release"
    }
   },
   {
    "seed": 75,
    "obj": "rod",
-   "success": true,
-   "phase": "done",
-   "t": 9.040000000000001,
-   "drop": null,
+   "success": false,
+   "phase": "lift",
+   "t": 5.76,
+   "drop": "lift",
    "retries": {
-    "right": 0,
+    "right": 1,
     "left": 0
    },
    "stage": {
-    "right": "retreat",
-    "left": "retreat"
+    "right": "hold",
+    "left": "approach"
    }
   },
   {
    "seed": 76,
    "obj": "rod",
-   "success": true,
-   "phase": "done",
-   "t": 7.32,
-   "drop": null,
+   "success": false,
+   "phase": "lift",
+   "t": 5.28,
+   "drop": "lift",
    "retries": {
-    "right": 0,
+    "right": 2,
     "left": 0
    },
    "stage": {
-    "right": "retreat",
-    "left": "retreat"
+    "right": "hold",
+    "left": "descend"
    }
   },
   {
@@ -1275,10 +1278,10 @@
    "obj": "bar",
    "success": true,
    "phase": "done",
-   "t": 6.92,
+   "t": 7.4,
    "drop": null,
    "retries": {
-    "right": 0,
+    "right": 1,
     "left": 0
    },
    "stage": {
@@ -1291,7 +1294,7 @@
    "obj": "rod",
    "success": true,
    "phase": "done",
-   "t": 9.34,
+   "t": 6.28,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1299,7 +1302,7 @@
    },
    "stage": {
     "right": "retreat",
-    "left": "retreat"
+    "left": "release"
    }
   },
   {
@@ -1307,7 +1310,7 @@
    "obj": "bar",
    "success": true,
    "phase": "done",
-   "t": 6.9,
+   "t": 7.18,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1323,7 +1326,7 @@
    "obj": "thick_rod",
    "success": true,
    "phase": "done",
-   "t": 6.1000000000000005,
+   "t": 5.86,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1331,7 +1334,7 @@
    },
    "stage": {
     "right": "retreat",
-    "left": "retreat"
+    "left": "release"
    }
   },
   {
@@ -1339,7 +1342,7 @@
    "obj": "bar",
    "success": true,
    "phase": "done",
-   "t": 6.5,
+   "t": 6.32,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1355,7 +1358,7 @@
    "obj": "rod",
    "success": true,
    "phase": "done",
-   "t": 6.62,
+   "t": 7.7,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1363,7 +1366,7 @@
    },
    "stage": {
     "right": "retreat",
-    "left": "release"
+    "left": "retreat"
    }
   },
   {
@@ -1371,7 +1374,7 @@
    "obj": "rod",
    "success": true,
    "phase": "done",
-   "t": 7.1000000000000005,
+   "t": 6.68,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1387,7 +1390,7 @@
    "obj": "rod",
    "success": true,
    "phase": "done",
-   "t": 6.44,
+   "t": 6.32,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1403,7 +1406,7 @@
    "obj": "rod",
    "success": true,
    "phase": "done",
-   "t": 6.22,
+   "t": 5.8,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1411,7 +1414,7 @@
    },
    "stage": {
     "right": "retreat",
-    "left": "release"
+    "left": "lower"
    }
   },
   {
@@ -1419,7 +1422,7 @@
    "obj": "thick_rod",
    "success": true,
    "phase": "done",
-   "t": 6.38,
+   "t": 6.3,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1451,7 +1454,7 @@
    "obj": "rod",
    "success": true,
    "phase": "done",
-   "t": 6.3,
+   "t": 6.0,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1467,7 +1470,7 @@
    "obj": "thick_rod",
    "success": true,
    "phase": "done",
-   "t": 8.28,
+   "t": 7.82,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1483,7 +1486,7 @@
    "obj": "rod",
    "success": true,
    "phase": "done",
-   "t": 7.38,
+   "t": 6.04,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1491,7 +1494,7 @@
    },
    "stage": {
     "right": "retreat",
-    "left": "retreat"
+    "left": "lower"
    }
   },
   {
@@ -1499,7 +1502,7 @@
    "obj": "rod",
    "success": true,
    "phase": "done",
-   "t": 6.76,
+   "t": 6.22,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1515,7 +1518,7 @@
    "obj": "plank",
    "success": true,
    "phase": "done",
-   "t": 10.06,
+   "t": 5.34,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1523,7 +1526,7 @@
    },
    "stage": {
     "right": "retreat",
-    "left": "release"
+    "left": "lower"
    }
   },
   {
@@ -1531,7 +1534,7 @@
    "obj": "thick_rod",
    "success": true,
    "phase": "done",
-   "t": 8.540000000000001,
+   "t": 8.2,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1547,7 +1550,7 @@
    "obj": "bar",
    "success": true,
    "phase": "done",
-   "t": 6.82,
+   "t": 6.7,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1563,7 +1566,7 @@
    "obj": "plank",
    "success": true,
    "phase": "done",
-   "t": 6.42,
+   "t": 6.04,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1579,7 +1582,7 @@
    "obj": "thick_rod",
    "success": true,
    "phase": "done",
-   "t": 8.42,
+   "t": 6.26,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1587,7 +1590,7 @@
    },
    "stage": {
     "right": "retreat",
-    "left": "retreat"
+    "left": "release"
    }
   },
   {
@@ -1595,7 +1598,7 @@
    "obj": "bar",
    "success": true,
    "phase": "done",
-   "t": 6.640000000000001,
+   "t": 5.64,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1611,7 +1614,7 @@
    "obj": "plank",
    "success": true,
    "phase": "done",
-   "t": 6.42,
+   "t": 6.08,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1625,17 +1628,17 @@
   {
    "seed": 99,
    "obj": "thick_rod",
-   "success": true,
-   "phase": "done",
-   "t": 6.44,
-   "drop": null,
+   "success": false,
+   "phase": "release_R",
+   "t": 5.66,
+   "drop": "release_R",
    "retries": {
     "right": 0,
     "left": 0
    },
    "stage": {
     "right": "retreat",
-    "left": "lower"
+    "left": "carry"
    }
   },
   {
@@ -1643,7 +1646,7 @@
    "obj": "thick_rod",
    "success": true,
    "phase": "done",
-   "t": 10.44,
+   "t": 6.58,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1651,7 +1654,7 @@
    },
    "stage": {
     "right": "retreat",
-    "left": "retreat"
+    "left": "release"
    }
   },
   {
@@ -1659,7 +1662,7 @@
    "obj": "plank",
    "success": true,
    "phase": "done",
-   "t": 7.12,
+   "t": 8.8,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1675,7 +1678,7 @@
    "obj": "plank",
    "success": true,
    "phase": "done",
-   "t": 6.66,
+   "t": 7.54,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1689,26 +1692,10 @@
   {
    "seed": 103,
    "obj": "rod",
-   "success": true,
-   "phase": "done",
-   "t": 7.26,
-   "drop": null,
-   "retries": {
-    "right": 0,
-    "left": 0
-   },
-   "stage": {
-    "right": "retreat",
-    "left": "release"
-   }
-  },
-  {
-   "seed": 104,
-   "obj": "rod",
-   "success": true,
-   "phase": "done",
-   "t": 7.08,
-   "drop": null,
+   "success": false,
+   "phase": "place",
+   "t": 7.82,
+   "drop": "place",
    "retries": {
     "right": 0,
     "left": 0
@@ -1719,11 +1706,27 @@
    }
   },
   {
+   "seed": 104,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.3,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "lower"
+   }
+  },
+  {
    "seed": 105,
    "obj": "plank",
    "success": true,
    "phase": "done",
-   "t": 6.88,
+   "t": 6.4,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1739,7 +1742,7 @@
    "obj": "rod",
    "success": true,
    "phase": "done",
-   "t": 6.04,
+   "t": 6.88,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1747,7 +1750,7 @@
    },
    "stage": {
     "right": "retreat",
-    "left": "release"
+    "left": "retreat"
    }
   },
   {
@@ -1755,7 +1758,7 @@
    "obj": "bar",
    "success": true,
    "phase": "done",
-   "t": 6.44,
+   "t": 6.54,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1771,7 +1774,7 @@
    "obj": "bar",
    "success": true,
    "phase": "done",
-   "t": 6.24,
+   "t": 6.26,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1787,7 +1790,7 @@
    "obj": "rod",
    "success": true,
    "phase": "done",
-   "t": 9.540000000000001,
+   "t": 5.42,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1795,7 +1798,7 @@
    },
    "stage": {
     "right": "retreat",
-    "left": "retreat"
+    "left": "release"
    }
   },
   {
@@ -1803,7 +1806,7 @@
    "obj": "rod",
    "success": true,
    "phase": "done",
-   "t": 5.8,
+   "t": 5.64,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1811,7 +1814,7 @@
    },
    "stage": {
     "right": "retreat",
-    "left": "lower"
+    "left": "release"
    }
   },
   {
@@ -1819,7 +1822,7 @@
    "obj": "plank",
    "success": true,
    "phase": "done",
-   "t": 6.640000000000001,
+   "t": 6.0,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1833,17 +1836,17 @@
   {
    "seed": 112,
    "obj": "bar",
-   "success": true,
-   "phase": "done",
-   "t": 5.6000000000000005,
-   "drop": null,
+   "success": false,
+   "phase": "lift",
+   "t": 3.72,
+   "drop": "lift",
    "retries": {
     "right": 0,
     "left": 0
    },
    "stage": {
-    "right": "retreat",
-    "left": "release"
+    "right": "hold",
+    "left": "close"
    }
   },
   {
@@ -1851,10 +1854,10 @@
    "obj": "plank",
    "success": true,
    "phase": "done",
-   "t": 5.76,
+   "t": 6.54,
    "drop": null,
    "retries": {
-    "right": 0,
+    "right": 1,
     "left": 0
    },
    "stage": {
@@ -1865,25 +1868,9 @@
   {
    "seed": 114,
    "obj": "bar",
-   "success": false,
-   "phase": "release_R",
-   "t": 6.82,
-   "drop": "release_R",
-   "retries": {
-    "right": 0,
-    "left": 0
-   },
-   "stage": {
-    "right": "retreat",
-    "left": "carry"
-   }
-  },
-  {
-   "seed": 115,
-   "obj": "rod",
    "success": true,
    "phase": "done",
-   "t": 5.32,
+   "t": 7.28,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1895,11 +1882,27 @@
    }
   },
   {
+   "seed": 115,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 5.24,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "lower"
+   }
+  },
+  {
    "seed": 116,
    "obj": "bar",
    "success": true,
    "phase": "done",
-   "t": 6.92,
+   "t": 6.66,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1915,7 +1918,7 @@
    "obj": "bar",
    "success": true,
    "phase": "done",
-   "t": 6.84,
+   "t": 6.78,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1931,7 +1934,7 @@
    "obj": "plank",
    "success": true,
    "phase": "done",
-   "t": 6.7,
+   "t": 6.22,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1947,7 +1950,7 @@
    "obj": "plank",
    "success": true,
    "phase": "done",
-   "t": 6.9,
+   "t": 6.5,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1963,7 +1966,23 @@
    "obj": "plank",
    "success": true,
    "phase": "done",
-   "t": 5.76,
+   "t": 5.94,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 121,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 5.92,
    "drop": null,
    "retries": {
     "right": 0,
@@ -1975,27 +1994,11 @@
    }
   },
   {
-   "seed": 121,
-   "obj": "plank",
-   "success": true,
-   "phase": "done",
-   "t": 6.1000000000000005,
-   "drop": null,
-   "retries": {
-    "right": 0,
-    "left": 0
-   },
-   "stage": {
-    "right": "retreat",
-    "left": "release"
-   }
-  },
-  {
    "seed": 122,
    "obj": "thick_rod",
    "success": true,
    "phase": "done",
-   "t": 7.6000000000000005,
+   "t": 9.44,
    "drop": null,
    "retries": {
     "right": 0,
@@ -2003,7 +2006,7 @@
    },
    "stage": {
     "right": "retreat",
-    "left": "release"
+    "left": "retreat"
    }
   },
   {
@@ -2011,7 +2014,7 @@
    "obj": "bar",
    "success": true,
    "phase": "done",
-   "t": 5.76,
+   "t": 7.34,
    "drop": null,
    "retries": {
     "right": 0,
@@ -2025,17 +2028,17 @@
   {
    "seed": 124,
    "obj": "thick_rod",
-   "success": false,
-   "phase": "place",
-   "t": 6.68,
-   "drop": "release_R",
+   "success": true,
+   "phase": "done",
+   "t": 8.02,
+   "drop": null,
    "retries": {
     "right": 0,
     "left": 0
    },
    "stage": {
     "right": "retreat",
-    "left": "carry"
+    "left": "retreat"
    }
   },
   {
@@ -2043,7 +2046,7 @@
    "obj": "plank",
    "success": true,
    "phase": "done",
-   "t": 6.94,
+   "t": 6.86,
    "drop": null,
    "retries": {
     "right": 0,
@@ -2059,7 +2062,7 @@
    "obj": "plank",
    "success": true,
    "phase": "done",
-   "t": 7.0600000000000005,
+   "t": 6.96,
    "drop": null,
    "retries": {
     "right": 0,
@@ -2075,7 +2078,7 @@
    "obj": "rod",
    "success": true,
    "phase": "done",
-   "t": 5.92,
+   "t": 6.88,
    "drop": null,
    "retries": {
     "right": 0,
@@ -2091,7 +2094,7 @@
    "obj": "rod",
    "success": true,
    "phase": "done",
-   "t": 5.86,
+   "t": 5.88,
    "drop": null,
    "retries": {
     "right": 0,
@@ -2107,15 +2110,15 @@
    "obj": "rod",
    "success": false,
    "phase": "release_R",
-   "t": 7.58,
+   "t": 7.0,
    "drop": "release_R",
    "retries": {
     "right": 0,
     "left": 0
    },
    "stage": {
-    "right": "retreat",
-    "left": "carry"
+    "right": "hold",
+    "left": "hold"
    }
   },
   {
@@ -2123,7 +2126,7 @@
    "obj": "rod",
    "success": true,
    "phase": "done",
-   "t": 7.32,
+   "t": 6.86,
    "drop": null,
    "retries": {
     "right": 0,
@@ -2139,7 +2142,7 @@
    "obj": "plank",
    "success": true,
    "phase": "done",
-   "t": 7.0600000000000005,
+   "t": 7.18,
    "drop": null,
    "retries": {
     "right": 0,
@@ -2153,17 +2156,17 @@
   {
    "seed": 132,
    "obj": "thick_rod",
-   "success": true,
-   "phase": "done",
-   "t": 7.62,
-   "drop": null,
+   "success": false,
+   "phase": "grasp_R",
+   "t": 2.74,
+   "drop": "grasp_R",
    "retries": {
-    "right": 0,
+    "right": 2,
     "left": 0
    },
    "stage": {
-    "right": "retreat",
-    "left": "retreat"
+    "right": "approach",
+    "left": "wait"
    }
   },
   {
@@ -2171,7 +2174,7 @@
    "obj": "rod",
    "success": true,
    "phase": "done",
-   "t": 6.5600000000000005,
+   "t": 5.8,
    "drop": null,
    "retries": {
     "right": 0,
@@ -2187,7 +2190,7 @@
    "obj": "thick_rod",
    "success": true,
    "phase": "done",
-   "t": 6.4,
+   "t": 6.42,
    "drop": null,
    "retries": {
     "right": 0,
@@ -2203,7 +2206,7 @@
    "obj": "plank",
    "success": true,
    "phase": "done",
-   "t": 6.82,
+   "t": 7.9,
    "drop": null,
    "retries": {
     "right": 0,
@@ -2217,17 +2220,17 @@
   {
    "seed": 136,
    "obj": "thick_rod",
-   "success": true,
-   "phase": "done",
-   "t": 10.18,
-   "drop": null,
+   "success": false,
+   "phase": "lift",
+   "t": 3.7800000000000002,
+   "drop": "lift",
    "retries": {
     "right": 0,
     "left": 0
    },
    "stage": {
-    "right": "retreat",
-    "left": "retreat"
+    "right": "lift",
+    "left": "approach"
    }
   },
   {
@@ -2235,23 +2238,7 @@
    "obj": "plank",
    "success": true,
    "phase": "done",
-   "t": 6.42,
-   "drop": null,
-   "retries": {
-    "right": 0,
-    "left": 0
-   },
-   "stage": {
-    "right": "retreat",
-    "left": "lower"
-   }
-  },
-  {
-   "seed": 138,
-   "obj": "rod",
-   "success": true,
-   "phase": "done",
-   "t": 6.48,
+   "t": 6.54,
    "drop": null,
    "retries": {
     "right": 0,
@@ -2263,11 +2250,27 @@
    }
   },
   {
+   "seed": 138,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.5,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "lower"
+   }
+  },
+  {
    "seed": 139,
    "obj": "plank",
    "success": true,
    "phase": "done",
-   "t": 8.9,
+   "t": 8.36,
    "drop": null,
    "retries": {
     "right": 0,
@@ -2283,7 +2286,7 @@
    "obj": "rod",
    "success": true,
    "phase": "done",
-   "t": 6.140000000000001,
+   "t": 5.78,
    "drop": null,
    "retries": {
     "right": 0,
@@ -2291,7 +2294,7 @@
    },
    "stage": {
     "right": "retreat",
-    "left": "release"
+    "left": "lower"
    }
   },
   {
@@ -2299,7 +2302,7 @@
    "obj": "plank",
    "success": false,
    "phase": "release_R",
-   "t": 5.84,
+   "t": 5.7,
    "drop": "release_R",
    "retries": {
     "right": 0,
@@ -2315,7 +2318,7 @@
    "obj": "bar",
    "success": true,
    "phase": "done",
-   "t": 5.9,
+   "t": 5.5,
    "drop": null,
    "retries": {
     "right": 0,
@@ -2329,9 +2332,9 @@
   {
    "seed": 143,
    "obj": "thick_rod",
-   "success": true,
-   "phase": "done",
-   "t": 7.72,
+   "success": false,
+   "phase": "place",
+   "t": 12.0,
    "drop": null,
    "retries": {
     "right": 0,
@@ -2347,7 +2350,23 @@
    "obj": "plank",
    "success": true,
    "phase": "done",
-   "t": 5.88,
+   "t": 5.68,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 145,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.34,
    "drop": null,
    "retries": {
     "right": 0,
@@ -2359,35 +2378,19 @@
    }
   },
   {
-   "seed": 145,
-   "obj": "rod",
-   "success": true,
-   "phase": "done",
-   "t": 7.6000000000000005,
-   "drop": null,
-   "retries": {
-    "right": 0,
-    "left": 0
-   },
-   "stage": {
-    "right": "retreat",
-    "left": "release"
-   }
-  },
-  {
    "seed": 146,
    "obj": "thick_rod",
-   "success": true,
-   "phase": "done",
-   "t": 5.94,
-   "drop": null,
+   "success": false,
+   "phase": "release_R",
+   "t": 5.5200000000000005,
+   "drop": "release_R",
    "retries": {
     "right": 0,
     "left": 0
    },
    "stage": {
     "right": "retreat",
-    "left": "release"
+    "left": "carry"
    }
   },
   {
@@ -2395,7 +2398,7 @@
    "obj": "bar",
    "success": true,
    "phase": "done",
-   "t": 7.0,
+   "t": 4.98,
    "drop": null,
    "retries": {
     "right": 0,
@@ -2411,7 +2414,7 @@
    "obj": "bar",
    "success": true,
    "phase": "done",
-   "t": 6.6000000000000005,
+   "t": 6.640000000000001,
    "drop": null,
    "retries": {
     "right": 0,
@@ -2443,7 +2446,7 @@
    "obj": "rod",
    "success": true,
    "phase": "done",
-   "t": 9.16,
+   "t": 6.34,
    "drop": null,
    "retries": {
     "right": 0,
@@ -2459,7 +2462,7 @@
    "obj": "rod",
    "success": true,
    "phase": "done",
-   "t": 6.92,
+   "t": 6.28,
    "drop": null,
    "retries": {
     "right": 0,
@@ -2475,7 +2478,7 @@
    "obj": "rod",
    "success": true,
    "phase": "done",
-   "t": 5.92,
+   "t": 5.64,
    "drop": null,
    "retries": {
     "right": 0,
@@ -2483,7 +2486,7 @@
    },
    "stage": {
     "right": "retreat",
-    "left": "release"
+    "left": "lower"
    }
   },
   {
@@ -2491,7 +2494,7 @@
    "obj": "rod",
    "success": true,
    "phase": "done",
-   "t": 7.1000000000000005,
+   "t": 7.68,
    "drop": null,
    "retries": {
     "right": 0,
@@ -2499,7 +2502,7 @@
    },
    "stage": {
     "right": "retreat",
-    "left": "release"
+    "left": "lower"
    }
   },
   {
@@ -2507,7 +2510,7 @@
    "obj": "plank",
    "success": true,
    "phase": "done",
-   "t": 7.26,
+   "t": 6.94,
    "drop": null,
    "retries": {
     "right": 0,
@@ -2523,7 +2526,7 @@
    "obj": "bar",
    "success": true,
    "phase": "done",
-   "t": 7.2,
+   "t": 6.84,
    "drop": null,
    "retries": {
     "right": 0,
@@ -2539,7 +2542,7 @@
    "obj": "thick_rod",
    "success": true,
    "phase": "done",
-   "t": 7.24,
+   "t": 7.78,
    "drop": null,
    "retries": {
     "right": 0,
@@ -2547,7 +2550,7 @@
    },
    "stage": {
     "right": "retreat",
-    "left": "release"
+    "left": "retreat"
    }
   },
   {
@@ -2555,7 +2558,7 @@
    "obj": "bar",
    "success": true,
    "phase": "done",
-   "t": 6.9,
+   "t": 6.18,
    "drop": null,
    "retries": {
     "right": 0,
@@ -2571,7 +2574,7 @@
    "obj": "plank",
    "success": true,
    "phase": "done",
-   "t": 5.94,
+   "t": 6.36,
    "drop": null,
    "retries": {
     "right": 0,
@@ -2585,17 +2588,17 @@
   {
    "seed": 159,
    "obj": "thick_rod",
-   "success": false,
-   "phase": "lift",
-   "t": 4.84,
-   "drop": "lift",
+   "success": true,
+   "phase": "done",
+   "t": 6.92,
+   "drop": null,
    "retries": {
-    "right": 1,
+    "right": 0,
     "left": 0
    },
    "stage": {
-    "right": "approach",
-    "left": "wait"
+    "right": "retreat",
+    "left": "release"
    }
   },
   {
@@ -2603,7 +2606,7 @@
    "obj": "bar",
    "success": true,
    "phase": "done",
-   "t": 6.4,
+   "t": 6.18,
    "drop": null,
    "retries": {
     "right": 0,
@@ -2619,7 +2622,7 @@
    "obj": "thick_rod",
    "success": true,
    "phase": "done",
-   "t": 7.26,
+   "t": 7.140000000000001,
    "drop": null,
    "retries": {
     "right": 0,
@@ -2627,7 +2630,7 @@
    },
    "stage": {
     "right": "retreat",
-    "left": "release"
+    "left": "lower"
    }
   },
   {
@@ -2635,7 +2638,7 @@
    "obj": "rod",
    "success": true,
    "phase": "done",
-   "t": 5.5600000000000005,
+   "t": 5.24,
    "drop": null,
    "retries": {
     "right": 0,
@@ -2651,7 +2654,7 @@
    "obj": "plank",
    "success": true,
    "phase": "done",
-   "t": 6.2,
+   "t": 6.3,
    "drop": null,
    "retries": {
     "right": 0,
@@ -2667,7 +2670,7 @@
    "obj": "rod",
    "success": true,
    "phase": "done",
-   "t": 6.16,
+   "t": 6.34,
    "drop": null,
    "retries": {
     "right": 0,
@@ -2683,7 +2686,7 @@
    "obj": "rod",
    "success": true,
    "phase": "done",
-   "t": 7.0600000000000005,
+   "t": 6.7,
    "drop": null,
    "retries": {
     "right": 0,
@@ -2699,7 +2702,7 @@
    "obj": "thick_rod",
    "success": true,
    "phase": "done",
-   "t": 6.36,
+   "t": 6.76,
    "drop": null,
    "retries": {
     "right": 0,
@@ -2713,17 +2716,17 @@
   {
    "seed": 167,
    "obj": "thick_rod",
-   "success": true,
-   "phase": "done",
-   "t": 7.5600000000000005,
-   "drop": null,
+   "success": false,
+   "phase": "release_R",
+   "t": 6.42,
+   "drop": "release_R",
    "retries": {
     "right": 0,
     "left": 0
    },
    "stage": {
     "right": "retreat",
-    "left": "retreat"
+    "left": "carry"
    }
   },
   {
@@ -2731,7 +2734,7 @@
    "obj": "plank",
    "success": true,
    "phase": "done",
-   "t": 6.0,
+   "t": 6.18,
    "drop": null,
    "retries": {
     "right": 0,
@@ -2747,7 +2750,7 @@
    "obj": "thick_rod",
    "success": true,
    "phase": "done",
-   "t": 6.82,
+   "t": 6.24,
    "drop": null,
    "retries": {
     "right": 0,
@@ -2755,23 +2758,23 @@
    },
    "stage": {
     "right": "retreat",
-    "left": "retreat"
+    "left": "release"
    }
   },
   {
    "seed": 170,
    "obj": "thick_rod",
-   "success": false,
-   "phase": "release_R",
-   "t": 7.2,
-   "drop": "release_R",
+   "success": true,
+   "phase": "done",
+   "t": 6.68,
+   "drop": null,
    "retries": {
     "right": 0,
     "left": 0
    },
    "stage": {
     "right": "retreat",
-    "left": "carry"
+    "left": "release"
    }
   },
   {
@@ -2779,7 +2782,7 @@
    "obj": "thick_rod",
    "success": true,
    "phase": "done",
-   "t": 6.5,
+   "t": 6.24,
    "drop": null,
    "retries": {
     "right": 0,
@@ -2795,7 +2798,7 @@
    "obj": "plank",
    "success": true,
    "phase": "done",
-   "t": 5.9,
+   "t": 5.8,
    "drop": null,
    "retries": {
     "right": 0,
@@ -2811,7 +2814,7 @@
    "obj": "thick_rod",
    "success": true,
    "phase": "done",
-   "t": 6.5200000000000005,
+   "t": 8.6,
    "drop": null,
    "retries": {
     "right": 0,
@@ -2819,39 +2822,39 @@
    },
    "stage": {
     "right": "retreat",
-    "left": "release"
+    "left": "retreat"
    }
   },
   {
    "seed": 174,
    "obj": "plank",
-   "success": true,
-   "phase": "done",
-   "t": 7.4,
-   "drop": null,
+   "success": false,
+   "phase": "release_R",
+   "t": 7.62,
+   "drop": "release_R",
    "retries": {
     "right": 0,
     "left": 0
    },
    "stage": {
     "right": "retreat",
-    "left": "release"
+    "left": "carry"
    }
   },
   {
    "seed": 175,
    "obj": "rod",
-   "success": true,
-   "phase": "done",
-   "t": 5.84,
-   "drop": null,
+   "success": false,
+   "phase": "release_R",
+   "t": 5.34,
+   "drop": "release_R",
    "retries": {
     "right": 0,
     "left": 0
    },
    "stage": {
     "right": "retreat",
-    "left": "lower"
+    "left": "carry"
    }
   },
   {
@@ -2859,7 +2862,7 @@
    "obj": "bar",
    "success": true,
    "phase": "done",
-   "t": 8.64,
+   "t": 6.94,
    "drop": null,
    "retries": {
     "right": 0,
@@ -2875,7 +2878,7 @@
    "obj": "rod",
    "success": true,
    "phase": "done",
-   "t": 8.88,
+   "t": 6.84,
    "drop": null,
    "retries": {
     "right": 0,
@@ -2883,7 +2886,7 @@
    },
    "stage": {
     "right": "retreat",
-    "left": "retreat"
+    "left": "release"
    }
   },
   {
@@ -2891,7 +2894,7 @@
    "obj": "rod",
    "success": true,
    "phase": "done",
-   "t": 6.4,
+   "t": 6.7,
    "drop": null,
    "retries": {
     "right": 0,
@@ -2907,7 +2910,7 @@
    "obj": "thick_rod",
    "success": true,
    "phase": "done",
-   "t": 6.88,
+   "t": 6.5600000000000005,
    "drop": null,
    "retries": {
     "right": 0,
@@ -2923,7 +2926,7 @@
    "obj": "bar",
    "success": true,
    "phase": "done",
-   "t": 5.54,
+   "t": 5.6000000000000005,
    "drop": null,
    "retries": {
     "right": 0,
@@ -2939,23 +2942,7 @@
    "obj": "rod",
    "success": true,
    "phase": "done",
-   "t": 7.92,
-   "drop": null,
-   "retries": {
-    "right": 0,
-    "left": 0
-   },
-   "stage": {
-    "right": "retreat",
-    "left": "retreat"
-   }
-  },
-  {
-   "seed": 182,
-   "obj": "thick_rod",
-   "success": true,
-   "phase": "done",
-   "t": 6.9,
+   "t": 5.5600000000000005,
    "drop": null,
    "retries": {
     "right": 0,
@@ -2967,11 +2954,27 @@
    }
   },
   {
+   "seed": 182,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.48,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "lower"
+   }
+  },
+  {
    "seed": 183,
    "obj": "thick_rod",
    "success": true,
    "phase": "done",
-   "t": 9.16,
+   "t": 7.5200000000000005,
    "drop": null,
    "retries": {
     "right": 0,
@@ -2987,7 +2990,7 @@
    "obj": "plank",
    "success": true,
    "phase": "done",
-   "t": 5.58,
+   "t": 5.54,
    "drop": null,
    "retries": {
     "right": 0,
@@ -3003,7 +3006,7 @@
    "obj": "plank",
    "success": true,
    "phase": "done",
-   "t": 6.4,
+   "t": 5.72,
    "drop": null,
    "retries": {
     "right": 0,
@@ -3019,7 +3022,7 @@
    "obj": "bar",
    "success": true,
    "phase": "done",
-   "t": 5.8,
+   "t": 5.44,
    "drop": null,
    "retries": {
     "right": 0,
@@ -3035,7 +3038,7 @@
    "obj": "rod",
    "success": true,
    "phase": "done",
-   "t": 6.42,
+   "t": 6.0200000000000005,
    "drop": null,
    "retries": {
     "right": 0,
@@ -3051,7 +3054,7 @@
    "obj": "plank",
    "success": true,
    "phase": "done",
-   "t": 6.7,
+   "t": 6.4,
    "drop": null,
    "retries": {
     "right": 0,
@@ -3067,7 +3070,7 @@
    "obj": "plank",
    "success": true,
    "phase": "done",
-   "t": 6.2,
+   "t": 6.140000000000001,
    "drop": null,
    "retries": {
     "right": 0,
@@ -3083,7 +3086,7 @@
    "obj": "plank",
    "success": true,
    "phase": "done",
-   "t": 7.08,
+   "t": 6.98,
    "drop": null,
    "retries": {
     "right": 0,
@@ -3099,7 +3102,7 @@
    "obj": "bar",
    "success": true,
    "phase": "done",
-   "t": 6.0,
+   "t": 6.28,
    "drop": null,
    "retries": {
     "right": 0,
@@ -3114,16 +3117,16 @@
    "seed": 192,
    "obj": "thick_rod",
    "success": false,
-   "phase": "place",
-   "t": 7.66,
-   "drop": "place",
+   "phase": "release_R",
+   "t": 6.08,
+   "drop": "release_R",
    "retries": {
     "right": 0,
     "left": 0
    },
    "stage": {
     "right": "retreat",
-    "left": "retreat"
+    "left": "carry"
    }
   },
   {
@@ -3131,7 +3134,7 @@
    "obj": "rod",
    "success": true,
    "phase": "done",
-   "t": 5.72,
+   "t": 6.86,
    "drop": null,
    "retries": {
     "right": 0,
@@ -3139,7 +3142,7 @@
    },
    "stage": {
     "right": "retreat",
-    "left": "lower"
+    "left": "release"
    }
   },
   {
@@ -3147,7 +3150,7 @@
    "obj": "thick_rod",
    "success": true,
    "phase": "done",
-   "t": 8.26,
+   "t": 7.96,
    "drop": null,
    "retries": {
     "right": 0,
@@ -3163,7 +3166,7 @@
    "obj": "plank",
    "success": true,
    "phase": "done",
-   "t": 6.98,
+   "t": 6.94,
    "drop": null,
    "retries": {
     "right": 0,
@@ -3171,7 +3174,7 @@
    },
    "stage": {
     "right": "retreat",
-    "left": "release"
+    "left": "retreat"
    }
   },
   {
@@ -3179,7 +3182,7 @@
    "obj": "plank",
    "success": true,
    "phase": "done",
-   "t": 6.48,
+   "t": 6.640000000000001,
    "drop": null,
    "retries": {
     "right": 0,
@@ -3193,17 +3196,17 @@
   {
    "seed": 197,
    "obj": "thick_rod",
-   "success": true,
-   "phase": "done",
-   "t": 7.16,
-   "drop": null,
+   "success": false,
+   "phase": "lift",
+   "t": 4.32,
+   "drop": "lift",
    "retries": {
     "right": 0,
     "left": 0
    },
    "stage": {
-    "right": "retreat",
-    "left": "retreat"
+    "right": "lift",
+    "left": "wait"
    }
   },
   {
@@ -3211,7 +3214,7 @@
    "obj": "plank",
    "success": true,
    "phase": "done",
-   "t": 6.12,
+   "t": 5.92,
    "drop": null,
    "retries": {
     "right": 0,
@@ -3227,7 +3230,7 @@
    "obj": "plank",
    "success": true,
    "phase": "done",
-   "t": 6.38,
+   "t": 5.86,
    "drop": null,
    "retries": {
     "right": 0,
@@ -3243,7 +3246,7 @@
    "obj": "bar",
    "success": true,
    "phase": "done",
-   "t": 7.26,
+   "t": 7.18,
    "drop": null,
    "retries": {
     "right": 0,
@@ -3259,7 +3262,7 @@
    "obj": "plank",
    "success": true,
    "phase": "done",
-   "t": 6.5,
+   "t": 6.22,
    "drop": null,
    "retries": {
     "right": 0,
@@ -3273,17 +3276,17 @@
   {
    "seed": 202,
    "obj": "bar",
-   "success": true,
-   "phase": "done",
-   "t": 6.26,
-   "drop": null,
+   "success": false,
+   "phase": "release_R",
+   "t": 5.9,
+   "drop": "release_R",
    "retries": {
     "right": 0,
     "left": 0
    },
    "stage": {
     "right": "retreat",
-    "left": "release"
+    "left": "carry"
    }
   },
   {
@@ -3291,7 +3294,7 @@
    "obj": "plank",
    "success": true,
    "phase": "done",
-   "t": 6.5200000000000005,
+   "t": 6.42,
    "drop": null,
    "retries": {
     "right": 0,
@@ -3307,7 +3310,7 @@
    "obj": "rod",
    "success": true,
    "phase": "done",
-   "t": 6.08,
+   "t": 6.66,
    "drop": null,
    "retries": {
     "right": 0,
@@ -3315,7 +3318,7 @@
    },
    "stage": {
     "right": "retreat",
-    "left": "release"
+    "left": "retreat"
    }
   },
   {
@@ -3323,7 +3326,7 @@
    "obj": "rod",
    "success": true,
    "phase": "done",
-   "t": 5.94,
+   "t": 5.88,
    "drop": null,
    "retries": {
     "right": 0,
@@ -3338,16 +3341,16 @@
    "seed": 206,
    "obj": "rod",
    "success": false,
-   "phase": "lift",
-   "t": 4.94,
-   "drop": "lift",
+   "phase": "release_R",
+   "t": 5.64,
+   "drop": "release_R",
    "retries": {
     "right": 0,
     "left": 0
    },
    "stage": {
-    "right": "hold",
-    "left": "approach"
+    "right": "retreat",
+    "left": "carry"
    }
   },
   {
@@ -3355,7 +3358,7 @@
    "obj": "bar",
    "success": true,
    "phase": "done",
-   "t": 7.98,
+   "t": 6.44,
    "drop": null,
    "retries": {
     "right": 0,
@@ -3369,9 +3372,25 @@
   {
    "seed": 208,
    "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.12,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "lower"
+   }
+  },
+  {
+   "seed": 209,
+   "obj": "rod",
    "success": false,
    "phase": "release_R",
-   "t": 8.5,
+   "t": 5.44,
    "drop": "release_R",
    "retries": {
     "right": 0,
@@ -3383,27 +3402,11 @@
    }
   },
   {
-   "seed": 209,
-   "obj": "rod",
-   "success": true,
-   "phase": "done",
-   "t": 5.24,
-   "drop": null,
-   "retries": {
-    "right": 0,
-    "left": 0
-   },
-   "stage": {
-    "right": "retreat",
-    "left": "release"
-   }
-  },
-  {
    "seed": 210,
    "obj": "plank",
    "success": true,
    "phase": "done",
-   "t": 6.1000000000000005,
+   "t": 6.3,
    "drop": null,
    "retries": {
     "right": 0,
@@ -3419,7 +3422,7 @@
    "obj": "bar",
    "success": true,
    "phase": "done",
-   "t": 6.5600000000000005,
+   "t": 6.62,
    "drop": null,
    "retries": {
     "right": 0,
@@ -3427,347 +3430,11 @@
    },
    "stage": {
     "right": "retreat",
-    "left": "lower"
+    "left": "release"
    }
   },
   {
    "seed": 212,
-   "obj": "bar",
-   "success": true,
-   "phase": "done",
-   "t": 7.32,
-   "drop": null,
-   "retries": {
-    "right": 0,
-    "left": 0
-   },
-   "stage": {
-    "right": "retreat",
-    "left": "release"
-   }
-  },
-  {
-   "seed": 213,
-   "obj": "bar",
-   "success": true,
-   "phase": "done",
-   "t": 5.96,
-   "drop": null,
-   "retries": {
-    "right": 0,
-    "left": 0
-   },
-   "stage": {
-    "right": "retreat",
-    "left": "release"
-   }
-  },
-  {
-   "seed": 214,
-   "obj": "bar",
-   "success": false,
-   "phase": "place",
-   "t": 12.0,
-   "drop": null,
-   "retries": {
-    "right": 0,
-    "left": 0
-   },
-   "stage": {
-    "right": "retreat",
-    "left": "carry"
-   }
-  },
-  {
-   "seed": 215,
-   "obj": "thick_rod",
-   "success": false,
-   "phase": "release_R",
-   "t": 7.18,
-   "drop": "release_R",
-   "retries": {
-    "right": 0,
-    "left": 0
-   },
-   "stage": {
-    "right": "retreat",
-    "left": "carry"
-   }
-  },
-  {
-   "seed": 216,
-   "obj": "thick_rod",
-   "success": true,
-   "phase": "done",
-   "t": 7.2,
-   "drop": null,
-   "retries": {
-    "right": 0,
-    "left": 0
-   },
-   "stage": {
-    "right": "retreat",
-    "left": "release"
-   }
-  },
-  {
-   "seed": 217,
-   "obj": "rod",
-   "success": true,
-   "phase": "done",
-   "t": 6.18,
-   "drop": null,
-   "retries": {
-    "right": 0,
-    "left": 0
-   },
-   "stage": {
-    "right": "retreat",
-    "left": "release"
-   }
-  },
-  {
-   "seed": 218,
-   "obj": "rod",
-   "success": true,
-   "phase": "done",
-   "t": 7.74,
-   "drop": null,
-   "retries": {
-    "right": 0,
-    "left": 0
-   },
-   "stage": {
-    "right": "retreat",
-    "left": "retreat"
-   }
-  },
-  {
-   "seed": 219,
-   "obj": "bar",
-   "success": false,
-   "phase": "release_R",
-   "t": 6.3,
-   "drop": "release_R",
-   "retries": {
-    "right": 0,
-    "left": 0
-   },
-   "stage": {
-    "right": "retreat",
-    "left": "carry"
-   }
-  },
-  {
-   "seed": 220,
-   "obj": "thick_rod",
-   "success": false,
-   "phase": "release_R",
-   "t": 5.12,
-   "drop": "release_R",
-   "retries": {
-    "right": 0,
-    "left": 0
-   },
-   "stage": {
-    "right": "retreat",
-    "left": "carry"
-   }
-  },
-  {
-   "seed": 221,
-   "obj": "plank",
-   "success": true,
-   "phase": "done",
-   "t": 5.94,
-   "drop": null,
-   "retries": {
-    "right": 0,
-    "left": 0
-   },
-   "stage": {
-    "right": "retreat",
-    "left": "lower"
-   }
-  },
-  {
-   "seed": 222,
-   "obj": "plank",
-   "success": true,
-   "phase": "done",
-   "t": 7.24,
-   "drop": null,
-   "retries": {
-    "right": 0,
-    "left": 0
-   },
-   "stage": {
-    "right": "retreat",
-    "left": "release"
-   }
-  },
-  {
-   "seed": 223,
-   "obj": "plank",
-   "success": true,
-   "phase": "done",
-   "t": 5.32,
-   "drop": null,
-   "retries": {
-    "right": 0,
-    "left": 0
-   },
-   "stage": {
-    "right": "retreat",
-    "left": "release"
-   }
-  },
-  {
-   "seed": 224,
-   "obj": "thick_rod",
-   "success": true,
-   "phase": "done",
-   "t": 7.12,
-   "drop": null,
-   "retries": {
-    "right": 0,
-    "left": 0
-   },
-   "stage": {
-    "right": "retreat",
-    "left": "lower"
-   }
-  },
-  {
-   "seed": 225,
-   "obj": "thick_rod",
-   "success": true,
-   "phase": "done",
-   "t": 6.08,
-   "drop": null,
-   "retries": {
-    "right": 0,
-    "left": 0
-   },
-   "stage": {
-    "right": "retreat",
-    "left": "release"
-   }
-  },
-  {
-   "seed": 226,
-   "obj": "thick_rod",
-   "success": true,
-   "phase": "done",
-   "t": 8.18,
-   "drop": null,
-   "retries": {
-    "right": 0,
-    "left": 0
-   },
-   "stage": {
-    "right": "retreat",
-    "left": "retreat"
-   }
-  },
-  {
-   "seed": 227,
-   "obj": "plank",
-   "success": true,
-   "phase": "done",
-   "t": 6.08,
-   "drop": null,
-   "retries": {
-    "right": 0,
-    "left": 0
-   },
-   "stage": {
-    "right": "retreat",
-    "left": "release"
-   }
-  },
-  {
-   "seed": 228,
-   "obj": "rod",
-   "success": true,
-   "phase": "done",
-   "t": 7.44,
-   "drop": null,
-   "retries": {
-    "right": 0,
-    "left": 0
-   },
-   "stage": {
-    "right": "retreat",
-    "left": "release"
-   }
-  },
-  {
-   "seed": 229,
-   "obj": "rod",
-   "success": true,
-   "phase": "done",
-   "t": 9.48,
-   "drop": null,
-   "retries": {
-    "right": 0,
-    "left": 0
-   },
-   "stage": {
-    "right": "retreat",
-    "left": "retreat"
-   }
-  },
-  {
-   "seed": 230,
-   "obj": "rod",
-   "success": false,
-   "phase": "release_R",
-   "t": 6.72,
-   "drop": "release_R",
-   "retries": {
-    "right": 0,
-    "left": 0
-   },
-   "stage": {
-    "right": "release",
-    "left": "hold"
-   }
-  },
-  {
-   "seed": 231,
-   "obj": "bar",
-   "success": true,
-   "phase": "done",
-   "t": 6.96,
-   "drop": null,
-   "retries": {
-    "right": 0,
-    "left": 0
-   },
-   "stage": {
-    "right": "retreat",
-    "left": "release"
-   }
-  },
-  {
-   "seed": 232,
-   "obj": "rod",
-   "success": true,
-   "phase": "done",
-   "t": 6.26,
-   "drop": null,
-   "retries": {
-    "right": 0,
-    "left": 0
-   },
-   "stage": {
-    "right": "retreat",
-    "left": "release"
-   }
-  },
-  {
-   "seed": 233,
    "obj": "bar",
    "success": true,
    "phase": "done",
@@ -3783,11 +3450,11 @@
    }
   },
   {
-   "seed": 234,
-   "obj": "plank",
+   "seed": 213,
+   "obj": "bar",
    "success": true,
    "phase": "done",
-   "t": 5.76,
+   "t": 6.04,
    "drop": null,
    "retries": {
     "right": 0,
@@ -3799,11 +3466,27 @@
    }
   },
   {
-   "seed": 235,
-   "obj": "rod",
+   "seed": 214,
+   "obj": "bar",
    "success": true,
    "phase": "done",
-   "t": 9.08,
+   "t": 7.28,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 215,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 8.120000000000001,
    "drop": null,
    "retries": {
     "right": 0,
@@ -3815,7 +3498,199 @@
    }
   },
   {
-   "seed": 236,
+   "seed": 216,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 7.5200000000000005,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 217,
+   "obj": "rod",
+   "success": false,
+   "phase": "release_R",
+   "t": 6.0,
+   "drop": "release_R",
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "carry"
+   }
+  },
+  {
+   "seed": 218,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.8,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 219,
+   "obj": "bar",
+   "success": true,
+   "phase": "done",
+   "t": 5.92,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "lower"
+   }
+  },
+  {
+   "seed": 220,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 5.72,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 221,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 5.82,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "lower"
+   }
+  },
+  {
+   "seed": 222,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 6.74,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 223,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 4.92,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 224,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.74,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "lower"
+   }
+  },
+  {
+   "seed": 225,
+   "obj": "thick_rod",
+   "success": false,
+   "phase": "release_R",
+   "t": 5.46,
+   "drop": "release_R",
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "carry"
+   }
+  },
+  {
+   "seed": 226,
+   "obj": "thick_rod",
+   "success": false,
+   "phase": "place",
+   "t": 12.0,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "carry"
+   }
+  },
+  {
+   "seed": 227,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 6.3,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 228,
    "obj": "rod",
    "success": true,
    "phase": "done",
@@ -3831,27 +3706,11 @@
    }
   },
   {
-   "seed": 237,
-   "obj": "thick_rod",
-   "success": true,
-   "phase": "done",
-   "t": 7.54,
-   "drop": null,
-   "retries": {
-    "right": 0,
-    "left": 0
-   },
-   "stage": {
-    "right": "retreat",
-    "left": "retreat"
-   }
-  },
-  {
-   "seed": 238,
+   "seed": 229,
    "obj": "rod",
    "success": true,
    "phase": "done",
-   "t": 8.8,
+   "t": 9.200000000000001,
    "drop": null,
    "retries": {
     "right": 0,
@@ -3863,11 +3722,123 @@
    }
   },
   {
-   "seed": 239,
+   "seed": 230,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 5.74,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "lower"
+   }
+  },
+  {
+   "seed": 231,
+   "obj": "bar",
+   "success": true,
+   "phase": "done",
+   "t": 8.32,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 232,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.04,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 233,
+   "obj": "bar",
+   "success": true,
+   "phase": "done",
+   "t": 6.42,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 234,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 5.64,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 235,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.92,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "lower"
+   }
+  },
+  {
+   "seed": 236,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.76,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 237,
    "obj": "thick_rod",
    "success": false,
    "phase": "release_R",
-   "t": 6.44,
+   "t": 6.22,
    "drop": "release_R",
    "retries": {
     "right": 0,
@@ -3876,6 +3847,38 @@
    "stage": {
     "right": "retreat",
     "left": "carry"
+   }
+  },
+  {
+   "seed": 238,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.04,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 239,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 8.92,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
    }
   }
  ]

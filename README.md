@@ -16,7 +16,7 @@ make assets test spec render
 - [x] Official G1+Dex3 and G1+Revo2 models built and validated (`tests/test_assets.py`)
 - [x] Hand spec table (1.1): `results/hand_spec.md`
 - [x] Handover environment (bars, 5 eval configs, feasibility checked)
-- [x] Stage 0 / A: Dex3 source policy (`checkpoints/dex3_source_v1.pt`, model card `checkpoints/dex3_source_v1.md`, Stage A results `results/eval/stageA.json`)
+- [x] Stage 0 / A: Dex3 source policy (`checkpoints/dex3_source_v2.pt`, model card `checkpoints/dex3_source_v2.md`, Stage A results `results/eval/stageA.json`)
 - [ ] Stage B: retargeting only
 - [ ] Stage C: retargeting + fine-tuning
 - [ ] Evaluation, videos, report

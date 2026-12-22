@@ -15,7 +15,7 @@ over fingertips and steps. Desired = forward kinematics of the commanded hand ta
 or the source-embodiment fingertip targets the retargeting layer was asked to reproduce (B).
 
 Usage:
-  OMP_NUM_THREADS=1 python scripts/eval_policy.py --agent source --ckpt checkpoints/dex3_source_v1.pt \
+  OMP_NUM_THREADS=1 python scripts/eval_policy.py --agent source --ckpt checkpoints/dex3_source_v2.pt \
       --hand dex3 --label stageA --out results/eval/stageA.json
 """
 from __future__ import annotations

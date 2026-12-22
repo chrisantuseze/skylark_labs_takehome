@@ -31,6 +31,11 @@
   - BC on 1000 expert episodes → student 87.3%. DAgger round 1 → 89.0%; rounds 2–3 degraded (77.3%, 34.0%) because the expert's labels depend on hidden stage state. Round 1 frozen as `checkpoints/dex3_source_v1.pt` (model card `checkpoints/dex3_source_v1.md`).
   - **Stage A** (`results/eval/stageA.json`): C1 100%, C2 94.0%, C3 89.3%, C4 0% (capsule grasped every time, dropped at the handover), C5 62.7%. Teacher reference (`results/eval/expert_dex3.json`): 100 / 96.7 / 98.0 / 66.7 / 80.7%.
   - `scripts/eval_policy.py` has an agent registry ready for the Stage B/C agents and logs every assignment metric, including fingertip and wrist tracking error.
+- **Dec 21 (Day 2, revisited): DAgger diagnosis, C4 fix, `dex3_source_v2`.**
+  - C4 (v1 0%): the student grasped and handed over the capsule but never opened the right hand. Added object-size randomisation, the task phase and time-in-phase to the observation, and an observable release trigger in the expert (DEVIATIONS L13).
+  - Found and fixed a teacher bug: under student roll-in, 24.5% of holding steps were labelled more open than the hand. Labels now follow the measured hand state; 0.0% after the fix, expert unchanged (85.8%).
+  - DAgger still degrades (v3a step mixing 0.85 → 0.78 → 0.51; v3b switch + warm start 0.87 → 0.44 → 0.13 → 0.16). Cause: the stateful expert's labels on student-driven states are inconsistent (DEVIATIONS L12). BC+DART round 0 frozen as `checkpoints/dex3_source_v2.pt` (model card `checkpoints/dex3_source_v2.md`); v1 superseded.
+  - **Stage A (v2)**: C1 100%, C2 90.7%, C3 91.3%, **C4 82.0%** (was 0%), C5 57.3% (grasp 84%). Teacher: 100 / 95.3 / 98.7 / 59.3 / 72.7%.
 
 ## 0. What the graders actually reward
 
@@ -138,7 +143,7 @@ Stage A uses the same loop with the Dex3 model and identity retargeting.
 ### Day 2: Wed Dec 23: Stage 0 source policy and Stage A ✅ DONE (Dec 21)
 - [ ] **Scripted Dex3 expert** (privileged, uses object pose): wrist waypoint planner + G1 arm IK (mink), with grasps chosen from a small per-object grasp library. Hand closure is driven by a **Dex3 grasp synergy** fitted by PCA on hand joint states from Unitree's public `G1_Dex3_*` LeRobot datasets (record dataset name, revision, and license). Generate about 500–1000 successful randomized episodes in parallel on 64 cores.
 - [ ] **Source policy π_src:** an MLP (3×512, about 1 M parameters). Observations: 14 arm q/dq, 14 Dex3 q, fingertip positions, object pose and velocity, target, phase one-hot, contact flags. Actions: Δwrist pose L/R (6+6), Dex3 joint targets (7+7). Pretrain with BC plus 2–3 DAgger rounds so it is closed-loop robust. Optionally add a short PPO polish on Dex3.
-- [ ] **Freeze and release** `checkpoints/dex3_source_v1.pt` with its config, data hash, and git commit. This is the "named checkpoint" from now on.
+- [x] **Freeze and release** `checkpoints/dex3_source_v2.pt` (v1 superseded) with its config, data hash, and git commit. This is the "named checkpoint" from now on.
 - [ ] **Stage A evaluation** (`scripts/eval.py --stage A`): 4 train objects + held-out, × 3 configurations, × 50 trials. This is the upper bound and reference.
 
 ### Day 3: Thu Dec 24: retargeting layer, Stage B, and why it fails (covers 1.3 and 1.4)
@@ -244,7 +249,7 @@ skylark-g1-revo2/
 ├── policies/               # source_mlp.py, residual_adapter.py
 ├── scripts/                # dump_hand_spec.py, gen_demos.py, train_bc.py, train_residual.py, eval.py, render.py
 ├── eval/                   # metrics.py, failure_classifier.py, plots.py
-├── checkpoints/            # dex3_source_v1.pt, revo2_residual_v1.pt (or HF/Drive link)
+├── checkpoints/            # dex3_source_v2.pt, revo2_residual_v1.pt (or HF/Drive link)
 ├── results/                # CSVs, plots, videos/
 ├── tests/                  # test_assets.py, test_retarget.py, test_env.py
 └── report/                 # REPORT.md/pdf, SIM2REAL.md, architecture.png

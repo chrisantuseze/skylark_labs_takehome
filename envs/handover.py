@@ -86,6 +86,8 @@ class TaskConfig:
     friction: tuple[float, float] = (1.0, 1.0)
     actuator_gain_scale: tuple[float, float] = (1.0, 1.0)
     obj_mass: float = 0.10
+    size_scale: tuple[float, float] = (1.0, 1.0)     # cross-section (radius / width / height) scale
+    length_scale: tuple[float, float] = (1.0, 1.0)   # long-axis scale
 
     @classmethod
     def from_dict(cls, d: dict) -> "TaskConfig":
@@ -93,14 +95,18 @@ class TaskConfig:
         return cls(**d)
 
 
-def obj_half_extents(name: str) -> tuple[float, float, float]:
-    """Axis-aligned half-extents in the object's frame (long axis = y)."""
-    kind, size, _ = OBJECTS[name]
+def obj_half_extents(name: str, size=None) -> tuple[float, float, float]:
+    """Axis-aligned half-extents in the object's frame (long axis = y). `size` overrides the
+    nominal geom size (per-episode size randomisation)."""
+    kind, nominal, _ = OBJECTS[name]
+    size = nominal if size is None else size
     if kind == "box":
-        return size
-    r, h = size
+        return tuple(size[:3])
+    r, h = size[0], size[1]
     return (r, h + (r if kind == "capsule" else 0.0), r)
 
+
+PHASE_CLOCK_S = 3.0   # time-in-phase observation saturates after this many seconds
 
 PHASES = ("reach", "grasp_R", "lift", "both_hold", "release_R", "place", "done")
 
@@ -119,7 +125,8 @@ class HandoverEnv(gym.Env):
         self._index_model()
         self._nominal = dict(mass=self.model.body_mass.copy(), inertia=self.model.body_inertia.copy(),
                              friction=self.model.geom_friction.copy(), gain=self.model.actuator_gainprm.copy(),
-                             bias=self.model.actuator_biasprm.copy())
+                             bias=self.model.actuator_biasprm.copy(), geom_size=self.model.geom_size.copy(),
+                             geom_rbound=self.model.geom_rbound.copy(), geom_aabb=self.model.geom_aabb.copy())
         self.n_hand = len(HAND_ACTIVE[hand])
         self.action_space = gym.spaces.Box(-1.0, 1.0, (2 * (6 + self.n_hand),), np.float32)
         self._render_size = render_size
@@ -279,6 +286,8 @@ class HandoverEnv(gym.Env):
         m.body_mass[:] = self._nominal["mass"]; m.body_inertia[:] = self._nominal["inertia"]
         m.geom_friction[:] = self._nominal["friction"]
         m.actuator_gainprm[:] = self._nominal["gain"]; m.actuator_biasprm[:] = self._nominal["bias"]
+        m.geom_size[:] = self._nominal["geom_size"]; m.geom_rbound[:] = self._nominal["geom_rbound"]
+        m.geom_aabb[:] = self._nominal["geom_aabb"]
 
         self.obj = cfg.objects[rng.integers(len(cfg.objects))]
         b, g = self.obj_bid[self.obj], self.obj_gid[self.obj]
@@ -290,8 +299,20 @@ class HandoverEnv(gym.Env):
             for a in self.hand_act[s]:
                 m.actuator_gainprm[a, 0] *= gs; m.actuator_biasprm[a, 1] *= gs
 
-        # place active object on the table, park the rest
-        half_h = OBJECTS[self.obj][2]
+        # object size randomisation (cross-section and length), collision bounds kept consistent
+        kind = OBJECTS[self.obj][0]
+        sc, ln = rng.uniform(*cfg.size_scale), rng.uniform(*cfg.length_scale)
+        if kind == "box":
+            m.geom_size[g] *= [sc, ln, sc]
+        else:
+            m.geom_size[g, 0] *= sc; m.geom_size[g, 1] *= ln
+        self.obj_extents = np.array(obj_half_extents(self.obj, m.geom_size[g]))
+        # bounds in the geom frame (cylinders/capsules: axis = geom z)
+        ext_geom = self.obj_extents if kind == "box" else self.obj_extents[[0, 2, 1]]
+        m.geom_aabb[g] = [0, 0, 0, *ext_geom]
+        m.geom_rbound[g] = float(np.linalg.norm(ext_geom)) if kind == "box" else float(self.obj_extents[1] if kind == "capsule" else np.hypot(self.obj_extents[0], self.obj_extents[1]))
+        # place active object on the support, park the rest
+        half_h = self.obj_extents[2]
         xy = np.array(cfg.obj_xy) + rng.uniform(-cfg.obj_xy_noise, cfg.obj_xy_noise, 2)
         yaw = rng.uniform(*cfg.obj_yaw_range)
         for i, n in enumerate(OBJECTS):
@@ -323,6 +344,7 @@ class HandoverEnv(gym.Env):
         self.prev_action = np.zeros(self.action_space.shape, np.float32)
         self.t = 0
         self.phase = 0
+        self.phase_t = 0                         # control steps since the current phase began
         self.lift_z0 = d.xpos[b][2]
         self.events = dict(drop=False, dropped_phase=None, hand_hand_steps=0, hand_table_steps=0,
                            max_contact_force=0.0, excess_force_steps=0, joint_limit_steps=0,
@@ -396,6 +418,7 @@ class HandoverEnv(gym.Env):
         for _ in range(self.n_sub):
             mujoco.mj_step(m, d)
         self.t += 1
+        self.phase_t += 1
         self._update_events()
         self._update_phase()
 
@@ -498,6 +521,7 @@ class HandoverEnv(gym.Env):
             nxt = "done"
         if nxt:
             self.phase = PHASES.index(nxt)
+            self.phase_t = 0
             self.events["phase_times"][nxt] = self.t * CONTROL_DT
 
     # ---------------------------------------------------------- helpers (expert, eval)
@@ -516,7 +540,7 @@ class HandoverEnv(gym.Env):
         return bool(getattr(self, "_touch", {x: set() for x in SIDES})[s])
 
     def target_pos(self) -> np.ndarray:
-        return np.array([*self._target_xy(), SUPPORT_TOP + OBJECTS[self.obj][2]])
+        return np.array([*self._target_xy(), SUPPORT_TOP + self.obj_extents[2]])
 
     def _target_xy(self):
         return self.model.site_pos[self.target_sid][:2]
@@ -545,7 +569,7 @@ class HandoverEnv(gym.Env):
         gp_l = obj + R_o @ np.array([0, GRASP_OFFSET, 0]) + up
         pr, pl = (d.site_xpos[self.palm_sid[s]] for s in SIDES)
         hpt = d.site_xpos[self.handover_sid]
-        tgt = np.array([*self._target_xy(), SUPPORT_TOP + OBJECTS[self.obj][2]])
+        tgt = np.array([*self._target_xy(), SUPPORT_TOP + self.obj_extents[2]])
         if name == "reach":
             prog = 1 - np.tanh(8 * np.linalg.norm(pr - gp_r))
         elif name == "grasp_R":
@@ -586,7 +610,8 @@ class HandoverEnv(gym.Env):
         parts += [np.array([self._holding(touch["right"]), self._holding(touch["left"]),
                             float(getattr(self, "_obj_table", True))], dtype=np.float64)]
         # task context (embodiment-agnostic): object half-extents (x, y-length, z) and phase one-hot
-        parts += [10.0 * np.array(obj_half_extents(self.obj)), np.eye(len(PHASES))[self.phase]]
+        parts += [10.0 * self.obj_extents, np.eye(len(PHASES))[self.phase],
+                  [min(1.0, self.phase_t * CONTROL_DT / PHASE_CLOCK_S)]]
         return np.concatenate([np.ravel(p) for p in parts]).astype(np.float32)
 
     def _info(self) -> dict[str, Any]:

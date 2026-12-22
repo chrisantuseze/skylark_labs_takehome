@@ -58,6 +58,8 @@ class ExpertParams:
                    speed=rng.uniform(0.5, 0.7), handover_jitter=tuple(rng.uniform(-0.01, 0.01, 3)))
 
 
+RELEASE_AFTER_STEPS = 15   # right-hand release: steps into the both-hold phase (0.3 s)
+
 # Per-object grasp parameters (dx, ddz, squeeze) from expert sweeps under the training
 # randomisation (results/expert_sweep.md); jitter = half-width of the demo sampling range.
 OBJ_GRASP = {
@@ -131,12 +133,29 @@ class HandoverExpert:
         # aperture centre dx along the bar's normal, palm `depth` above the bar along the tilted vertical
         return gp + Ra @ np.array([self.p.dx - self.xc, 0.0, self.depth + self.p.ddz]), Ra @ self.R0[s]
 
+    def chain_progress(self, s: str, q: np.ndarray | None = None) -> float:
+        """Closing progress of the hand (measured joint positions by default) along the posture
+        chain, in chain-link units (0 = fully open aperture, len-1 = fully closed)."""
+        ch = self.chain[s]
+        q = self.env.data.qpos[self.env.hand_qadr[s]] if q is None else q
+        best_e, best_k = 1e9, 0.0
+        for i in range(len(ch) - 1):
+            d = ch[i + 1] - ch[i]
+            u = float(np.clip((q - ch[i]) @ d / (d @ d), 0.0, 1.0))
+            e = float(np.linalg.norm(ch[i] + u * d - q))
+            if e < best_e:
+                best_e, best_k = e, i + u
+        return best_k
+
     def hand_q(self, s: str, t_close: int | None) -> np.ndarray:
-        """Open aperture when t_close is None, else the posture t_close steps into closing."""
+        """Open aperture when t_close is None, else the posture t_close steps into closing.
+        State-aware: while closing or holding, the command is never more open than the hand
+        already is (a timer-only command told a hand the student had closed early to re-open,
+        which poisoned DAgger labels: 24.5% of holding steps under student roll-in)."""
         ch = self.chain[s]
         if t_close is None:
             return ch[0]
-        k = t_close / self.p.link_steps
+        k = max(t_close / self.p.link_steps, self.chain_progress(s))
         if k < len(ch) - 1:
             i = int(k)
             return ch[i] + (k - i) * (ch[i + 1] - ch[i])
@@ -146,6 +165,23 @@ class HandoverExpert:
 
     def closed_steps(self) -> int:
         return int(self.p.link_steps * (len(self.chain["right"]) + 1))
+
+    def _resync(self, obj):
+        """Re-derive the stage from the state when another controller (the DAgger student) has
+        moved the task ahead of the expert's stage machine, so labels stay a function of state."""
+        env = self.env
+        for s in SIDES:
+            st = self.stage[s]
+            if st in ("approach", "descend") and env.holding(s) and \
+                    (s == "right" or self.stage["right"] in ("hold", "lift")):
+                self._set(s, "close")
+                self.t_stage[s] = self.closed_steps()          # closing is done: confirm the hold
+        if self.stage["right"] in ("approach", "descend", "close") and env.holding("right") \
+                and self.lift_ref is None and self.hold_count["right"] >= 5:
+            z0 = env.lift_z0
+            if obj[2] > z0 + 0.03:                              # student already lifted it
+                self._set("right", "lift")
+                self.lift_ref = (env.palm_pose("right")[0].copy(), np.array([obj[0], obj[1], z0]))
 
     def _set(self, s, stage):
         self.stage[s] = stage
@@ -160,6 +196,7 @@ class HandoverExpert:
         for s in SIDES:
             self.t_stage[s] += 1
             self.hold_count[s] = self.hold_count[s] + 1 if env.holding(s) else 0
+        self._resync(obj)
         tclose = {}
         # ---------------- right hand
         s, st, t = "right", self.stage["right"], self.t_stage["right"]
@@ -200,8 +237,11 @@ class HandoverExpert:
         elif st == "hold":
             close = True
             goal = (tgt, R_t)
+            # observable trigger (phase + time in phase are in the observation): release once the
+            # left hand has finished closing and both hands have held the object for 0.3 s
+            from envs.handover import PHASES
             if self.stage["left"] in ("hold", "carry", "lower", "release", "retreat") and \
-                    self.t_stage["left"] > 10:
+                    PHASES[env.phase] == "both_hold" and env.phase_t >= RELEASE_AFTER_STEPS:
                 self._set(s, "release")
         elif st == "release":
             goal = (tgt, R_t)

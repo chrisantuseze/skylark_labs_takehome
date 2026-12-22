@@ -2,7 +2,7 @@
 download/source link"; requirement 1.5 lists embodiment, obs/action spaces, control rate and
 task distribution) from the checkpoint metadata and its Stage A evaluation.
 
-Usage: python scripts/make_model_card.py checkpoints/dex3_source_v1.pt results/eval/stageA.json
+Usage: python scripts/make_model_card.py checkpoints/dex3_source_v2.pt results/eval/stageA.json
 """
 import json
 import pathlib
