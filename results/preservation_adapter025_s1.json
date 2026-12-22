@@ -1,0 +1,10 @@
+{
+ "share": 0.20491287112236023,
+ "palm": 1.0680948495864868,
+ "hand": 0.10531206429004669,
+ "kept": 0.015477598035372424,
+ "success": 0.62,
+ "label": "adapter025_s1",
+ "residual": "checkpoints/revo2_adapter_s1",
+ "episodes": 50
+}

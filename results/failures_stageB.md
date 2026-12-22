@@ -25,6 +25,11 @@
 | stageB_chain_contact | C3 | 150 | 0.00 | 33 |  | 117 |  |  |  |  |  |  |  |
 | stageB_chain_contact | C4 | 150 | 0.00 |  |  | 149 |  |  | 1 |  |  |  |  |
 | stageB_chain_contact | C5 | 150 | 0.00 | 20 | 3 | 121 |  | 5 | 1 |  |  |  |  |
+| stageB_grasp_frame | C1 | 150 | 0.24 | 33 |  | 34 |  |  |  |  | 47 |  |  |
+| stageB_grasp_frame | C2 | 150 | 0.27 | 25 | 1 | 38 |  | 1 | 16 | 13 | 16 |  |  |
+| stageB_grasp_frame | C3 | 150 | 0.28 | 33 |  | 34 | 9 | 3 | 10 | 12 | 7 |  |  |
+| stageB_grasp_frame | C4 | 150 | 0.73 |  |  | 1 | 1 |  | 2 | 8 | 28 |  |  |
+| stageB_grasp_frame | C5 | 150 | 0.19 | 20 | 3 | 85 | 2 |  | 2 | 5 | 5 |  |  |
 | expert_revo2 | C1 | 150 | 1.00 |  |  |  |  |  |  |  |  |  |  |
 | expert_revo2 | C2 | 150 | 0.92 |  |  | 5 |  |  |  | 6 | 1 |  |  |
 | expert_revo2 | C3 | 150 | 0.76 |  |  |  |  |  |  | 36 |  |  |  |

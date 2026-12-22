@@ -45,3 +45,11 @@ observations_inverse_map:
   tips_in_palm: "Dex3 forward kinematics of the inverse-mapped configuration"
   palm_pos / target_dpos / obj_in_palm: "re-expressed for the virtual Dex3 palm"
   unchanged: [arm_q, arm_qd, palm_rot, target_drot, object state, target, handover point, flags, object extents, phase, phase clock]
+
+grasp_frame:                                   # policies/retarget.py, grasp_frame=True (final Stage B / C base)
+  when: "from the step a hand starts holding the object until it stops"
+  virtual_palm: "palm of a Dex3 hand holding this object at the Dex3 holding pose; transform to the real Revo2 palm frozen at grasp time"
+  source_sees: "virtual palm position and orientation, object in that palm, true object pose, measured Dex3 holding hand posture"
+  actions: "source palm motion applies to the virtual palm; world-frame rotations pass through, positions compensated by the frozen offset"
+  calibration: "configs/dex3_hold_frame.json from scripts/calibrate_dex3_hold.py (Dex3 source rollouts, training distribution)"
+
