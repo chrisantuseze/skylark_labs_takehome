@@ -11,3 +11,4 @@ runs/
 condaenv.*.requirements.txt
 MUJOCO_LOG.TXT
 assets/build/
+checkpoints/*_work/

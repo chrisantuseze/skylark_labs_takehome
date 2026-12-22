@@ -9,6 +9,7 @@ Postures came from a kinematic search over the hand joint space (see results/gra
 Set OMP_NUM_THREADS=1 (spawned workers x BLAS threads otherwise oversubscribe the CPU).
 """
 import itertools
+import pathlib
 import sys
 from multiprocessing import Pool
 
@@ -36,8 +37,14 @@ def run(args):
     env.reset(seed=seed, options={"config": {"objects": [obj]}})
     m, d = env.model, env.data
     seg = 6 + env.n_hand
-    post = POWER[hand] if mode == "power" else POSTURES[hand]
-    pre, pinch = np.array(post["pre"]), np.array(post["pinch"])
+    if mode == "power":
+        pre, pinch = np.array(POWER[hand]["pre"]), np.array(POWER[hand]["pinch"])
+    elif mode == "json":        # postures the expert uses (configs/grasp_postures.json)
+        import json
+        pj = json.loads((pathlib.Path(__file__).resolve().parents[1] / "configs" / "grasp_postures.json").read_text())
+        pre, pinch = np.array(pj[hand]["right"]["pregrasp"]["q"]), np.array(pj[hand]["right"]["pinch"]["q"])
+    else:
+        pre, pinch = np.array(POSTURES[hand]["pre"]), np.array(POSTURES[hand]["pinch"])
     pre_a = env.hand_action_from_q("right", pre)
     close_a = env.hand_action_from_q("right", pre + alpha * (pinch - pre))
     b = env.obj_bid[env.obj]
@@ -68,14 +75,24 @@ def run(args):
 
 if __name__ == "__main__":
     hand, mode = sys.argv[1], sys.argv[2]
-    alphas = [0.6, 0.9] if mode == "power" else [1.0, 1.3]
-    grid = list(itertools.product([hand], [mode], [0.0, -np.pi / 2, np.pi / 2], [-0.04, -0.02, 0.0, 0.02],
-                                  [0.03, 0.045, 0.065, 0.08, 0.095], alphas, ["bar"], [0]))
+    objects = sys.argv[3].split(",") if len(sys.argv) > 3 else ["bar"]
+    if len(sys.argv) > 4 and sys.argv[4] == "fine":     # per-object grid at yaw 0 only
+        grid = list(itertools.product([hand], [mode], [0.0], [-0.04, -0.03, -0.02, -0.01, 0.0, 0.01],
+                                      [0.06, 0.07, 0.08, 0.09, 0.10], [0.9, 1.0, 1.15], objects, [0]))
+    else:
+        alphas = [0.6, 0.9] if mode == "power" else [1.0, 1.3]
+        grid = list(itertools.product([hand], [mode], [0.0, -np.pi / 2, np.pi / 2], [-0.04, -0.02, 0.0, 0.02],
+                                      [0.03, 0.045, 0.065, 0.08, 0.095], alphas, objects, [0]))
     import multiprocessing as mp
     with mp.get_context("spawn").Pool(32) as p:
         res = p.map(run, grid)
     ok = [r for r in res if r[1] > 0.05]
-    print(f"{hand}: {len(ok)}/{len(res)} configs lift the bar > 5 cm")
+    print(f"{hand}: {len(ok)}/{len(res)} configs lift the object > 5 cm")
+    for o in objects:
+        ro = [r for r in res if r[0][6] == o]
+        good = [r for r in ro if r[1] > 0.05 and r[4] == 0]
+        print(f"  {o:10s}: {sum(r[1] > 0.05 for r in ro)}/{len(ro)} lift, {len(good)} with no hand-table contact; "
+              f"clean (dx, dz, alpha): {[(r[0][3], r[0][4], r[0][5]) for r in good][:8]}")
     for (h, md, yaw, dx, dz, al, o, s), lift, ph, t, ht in sorted(res, key=lambda r: -r[1])[:10]:
         print(f"  yaw {np.degrees(yaw):+4.0f} dx {dx:+.2f} dz {dz:.3f} alpha {al}: lift {lift*100:5.1f} cm  "
               f"{ph:9s} touch={','.join(x[:2] for x in t)} hand_table={ht}")

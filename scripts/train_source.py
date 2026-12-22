@@ -1,0 +1,214 @@
+"""Train the frozen Stage 0 / Stage A source policy: Dex3 handover MLP via BC + DAgger.
+
+  round 0  : N expert episodes (randomised expert parameters, DART action noise), BC on
+             (obs, clean expert action)
+  round k  : N episodes where each step executes the student action with prob 1 - beta_k
+             (else the expert's), the expert labels every visited state; aggregate and retrain
+  final    : evaluation over the training distribution; checkpoint + metadata (model card data)
+
+Episode workers use the spawn context with one env each and single-threaded torch/BLAS.
+
+Usage: OMP_NUM_THREADS=1 python scripts/train_source.py --out checkpoints/dex3_source_v1.pt
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import multiprocessing as mp
+import os
+import pathlib
+import subprocess
+import sys
+import time
+
+import numpy as np
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts"))
+
+_W = {}
+
+
+def _worker_env(hand):
+    if "env" not in _W:
+        import torch
+        torch.set_num_threads(1)
+        from envs.handover import HandoverEnv
+        _W["env"] = HandoverEnv(hand)
+    return _W["env"]
+
+
+def _worker_policy(path):
+    if path is None:
+        return None
+    if _W.get("pol_path") != path:
+        from policies.mlp import MLPPolicy
+        _W["pol"], _W["pol_path"] = MLPPolicy.load(path), path
+    return _W["pol"]
+
+
+def episode(args):
+    """One episode. beta = prob. of executing the expert action (1.0 = pure expert)."""
+    hand, cfg, seed, beta, noise, pol_path = args
+    from policies.expert import HandoverExpert
+    env = _worker_env(hand)
+    pol = _worker_policy(pol_path)
+    rng = np.random.default_rng(seed + 31337)
+    expert = HandoverExpert(env, rng=np.random.default_rng(seed + 777))
+    obs, info = env.reset(seed=seed, options={"config": cfg})
+    expert.reset()
+    O, A = [], []
+    done = False
+    while not done:
+        a_exp = expert.act()
+        O.append(obs); A.append(a_exp)
+        if pol is not None and rng.random() >= beta:
+            a = pol.act(obs)
+        else:
+            a = a_exp
+        if noise > 0:
+            a = np.clip(a + rng.normal(0, noise, a.shape), -1, 1)
+        obs, r, term, trunc, info = env.step(a)
+        done = term or trunc
+    return (np.asarray(O, np.float32), np.asarray(A, np.float32),
+            dict(seed=seed, obj=info["obj"], success=bool(info["success"]), phase=info["phase"]))
+
+
+def student_episode(args):
+    hand, cfg, seed, pol_path = args
+    env = _worker_env(hand)
+    pol = _worker_policy(pol_path)
+    obs, info = env.reset(seed=seed, options={"config": cfg})
+    done = False
+    while not done:
+        obs, r, term, trunc, info = env.step(pol.act(obs))
+        done = term or trunc
+    e = info["events"]
+    return dict(seed=seed, obj=info["obj"], success=bool(info["success"]), phase=info["phase"],
+                drop=e["dropped_phase"], t=float(info["t"]))
+
+
+def collect(pool, hand, cfg, seeds, beta, noises, pol_path):
+    jobs = [(hand, cfg, s, beta, noises[i % len(noises)], pol_path) for i, s in enumerate(seeds)]
+    res = pool.map(episode, jobs, chunksize=2)
+    O = np.concatenate([r[0] for r in res]); A = np.concatenate([r[1] for r in res])
+    return O, A, [r[2] for r in res]
+
+
+def train_bc(O, A, epochs, init=None, hidden=(512, 512, 512), lr=1e-3, bs=4096, log=print, device="auto"):
+    import torch
+    from policies.mlp import MLPPolicy
+    dev = ("cuda" if torch.cuda.is_available() else "cpu") if device == "auto" else device
+    if dev == "cpu":
+        torch.set_num_threads(32)
+    pol = MLPPolicy(O.shape[1], A.shape[1], hidden).to(dev)
+    if init is not None:
+        pol.load_state_dict(init.state_dict())
+    pol.set_normalizer(O)
+    Ot, At = torch.as_tensor(O, device=dev), torch.as_tensor(A, device=dev)
+    opt = torch.optim.AdamW(pol.parameters(), lr=lr, weight_decay=1e-5)
+    steps = epochs * max(1, len(O) // bs)
+    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, steps)
+    g = torch.Generator(device=dev).manual_seed(0)
+    n_val = max(1, len(O) // 20)
+    perm = torch.randperm(len(O), device=dev, generator=g)
+    val, tr = perm[:n_val], perm[n_val:]
+    for ep in range(epochs):
+        pol.train()
+        idx = tr[torch.randperm(len(tr), device=dev, generator=g)]
+        tot = 0.0
+        for i in range(0, len(idx) - bs + 1, bs):
+            b = idx[i:i + bs]
+            loss = ((pol(Ot[b]) - At[b]) ** 2).mean()
+            opt.zero_grad(); loss.backward(); opt.step(); sched.step()
+            tot += loss.item()
+        if ep % 10 == 9 or ep == epochs - 1:
+            pol.eval()
+            with torch.no_grad():
+                vl = ((pol(Ot[val]) - At[val]) ** 2).mean().item()
+            log(f"    epoch {ep + 1:3d} train {tot / max(1, len(idx) // bs):.5f} val {vl:.5f}")
+    pol.eval()
+    return pol.cpu()
+
+
+def git_rev() -> str:
+    try:
+        return subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip()
+    except Exception:
+        return "unknown"
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--hand", default="dex3")
+    ap.add_argument("--out", default="checkpoints/dex3_source_v1.pt")
+    ap.add_argument("--n0", type=int, default=800, help="expert episodes in round 0")
+    ap.add_argument("--n-dagger", type=int, default=400, help="episodes per DAgger round")
+    ap.add_argument("--rounds", type=int, default=3)
+    ap.add_argument("--epochs", type=int, default=60)
+    ap.add_argument("--n-eval", type=int, default=200)
+    ap.add_argument("--procs", type=int, default=56)
+    ap.add_argument("--device", default="auto", help="BC training device: auto | cpu | cuda")
+    a = ap.parse_args()
+    os.environ.setdefault("OMP_NUM_THREADS", "1")
+    from eval_expert import load_config
+    cfg = load_config("train")
+    out = ROOT / a.out
+    work = out.parent / (out.stem + "_work")
+    work.mkdir(parents=True, exist_ok=True)
+    logf = open(work / "train_log.txt", "a")
+
+    def log(msg):
+        print(msg, flush=True); logf.write(msg + "\n"); logf.flush()
+
+    t0 = time.time()
+    noises = [0.0, 0.05, 0.1, 0.2]
+    history = []
+    with mp.get_context("spawn").Pool(a.procs) as pool:
+        log(f"round 0: {a.n0} expert episodes, DART noise {noises}")
+        O, A, meta = collect(pool, a.hand, cfg, range(0, a.n0), 1.0, noises, None)
+        log(f"  {len(O)} samples, expert success {np.mean([m['success'] for m in meta]):.3f}  ({time.time() - t0:.0f}s)")
+        pol = train_bc(O, A, a.epochs, log=log, device=a.device)
+        for k in range(1, a.rounds + 1):
+            ck = work / f"round{k - 1}.pt"
+            pol.save(ck, dict(round=k - 1))
+            ev = pool.map(student_episode, [(a.hand, cfg, 900_000 + s, str(ck)) for s in range(a.n_eval)], chunksize=2)
+            sr = float(np.mean([e["success"] for e in ev]))
+            history.append(dict(round=k - 1, samples=int(len(O)), student_success=sr))
+            log(f"  student after round {k - 1}: success {sr:.3f}  ({time.time() - t0:.0f}s)")
+            beta = 0.5 ** k
+            log(f"round {k}: DAgger, {a.n_dagger} episodes, beta {beta:.3f}")
+            O2, A2, meta2 = collect(pool, a.hand, cfg, range(100_000 * k, 100_000 * k + a.n_dagger), beta,
+                                    [0.0, 0.05], str(ck))
+            O, A = np.concatenate([O, O2]), np.concatenate([A, A2])
+            log(f"  +{len(O2)} samples -> {len(O)}")
+            pol = train_bc(O, A, a.epochs, log=log, device=a.device)
+        ck = work / f"round{a.rounds}.pt"
+        pol.save(ck, dict(round=a.rounds))
+        ev = pool.map(student_episode, [(a.hand, cfg, 900_000 + s, str(ck)) for s in range(a.n_eval)], chunksize=2)
+    sr = float(np.mean([e["success"] for e in ev]))
+    history.append(dict(round=a.rounds, samples=int(len(O)), student_success=sr))
+    log(f"  final student success {sr:.3f}  ({time.time() - t0:.0f}s)")
+
+    data_hash = hashlib.sha256(O.tobytes() + A.tobytes()).hexdigest()
+    np.savez_compressed(work / "dataset.npz", obs=O, act=A)
+    from envs.handover import CONTROL_DT, HandoverEnv
+    env = HandoverEnv(a.hand)
+    meta = dict(
+        name=out.stem, embodiment=f"Unitree G1_29DoF (fixed base) + {a.hand}", hand=a.hand,
+        obs_dim=int(O.shape[1]), act_dim=int(A.shape[1]), control_hz=int(round(1 / CONTROL_DT)),
+        action_layout=dict(per_side=["dpos(3) x MAX_DPOS", "drot(3) x MAX_DROT", f"hand targets({env.n_hand}) in [-1,1]"],
+                           sides=["right", "left"]),
+        task="bimanual handover: right hand picks bar from stand, hands over to left, left places on target stand",
+        train_config=cfg, method="BC + DAgger from privileged scripted expert (policies/expert.py)",
+        rounds=a.rounds, n_expert_episodes=a.n0, n_dagger_episodes_per_round=a.n_dagger,
+        dart_noise=noises, samples=int(len(O)), data_sha256=data_hash, history=history,
+        git_commit=git_rev(), frozen=True)
+    h = pol.save(out, meta)
+    log(f"saved {out} sha256 {h}")
+
+
+if __name__ == "__main__":
+    main()

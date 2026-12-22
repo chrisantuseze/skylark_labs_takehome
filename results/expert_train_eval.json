@@ -1,0 +1,3882 @@
+{
+ "summary": {
+  "n": 240,
+  "success": 0.8958333333333334,
+  "bar": {
+   "n": 50,
+   "success": 0.88,
+   "failures": {
+    "release_R/drop": 4,
+    "lift/drop": 1,
+    "place": 1
+   }
+  },
+  "plank": {
+   "n": 57,
+   "success": 0.9824561403508771,
+   "failures": {
+    "release_R/drop": 1
+   }
+  },
+  "rod": {
+   "n": 69,
+   "success": 0.927536231884058,
+   "failures": {
+    "release_R/drop": 3,
+    "lift/drop": 2
+   }
+  },
+  "thick_rod": {
+   "n": 64,
+   "success": 0.796875,
+   "failures": {
+    "release_R/drop": 9,
+    "grasp_R/drop": 1,
+    "place/drop": 2,
+    "lift/drop": 1
+   }
+  }
+ },
+ "episodes": [
+  {
+   "seed": 0,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 7.12,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "lower"
+   }
+  },
+  {
+   "seed": 1,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 6.24,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 2,
+   "obj": "thick_rod",
+   "success": false,
+   "phase": "release_R",
+   "t": 6.72,
+   "drop": "release_R",
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "carry"
+   }
+  },
+  {
+   "seed": 3,
+   "obj": "thick_rod",
+   "success": false,
+   "phase": "release_R",
+   "t": 6.0,
+   "drop": "release_R",
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "carry"
+   }
+  },
+  {
+   "seed": 4,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.94,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 5,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.48,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 6,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 6.26,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 7,
+   "obj": "thick_rod",
+   "success": false,
+   "phase": "grasp_R",
+   "t": 4.4,
+   "drop": "grasp_R",
+   "retries": {
+    "right": 1,
+    "left": 0
+   },
+   "stage": {
+    "right": "approach",
+    "left": "wait"
+   }
+  },
+  {
+   "seed": 8,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.32,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 9,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 7.38,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 10,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 8.02,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 11,
+   "obj": "bar",
+   "success": true,
+   "phase": "done",
+   "t": 7.1000000000000005,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 12,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 11.24,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 13,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 7.3,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 14,
+   "obj": "bar",
+   "success": true,
+   "phase": "done",
+   "t": 6.140000000000001,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 15,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.86,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 16,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 8.14,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 17,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.86,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 18,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 7.92,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 19,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 5.82,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 20,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 7.74,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 21,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 5.82,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 22,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.08,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 23,
+   "obj": "bar",
+   "success": true,
+   "phase": "done",
+   "t": 6.8,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 24,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 6.640000000000001,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 25,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 5.94,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 26,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 7.42,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 27,
+   "obj": "bar",
+   "success": true,
+   "phase": "done",
+   "t": 5.98,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 28,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.32,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 29,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.54,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 30,
+   "obj": "bar",
+   "success": false,
+   "phase": "release_R",
+   "t": 6.74,
+   "drop": "release_R",
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "carry"
+   }
+  },
+  {
+   "seed": 31,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.5600000000000005,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "lower"
+   }
+  },
+  {
+   "seed": 32,
+   "obj": "thick_rod",
+   "success": false,
+   "phase": "release_R",
+   "t": 7.18,
+   "drop": "release_R",
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "carry"
+   }
+  },
+  {
+   "seed": 33,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 5.9,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 34,
+   "obj": "bar",
+   "success": true,
+   "phase": "done",
+   "t": 7.28,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 35,
+   "obj": "bar",
+   "success": true,
+   "phase": "done",
+   "t": 6.46,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 36,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 5.92,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 37,
+   "obj": "bar",
+   "success": true,
+   "phase": "done",
+   "t": 6.66,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 38,
+   "obj": "bar",
+   "success": false,
+   "phase": "lift",
+   "t": 4.68,
+   "drop": "lift",
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "lift",
+    "left": "wait"
+   }
+  },
+  {
+   "seed": 39,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.76,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "lower"
+   }
+  },
+  {
+   "seed": 40,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 5.86,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 41,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 8.700000000000001,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 42,
+   "obj": "bar",
+   "success": true,
+   "phase": "done",
+   "t": 6.5600000000000005,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 43,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.22,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 44,
+   "obj": "rod",
+   "success": false,
+   "phase": "release_R",
+   "t": 5.58,
+   "drop": "release_R",
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "carry"
+   }
+  },
+  {
+   "seed": 45,
+   "obj": "thick_rod",
+   "success": false,
+   "phase": "release_R",
+   "t": 6.42,
+   "drop": "release_R",
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "carry"
+   }
+  },
+  {
+   "seed": 46,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 8.98,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 47,
+   "obj": "bar",
+   "success": true,
+   "phase": "done",
+   "t": 5.96,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 48,
+   "obj": "bar",
+   "success": true,
+   "phase": "done",
+   "t": 6.72,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 49,
+   "obj": "bar",
+   "success": true,
+   "phase": "done",
+   "t": 7.44,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 50,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 8.620000000000001,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 51,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 7.640000000000001,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "lower"
+   }
+  },
+  {
+   "seed": 52,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.640000000000001,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 53,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.8,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 54,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 7.0,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 55,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 8.16,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 56,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 6.24,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 57,
+   "obj": "bar",
+   "success": true,
+   "phase": "done",
+   "t": 5.5,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 58,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.42,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 59,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 7.1000000000000005,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 60,
+   "obj": "bar",
+   "success": true,
+   "phase": "done",
+   "t": 8.94,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 61,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 6.42,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 62,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 6.66,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 63,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 6.74,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 64,
+   "obj": "rod",
+   "success": false,
+   "phase": "lift",
+   "t": 9.88,
+   "drop": "lift",
+   "retries": {
+    "right": 1,
+    "left": 0
+   },
+   "stage": {
+    "right": "hold",
+    "left": "approach"
+   }
+  },
+  {
+   "seed": 65,
+   "obj": "bar",
+   "success": true,
+   "phase": "done",
+   "t": 5.94,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 66,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.0,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 67,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.58,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 68,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 5.88,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 69,
+   "obj": "bar",
+   "success": true,
+   "phase": "done",
+   "t": 5.7,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 70,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 7.34,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 71,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 5.54,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "lower"
+   }
+  },
+  {
+   "seed": 72,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.54,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 73,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.74,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 74,
+   "obj": "bar",
+   "success": false,
+   "phase": "release_R",
+   "t": 6.82,
+   "drop": "release_R",
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "carry"
+   }
+  },
+  {
+   "seed": 75,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 9.040000000000001,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 76,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 7.32,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 77,
+   "obj": "bar",
+   "success": true,
+   "phase": "done",
+   "t": 6.92,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 78,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 9.34,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 79,
+   "obj": "bar",
+   "success": true,
+   "phase": "done",
+   "t": 6.9,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 80,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.1000000000000005,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 81,
+   "obj": "bar",
+   "success": true,
+   "phase": "done",
+   "t": 6.5,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 82,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.62,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 83,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 7.1000000000000005,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 84,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.44,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 85,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.22,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 86,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.38,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 87,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 7.0200000000000005,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 88,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.3,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 89,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 8.28,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 90,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 7.38,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 91,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.76,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 92,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 10.06,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 93,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 8.540000000000001,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 94,
+   "obj": "bar",
+   "success": true,
+   "phase": "done",
+   "t": 6.82,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 95,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 6.42,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 96,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 8.42,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 97,
+   "obj": "bar",
+   "success": true,
+   "phase": "done",
+   "t": 6.640000000000001,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 98,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 6.42,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 99,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.44,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "lower"
+   }
+  },
+  {
+   "seed": 100,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 10.44,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 101,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 7.12,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 102,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 6.66,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 103,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 7.26,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 104,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 7.08,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 105,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 6.88,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 106,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.04,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 107,
+   "obj": "bar",
+   "success": true,
+   "phase": "done",
+   "t": 6.44,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 108,
+   "obj": "bar",
+   "success": true,
+   "phase": "done",
+   "t": 6.24,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 109,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 9.540000000000001,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 110,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 5.8,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "lower"
+   }
+  },
+  {
+   "seed": 111,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 6.640000000000001,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 112,
+   "obj": "bar",
+   "success": true,
+   "phase": "done",
+   "t": 5.6000000000000005,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 113,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 5.76,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 114,
+   "obj": "bar",
+   "success": false,
+   "phase": "release_R",
+   "t": 6.82,
+   "drop": "release_R",
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "carry"
+   }
+  },
+  {
+   "seed": 115,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 5.32,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 116,
+   "obj": "bar",
+   "success": true,
+   "phase": "done",
+   "t": 6.92,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 117,
+   "obj": "bar",
+   "success": true,
+   "phase": "done",
+   "t": 6.84,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 118,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 6.7,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 119,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 6.9,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 120,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 5.76,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "lower"
+   }
+  },
+  {
+   "seed": 121,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 6.1000000000000005,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 122,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 7.6000000000000005,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 123,
+   "obj": "bar",
+   "success": true,
+   "phase": "done",
+   "t": 5.76,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 124,
+   "obj": "thick_rod",
+   "success": false,
+   "phase": "place",
+   "t": 6.68,
+   "drop": "release_R",
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "carry"
+   }
+  },
+  {
+   "seed": 125,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 6.94,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 126,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 7.0600000000000005,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 127,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 5.92,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 128,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 5.86,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 129,
+   "obj": "rod",
+   "success": false,
+   "phase": "release_R",
+   "t": 7.58,
+   "drop": "release_R",
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "carry"
+   }
+  },
+  {
+   "seed": 130,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 7.32,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 131,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 7.0600000000000005,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 132,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 7.62,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 133,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.5600000000000005,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 134,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.4,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 135,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 6.82,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "lower"
+   }
+  },
+  {
+   "seed": 136,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 10.18,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 137,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 6.42,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "lower"
+   }
+  },
+  {
+   "seed": 138,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.48,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 139,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 8.9,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 140,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.140000000000001,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 141,
+   "obj": "plank",
+   "success": false,
+   "phase": "release_R",
+   "t": 5.84,
+   "drop": "release_R",
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "carry"
+   }
+  },
+  {
+   "seed": 142,
+   "obj": "bar",
+   "success": true,
+   "phase": "done",
+   "t": 5.9,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 143,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 7.72,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 144,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 5.88,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "lower"
+   }
+  },
+  {
+   "seed": 145,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 7.6000000000000005,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 146,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 5.94,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 147,
+   "obj": "bar",
+   "success": true,
+   "phase": "done",
+   "t": 7.0,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 148,
+   "obj": "bar",
+   "success": true,
+   "phase": "done",
+   "t": 6.6000000000000005,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 149,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 5.62,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "lower"
+   }
+  },
+  {
+   "seed": 150,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 9.16,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 151,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.92,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "lower"
+   }
+  },
+  {
+   "seed": 152,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 5.92,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 153,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 7.1000000000000005,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 154,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 7.26,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 155,
+   "obj": "bar",
+   "success": true,
+   "phase": "done",
+   "t": 7.2,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 156,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 7.24,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 157,
+   "obj": "bar",
+   "success": true,
+   "phase": "done",
+   "t": 6.9,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 158,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 5.94,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 159,
+   "obj": "thick_rod",
+   "success": false,
+   "phase": "lift",
+   "t": 4.84,
+   "drop": "lift",
+   "retries": {
+    "right": 1,
+    "left": 0
+   },
+   "stage": {
+    "right": "approach",
+    "left": "wait"
+   }
+  },
+  {
+   "seed": 160,
+   "obj": "bar",
+   "success": true,
+   "phase": "done",
+   "t": 6.4,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 161,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 7.26,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 162,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 5.5600000000000005,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "lower"
+   }
+  },
+  {
+   "seed": 163,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 6.2,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 164,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.16,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "lower"
+   }
+  },
+  {
+   "seed": 165,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 7.0600000000000005,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 166,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.36,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 167,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 7.5600000000000005,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 168,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 6.0,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 169,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.82,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 170,
+   "obj": "thick_rod",
+   "success": false,
+   "phase": "release_R",
+   "t": 7.2,
+   "drop": "release_R",
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "carry"
+   }
+  },
+  {
+   "seed": 171,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.5,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 172,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 5.9,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 173,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.5200000000000005,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 174,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 7.4,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 175,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 5.84,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "lower"
+   }
+  },
+  {
+   "seed": 176,
+   "obj": "bar",
+   "success": true,
+   "phase": "done",
+   "t": 8.64,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 177,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 8.88,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 178,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.4,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "lower"
+   }
+  },
+  {
+   "seed": 179,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.88,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 180,
+   "obj": "bar",
+   "success": true,
+   "phase": "done",
+   "t": 5.54,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 181,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 7.92,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 182,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.9,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 183,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 9.16,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 184,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 5.58,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 185,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 6.4,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 186,
+   "obj": "bar",
+   "success": true,
+   "phase": "done",
+   "t": 5.8,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 187,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.42,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "lower"
+   }
+  },
+  {
+   "seed": 188,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 6.7,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 189,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 6.2,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 190,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 7.08,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 191,
+   "obj": "bar",
+   "success": true,
+   "phase": "done",
+   "t": 6.0,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 192,
+   "obj": "thick_rod",
+   "success": false,
+   "phase": "place",
+   "t": 7.66,
+   "drop": "place",
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 193,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 5.72,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "lower"
+   }
+  },
+  {
+   "seed": 194,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 8.26,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 195,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 6.98,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 196,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 6.48,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 197,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 7.16,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 198,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 6.12,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 199,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 6.38,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 200,
+   "obj": "bar",
+   "success": true,
+   "phase": "done",
+   "t": 7.26,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 201,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 6.5,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 202,
+   "obj": "bar",
+   "success": true,
+   "phase": "done",
+   "t": 6.26,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 203,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 6.5200000000000005,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 204,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.08,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 205,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 5.94,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "lower"
+   }
+  },
+  {
+   "seed": 206,
+   "obj": "rod",
+   "success": false,
+   "phase": "lift",
+   "t": 4.94,
+   "drop": "lift",
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "hold",
+    "left": "approach"
+   }
+  },
+  {
+   "seed": 207,
+   "obj": "bar",
+   "success": true,
+   "phase": "done",
+   "t": 7.98,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 208,
+   "obj": "thick_rod",
+   "success": false,
+   "phase": "release_R",
+   "t": 8.5,
+   "drop": "release_R",
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "carry"
+   }
+  },
+  {
+   "seed": 209,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 5.24,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 210,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 6.1000000000000005,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 211,
+   "obj": "bar",
+   "success": true,
+   "phase": "done",
+   "t": 6.5600000000000005,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "lower"
+   }
+  },
+  {
+   "seed": 212,
+   "obj": "bar",
+   "success": true,
+   "phase": "done",
+   "t": 7.32,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 213,
+   "obj": "bar",
+   "success": true,
+   "phase": "done",
+   "t": 5.96,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 214,
+   "obj": "bar",
+   "success": false,
+   "phase": "place",
+   "t": 12.0,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "carry"
+   }
+  },
+  {
+   "seed": 215,
+   "obj": "thick_rod",
+   "success": false,
+   "phase": "release_R",
+   "t": 7.18,
+   "drop": "release_R",
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "carry"
+   }
+  },
+  {
+   "seed": 216,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 7.2,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 217,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.18,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 218,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 7.74,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 219,
+   "obj": "bar",
+   "success": false,
+   "phase": "release_R",
+   "t": 6.3,
+   "drop": "release_R",
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "carry"
+   }
+  },
+  {
+   "seed": 220,
+   "obj": "thick_rod",
+   "success": false,
+   "phase": "release_R",
+   "t": 5.12,
+   "drop": "release_R",
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "carry"
+   }
+  },
+  {
+   "seed": 221,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 5.94,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "lower"
+   }
+  },
+  {
+   "seed": 222,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 7.24,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 223,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 5.32,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 224,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 7.12,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "lower"
+   }
+  },
+  {
+   "seed": 225,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.08,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 226,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 8.18,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 227,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 6.08,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 228,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 7.44,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 229,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 9.48,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 230,
+   "obj": "rod",
+   "success": false,
+   "phase": "release_R",
+   "t": 6.72,
+   "drop": "release_R",
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "release",
+    "left": "hold"
+   }
+  },
+  {
+   "seed": 231,
+   "obj": "bar",
+   "success": true,
+   "phase": "done",
+   "t": 6.96,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 232,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.26,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 233,
+   "obj": "bar",
+   "success": true,
+   "phase": "done",
+   "t": 7.0200000000000005,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 234,
+   "obj": "plank",
+   "success": true,
+   "phase": "done",
+   "t": 5.76,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "release"
+   }
+  },
+  {
+   "seed": 235,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 9.08,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 236,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 6.62,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "lower"
+   }
+  },
+  {
+   "seed": 237,
+   "obj": "thick_rod",
+   "success": true,
+   "phase": "done",
+   "t": 7.54,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 238,
+   "obj": "rod",
+   "success": true,
+   "phase": "done",
+   "t": 8.8,
+   "drop": null,
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "retreat"
+   }
+  },
+  {
+   "seed": 239,
+   "obj": "thick_rod",
+   "success": false,
+   "phase": "release_R",
+   "t": 6.44,
+   "drop": "release_R",
+   "retries": {
+    "right": 0,
+    "left": 0
+   },
+   "stage": {
+    "right": "retreat",
+    "left": "carry"
+   }
+  }
+ ]
+}

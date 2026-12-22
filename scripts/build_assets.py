@@ -111,6 +111,90 @@ def find_body(spec_or_model, side: str, suffix: str):
     raise KeyError(f"{side}_{suffix}")
 
 
+PALM_BODIES = ("hand_palm_link", "base_link", "base2_link")
+
+
+def geom_vertices(model: mujoco.MjModel, g: int) -> np.ndarray:
+    """Vertices of a mesh geom (or the 8 corners of a box geom) in its body's frame."""
+    if model.geom_type[g] == mujoco.mjtGeom.mjGEOM_MESH:
+        mid = model.geom_dataid[g]
+        v = model.mesh_vert[model.mesh_vertadr[mid]: model.mesh_vertadr[mid] + model.mesh_vertnum[mid]]
+    elif model.geom_type[g] == mujoco.mjtGeom.mjGEOM_BOX:
+        v = np.array([[sx, sy, sz] for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)]) * model.geom_size[g]
+    else:
+        return np.zeros((0, 3))
+    mat = np.zeros(9); mujoco.mju_quat2Mat(mat, model.geom_quat[g])
+    return v @ mat.reshape(3, 3).T + model.geom_pos[g]
+
+
+def fit_primitive(v: np.ndarray, kind: str) -> dict:
+    """Principal-axis fit of a capsule (finger links) or box (palm) to mesh vertices."""
+    c = v.mean(0)
+    w, U = np.linalg.eigh(np.cov((v - c).T))
+    U = U[:, ::-1]                                    # columns: major -> minor axis
+    if np.linalg.det(U) < 0:
+        U[:, 2] *= -1
+    loc = (v - c) @ U
+    if kind == "box":
+        lo, hi = np.percentile(loc, 1, axis=0), np.percentile(loc, 99, axis=0)
+        q = np.zeros(4); mujoco.mju_mat2Quat(q, U.flatten())
+        return dict(type="box", pos=(c + U @ ((lo + hi) / 2)).tolist(), size=((hi - lo) / 2).tolist(), quat=q.tolist())
+    t = loc[:, 0]
+    rad = np.linalg.norm(loc[:, 1:], axis=1)
+    r = float(np.percentile(rad, 90))
+    a, b = np.percentile(t, 1) + r, np.percentile(t, 99) - r
+    if b - a < 2e-3:                                  # short, fat link: sphere
+        return dict(type="sphere", pos=(c + U[:, 0] * (a + b) / 2).tolist(), size=[r])
+    return dict(type="capsule", fromto=(c + U[:, 0] * a).tolist() + (c + U[:, 0] * b).tolist(), size=[r])
+
+
+def primitive_hand_collisions(spec: mujoco.MjSpec, raw: mujoco.MjModel, roots: list[str]) -> list[dict]:
+    """Replace every collision geom of the hands with a fitted primitive (requirement 1.2:
+    collision geometry). Mesh convex hulls fill in the concave finger pads and give
+    flickering edge contacts in grasps; fitted capsules/boxes are standard in dexterous sim.
+    Visual geoms (contype 0) are kept. The same procedure is applied to both hands."""
+    log = []
+    for side in ("left", "right"):
+        hand_bodies = []
+        for b in spec.bodies:
+            base = b.name.lower().removeprefix(side + "_")
+            if b.name.lower().startswith(side) and (base in PALM_BODIES or
+                                                    any(base.startswith(r.lower()) for r in roots)):
+                stack = [b]
+                while stack:
+                    x = stack.pop(); hand_bodies.append(x); stack.extend(x.bodies)
+        for b in {x.name: x for x in hand_bodies}.values():
+            bid = raw.body(b.name).id
+            raw_geoms = [g for g in range(raw.ngeom) if raw.geom_bodyid[g] == bid]
+            for sg, g in zip(b.geoms, raw_geoms):
+                if sg.contype == 0 and sg.conaffinity == 0:
+                    continue                          # visual geom
+                v = geom_vertices(raw, g)
+                if len(v) < 4:
+                    continue
+                if np.ptp(v, 0).max() < 3e-3:         # sub-mm marker mesh (Revo2 *_tip links)
+                    sg.contype = sg.conaffinity = 0
+                    log.append(dict(body=b.name, type="disabled_marker"))
+                    continue
+                kind = "box" if b.name.lower().removeprefix(side + "_") in PALM_BODIES else "capsule"
+                fit = fit_primitive(v, kind)
+                sg.meshname = ""
+                if kind == "box":
+                    sg.type = mujoco.mjtGeom.mjGEOM_BOX
+                    sg.pos, sg.quat, sg.size = fit["pos"], fit["quat"], fit["size"]
+                elif fit["type"] == "sphere":
+                    sg.type = mujoco.mjtGeom.mjGEOM_SPHERE
+                    sg.pos, sg.quat, sg.size = fit["pos"], [1, 0, 0, 0], fit["size"] + [0, 0]
+                else:
+                    sg.type = mujoco.mjtGeom.mjGEOM_CAPSULE
+                    sg.fromto, sg.size = fit["fromto"], fit["size"] + [0, 0]
+                sg.friction = [1.0, 0.01, 0.001]
+                sg.condim = 4
+                log.append(dict(body=b.name, **{k: np.round(v_, 4).tolist() if isinstance(v_, list) else v_
+                                                for k, v_ in fit.items()}))
+    return log
+
+
 def palm_offset(model: mujoco.MjModel, wrist: str, roots: list[str]) -> np.ndarray:
     """Centroid of finger-root link origins, expressed in the wrist_yaw frame (at qpos0)."""
     d = mujoco.MjData(model)
@@ -187,7 +271,9 @@ def build(hand: str, out_dir: pathlib.Path) -> dict:
     spec.option.cone = mujoco.mjtCone.mjCONE_ELLIPTIC
     spec.option.impratio = 10.0
 
-    raw = spec.copy().compile()  # for mesh-based tip estimation (before edits)
+    raw_spec = spec.copy()
+    raw_spec.compiler.fusestatic = False      # keep palm links as bodies (geom <-> spec mapping)
+    raw = raw_spec.compile()  # for mesh-based fits and tip estimation (before edits)
 
     # 1) remove zero-range joints (degenerate 'tip' revolutes) -> welded links
     removed = []
@@ -234,6 +320,10 @@ def build(hand: str, out_dir: pathlib.Path) -> dict:
         j.armature = np.maximum(j.armature, 0.001 if j.name in hand_active else 0.01)
         j.damping = np.maximum(j.damping, 0.01 if j.name in hand_active else 0.5)
         actuators.append(j.name)
+
+    # 3a) hand collision geometry -> fitted primitives (same procedure for both hands)
+    roots = [r for r in cfg["finger_roots"]]
+    prim_log = primitive_hand_collisions(spec, raw, roots)
 
     # 3b) self-collision: URDF meshes compile to convex hulls that overlap at qpos0
     #     (thumb links vs wrist_pitch / palm). Exclude hand-link <-> wrist/palm pairs only;
@@ -294,7 +384,8 @@ def build(hand: str, out_dir: pathlib.Path) -> dict:
     info = dict(hand=hand, hand_velocity_limits=hand_vel, body_urdf=str(HANDS[hand]["body_urdf"].relative_to(ROOT)),
                 hand_urdf=str(cfg["urdf"].relative_to(ROOT)), graft=graft, nq=model.nq, nu=model.nu,
                 neq=model.neq, removed_zero_range_joints=removed, mimic_couplings=mimics,
-                actuated_joints=actuators, sites=sites, contact_excludes=len(excludes))
+                actuated_joints=actuators, sites=sites, contact_excludes=len(excludes),
+                collision_primitives=prim_log)
     (out_dir / f"g1_{hand}.json").write_text(json.dumps(info, indent=2))
     return info
 

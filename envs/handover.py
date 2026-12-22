@@ -37,6 +37,14 @@ T_MAX = 12.0
 MAX_DPOS = 0.01      # m per control step (0.5 m/s)
 MAX_DROT = 0.08      # rad per control step
 TABLE_TOP = -0.05    # z of table surface (pelvis frame = world)
+# Objects rest on a narrow stand under their middle (source) and are placed on a matching
+# stand at the target, so the overhanging ends can be wrapped by either hand. On the bare
+# table a 3-4 cm bar leaves no room under it and the hands can only pinch it from the side.
+STAND_H = 0.04                       # stand height above the table (m)
+STAND_HALF = (0.03, 0.025)           # stand half-extents (x, y): 6 cm deep, 5 cm wide
+LIP = (0.0025, 0.006)                # cradle lips along both long edges: half-width, height (m);
+                                     # stop released cylinders from rolling off
+SUPPORT_TOP = TABLE_TOP + STAND_H
 SIDES = ("right", "left")
 ARM_JOINTS = ("shoulder_pitch", "shoulder_roll", "shoulder_yaw", "elbow",
               "wrist_roll", "wrist_pitch", "wrist_yaw")
@@ -83,6 +91,15 @@ class TaskConfig:
     def from_dict(cls, d: dict) -> "TaskConfig":
         d = {k: (tuple(v) if isinstance(v, list) else v) for k, v in d.items()}
         return cls(**d)
+
+
+def obj_half_extents(name: str) -> tuple[float, float, float]:
+    """Axis-aligned half-extents in the object's frame (long axis = y)."""
+    kind, size, _ = OBJECTS[name]
+    if kind == "box":
+        return size
+    r, h = size
+    return (r, h + (r if kind == "capsule" else 0.0), r)
 
 
 PHASES = ("reach", "grasp_R", "lift", "both_hold", "release_R", "place", "done")
@@ -138,8 +155,18 @@ class HandoverEnv(gym.Env):
         table = wb.add_body(name="table", pos=[0.40, 0.0, TABLE_TOP - 0.02])
         table.add_geom(name="table_top", type=mujoco.mjtGeom.mjGEOM_BOX, size=[0.20, 0.40, 0.02],
                        rgba=[0.55, 0.45, 0.35, 1], friction=[1.0, 0.005, 0.0001])
+        for name, rgba in (("stand_src", [0.4, 0.4, 0.45, 1]), ("stand_tgt", [0.2, 0.6, 0.3, 1])):
+            sb = wb.add_body(name=name, pos=[0.3, 0.0, TABLE_TOP])
+            sb.add_geom(name=name, type=mujoco.mjtGeom.mjGEOM_BOX,
+                        size=[STAND_HALF[0], STAND_HALF[1], STAND_H / 2],
+                        pos=[0, 0, STAND_H / 2], rgba=rgba, friction=[1.0, 0.005, 0.0001])
+            for k, sx in enumerate((-1, 1)):
+                sb.add_geom(name=f"{name}_lip{k}", type=mujoco.mjtGeom.mjGEOM_BOX,
+                            size=[LIP[0], STAND_HALF[1], LIP[1] / 2],
+                            pos=[sx * (STAND_HALF[0] - LIP[0]), 0, STAND_H + LIP[1] / 2], rgba=rgba,
+                            friction=[1.0, 0.005, 0.0001])
         wb.add_site(name="target", type=mujoco.mjtGeom.mjGEOM_CYLINDER, size=[0.03, 0.001, 0],
-                    pos=[0.30, 0.18, TABLE_TOP + 0.001], rgba=[0, 0.8, 0, 0.5])
+                    pos=[0.30, 0.18, SUPPORT_TOP + 0.001], rgba=[0, 0.8, 0, 0.5])
         wb.add_site(name="handover_pt", size=[0.01, 0, 0], pos=[0.32, 0.0, 0.10], rgba=[1, 1, 0, 0.3])
         for i, (name, (gtype, size, _)) in enumerate(OBJECTS.items()):
             b = wb.add_body(name=f"obj_{name}", pos=[10.0 + i, 0, -0.75])
@@ -176,6 +203,11 @@ class HandoverEnv(gym.Env):
         self.target_sid = m.site("target").id
         self.handover_sid = m.site("handover_pt").id
         self.table_gid = m.geom("table_top").id
+        self.stand_gid = {k: m.geom(f"stand_{k}").id for k in ("src", "tgt")}
+        self.stand_bid = {k: m.body(f"stand_{k}").id for k in ("src", "tgt")}
+        self.stand_geoms = {k: {g for g in range(m.ngeom) if m.geom_bodyid[g] == self.stand_bid[k]}
+                            for k in ("src", "tgt")}
+        self.support_gids = {self.table_gid, *self.stand_geoms["src"], *self.stand_geoms["tgt"]}
         self.obj_bid = {n: m.body(f"obj_{n}").id for n in OBJECTS}
         self.obj_gid = {n: m.geom(f"obj_{n}_geom").id for n in OBJECTS}
         self.obj_qadr = {n: m.jnt_qposadr[m.joint(f"obj_{n}_free").id] for n in OBJECTS}
@@ -199,7 +231,7 @@ class HandoverEnv(gym.Env):
         self.q_nominal = self._solve_start_pose()
 
     # palm-down start ("handshake" palm frame rotated about x so the palm normal points down)
-    START_PALM = {"right": ((0.24, -0.20, 0.10), -np.pi / 2), "left": ((0.24, 0.20, 0.10), np.pi / 2)}
+    START_PALM = {"right": ((0.24, -0.20, 0.16), -np.pi / 2), "left": ((0.24, 0.20, 0.16), np.pi / 2)}
 
     def _solve_start_pose(self) -> dict[str, np.ndarray]:
         """Kinematic IK for the start posture: each palm above its side of the table, palm
@@ -265,13 +297,17 @@ class HandoverEnv(gym.Env):
         for i, n in enumerate(OBJECTS):
             qa = self.obj_qadr[n]
             if n == self.obj:
-                d.qpos[qa:qa + 3] = [xy[0], xy[1], TABLE_TOP + half_h + 0.001]
+                d.qpos[qa:qa + 3] = [xy[0], xy[1], SUPPORT_TOP + half_h + 0.001]
                 d.qpos[qa + 3:qa + 7] = [np.cos(yaw / 2), 0, 0, np.sin(yaw / 2)]
             else:
                 d.qpos[qa:qa + 3] = [10.0 + i, 0, -0.79 + 0.07]
                 d.qpos[qa + 3:qa + 7] = [1, 0, 0, 0]
         txy = np.array(cfg.target_xy) + rng.uniform(-cfg.target_noise, cfg.target_noise, 2)
         m.site_pos[self.target_sid][:2] = txy
+        # stands: source under the object's centre (same yaw), target under the target site
+        m.body_pos[self.stand_bid["src"]][:2] = xy
+        m.body_quat[self.stand_bid["src"]] = [np.cos(yaw / 2), 0, 0, np.sin(yaw / 2)]
+        m.body_pos[self.stand_bid["tgt"]][:2] = txy
 
         # arms at nominal pose, hands open
         for s in SIDES:
@@ -382,7 +418,7 @@ class HandoverEnv(gym.Env):
         m, d = self.model, self.data
         og = self.obj_gid[self.obj]
         touch = {s: set() for s in SIDES}
-        hand_hand = hand_table = obj_table = False
+        hand_hand = hand_table = obj_table = on_tgt = False
         max_f = 0.0
         f6 = np.zeros(6)
         for i in range(d.ncon):
@@ -396,12 +432,15 @@ class HandoverEnv(gym.Env):
                     touch[other[0]].add(other[1])
                     mujoco.mj_contactForce(m, d, i, f6)
                     max_f = max(max_f, abs(f6[0]))
-                if og2 == self.table_gid:
+                if og2 in self.support_gids:
                     obj_table = True
+                if og2 in self.stand_geoms["tgt"]:
+                    on_tgt = True
             elif a1 and a2 and a1[0] != a2[0]:
                 hand_hand = True
-            elif (a1 and g2 == self.table_gid) or (a2 and g1 == self.table_gid):
+            elif (a1 and g2 in self.support_gids) or (a2 and g1 in self.support_gids):
                 hand_table = True
+        self._on_target_stand = on_tgt
         return touch, hand_hand, hand_table, obj_table, max_f
 
     @staticmethod
@@ -431,7 +470,7 @@ class HandoverEnv(gym.Env):
         lifted_once = self.phase >= PHASES.index("lift")
         placing = PHASES[self.phase] in ("place", "done")
         # drop: object hits the table (or falls below it) after lift and before the place phase
-        if lifted_once and not placing and (ot or obj_z < TABLE_TOP):
+        if lifted_once and not placing and (ot or obj_z < SUPPORT_TOP):
             ev["drop"] = True
             ev["dropped_phase"] = PHASES[self.phase]
         if obj_z < TABLE_TOP - 0.1:
@@ -461,6 +500,24 @@ class HandoverEnv(gym.Env):
             self.phase = PHASES.index(nxt)
             self.events["phase_times"][nxt] = self.t * CONTROL_DT
 
+    # ---------------------------------------------------------- helpers (expert, eval)
+    def obj_pose(self) -> tuple[np.ndarray, np.ndarray]:
+        b = self.obj_bid[self.obj]
+        return self.data.xpos[b].copy(), self.data.xmat[b].reshape(3, 3).copy()
+
+    def palm_pose(self, s: str) -> tuple[np.ndarray, np.ndarray]:
+        sid = self.palm_sid[s]
+        return self.data.site_xpos[sid].copy(), self.data.site_xmat[sid].reshape(3, 3).copy()
+
+    def holding(self, s: str) -> bool:
+        return self._holding(getattr(self, "_touch", {x: set() for x in SIDES})[s])
+
+    def touching(self, s: str) -> bool:
+        return bool(getattr(self, "_touch", {x: set() for x in SIDES})[s])
+
+    def target_pos(self) -> np.ndarray:
+        return np.array([*self._target_xy(), SUPPORT_TOP + OBJECTS[self.obj][2]])
+
     def _target_xy(self):
         return self.model.site_pos[self.target_sid][:2]
 
@@ -469,8 +526,12 @@ class HandoverEnv(gym.Env):
         b = self.obj_bid[self.obj]
         p = d.xpos[b]
         v = d.cvel[b]
-        upright = d.xmat[b].reshape(3, 3)[2, 2] > 0.9      # body z stays up (lying flat)
-        return (np.linalg.norm(p[:2] - self._target_xy()) < 0.03 and self._obj_table and upright
+        R = d.xmat[b].reshape(3, 3)
+        if OBJECTS[self.obj][0] in ("cylinder", "capsule"):
+            upright = abs(R[2, 1]) < 0.26                    # long axis level within 15 deg (roll is a symmetry)
+        else:
+            upright = R[2, 2] > 0.9                          # box lies on its original face
+        return (np.linalg.norm(p[:2] - self._target_xy()) < 0.03 and self._on_target_stand and upright
                 and np.linalg.norm(v[3:]) < 0.05)
 
     def _phi(self) -> float:
@@ -484,7 +545,7 @@ class HandoverEnv(gym.Env):
         gp_l = obj + R_o @ np.array([0, GRASP_OFFSET, 0]) + up
         pr, pl = (d.site_xpos[self.palm_sid[s]] for s in SIDES)
         hpt = d.site_xpos[self.handover_sid]
-        tgt = np.array([*self._target_xy(), TABLE_TOP + OBJECTS[self.obj][2]])
+        tgt = np.array([*self._target_xy(), SUPPORT_TOP + OBJECTS[self.obj][2]])
         if name == "reach":
             prog = 1 - np.tanh(8 * np.linalg.norm(pr - gp_r))
         elif name == "grasp_R":
@@ -510,15 +571,22 @@ class HandoverEnv(gym.Env):
             parts += [d.qpos[self.arm_qadr[s]], 0.1 * d.qvel[self.arm_dadr[s]], d.qpos[self.hand_qadr[s]]]
             pp, pR = d.site_xpos[self.palm_sid[s]], d.site_xmat[self.palm_sid[s]].reshape(3, 3)
             parts += [pp, pR[:, :2].T.flatten()]
+            # controller state: commanded palm target relative to the actual palm
+            tp, tR = self.palm_target[s] if hasattr(self, "palm_target") else (pp, pR)
+            qe = np.zeros(4); mujoco.mju_mat2Quat(qe, (tR @ pR.T).flatten())
+            re = np.zeros(3); mujoco.mju_quat2Vel(re, qe, 1.0)
+            parts += [10.0 * (tp - pp), re]
             parts += [pR.T @ (d.site_xpos[t] - pp) for t in self.tip_sid[s]]
             parts += [np.tanh(np.array([d.sensordata[a] for a in self.touch_adr[s]]))]
             parts += [pR.T @ (obj_p - pp)]
         v = np.zeros(6); mujoco.mj_objectVelocity(m, d, mujoco.mjtObj.mjOBJ_BODY, b, v, 0)
         parts += [obj_p, obj_R[:, :2].T.flatten(), 0.1 * v]
-        parts += [np.array([*self._target_xy(), TABLE_TOP]), d.site_xpos[self.handover_sid]]
+        parts += [np.array([*self._target_xy(), SUPPORT_TOP]), d.site_xpos[self.handover_sid]]
         touch = getattr(self, "_touch", {s: set() for s in SIDES})
         parts += [np.array([self._holding(touch["right"]), self._holding(touch["left"]),
                             float(getattr(self, "_obj_table", True))], dtype=np.float64)]
+        # task context (embodiment-agnostic): object half-extents (x, y-length, z) and phase one-hot
+        parts += [10.0 * np.array(obj_half_extents(self.obj)), np.eye(len(PHASES))[self.phase]]
         return np.concatenate([np.ravel(p) for p in parts]).astype(np.float32)
 
     def _info(self) -> dict[str, Any]:
