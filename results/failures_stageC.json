@@ -1,0 +1,92 @@
+[
+ {
+  "label": "stageC_dagger",
+  "configs": {
+   "C1_nominal": {
+    "n": 150,
+    "success": 150,
+    "modes": {}
+   },
+   "C2_pose_shift": {
+    "n": 150,
+    "success": 118,
+    "modes": {
+     "F7": 16,
+     "F3": 10,
+     "F5": 1,
+     "F8": 4,
+     "F6": 1
+    }
+   },
+   "C3_physics_shift": {
+    "n": 150,
+    "success": 112,
+    "modes": {
+     "F3": 6,
+     "F6": 1,
+     "F7": 28,
+     "F8": 3
+    }
+   },
+   "C4_heldout_object": {
+    "n": 150,
+    "success": 147,
+    "modes": {
+     "F3": 3
+    }
+   },
+   "C5_heldout_pose": {
+    "n": 150,
+    "success": 81,
+    "modes": {
+     "F1": 19,
+     "F7": 32,
+     "F8": 4,
+     "F3": 8,
+     "F6": 4,
+     "F10": 1,
+     "F5": 1
+    }
+   }
+  }
+ },
+ {
+  "label": "expert_revo2",
+  "configs": {
+   "C1_nominal": {
+    "n": 150,
+    "success": 150,
+    "modes": {}
+   },
+   "C2_pose_shift": {
+    "n": 150,
+    "success": 138,
+    "modes": {
+     "F7": 6,
+     "F3": 5,
+     "F8": 1
+    }
+   },
+   "C3_physics_shift": {
+    "n": 150,
+    "success": 114,
+    "modes": {
+     "F7": 36
+    }
+   },
+   "C4_heldout_object": {
+    "n": 150,
+    "success": 150,
+    "modes": {}
+   },
+   "C5_heldout_pose": {
+    "n": 150,
+    "success": 103,
+    "modes": {
+     "F7": 46,
+     "F1": 1
+    }
+   }
+  }
+ }
+]
