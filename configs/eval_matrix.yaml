@@ -25,10 +25,13 @@ configs:
   C4_heldout_object:
     objects: [capsule]
     obj_xy_noise: 0.02
-  C5_heldout_pose:                    # yaw outside the training range, object shifted inward
+  C5_heldout_pose:                    # position outside the +-5 cm training box AND yaw outside +-30 deg
     objects: [bar, plank, rod, thick_rod]
-    obj_xy: [0.35, -0.06]
-    obj_yaw_range: [0.61, 0.79]       # 35-45 deg
+    obj_xy: [0.39, -0.07]             # training box: x 0.27-0.37
+    obj_xy_noise: 0.01
+    obj_yaw_range: [-0.61, -0.52]     # -35..-30 deg. +35..+45 deg was tried first and dropped: the
+                                      # right arm cannot reach that palm yaw (expert 31% at 35-40 deg),
+                                      # so it measured reachability, not generalisation. Expert: 75%.
 
 eval:
   trials_per_config: 50

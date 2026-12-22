@@ -164,7 +164,7 @@ def main():
         print(msg, flush=True); logf.write(msg + "\n"); logf.flush()
 
     t0 = time.time()
-    noises = [0.0, 0.05, 0.1, 0.2]
+    noises = [0.0, 0.03, 0.06, 0.1]
     history = []
     with mp.get_context("spawn").Pool(a.procs) as pool:
         log(f"round 0: {a.n0} expert episodes, DART noise {noises}")

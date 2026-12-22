@@ -1,0 +1,84 @@
+{
+ "name": "dex3_source_v1",
+ "embodiment": "Unitree G1_29DoF (fixed base) + dex3",
+ "hand": "dex3",
+ "obs_dim": 136,
+ "act_dim": 26,
+ "control_hz": 50,
+ "action_layout": {
+  "per_side": [
+   "dpos(3) x MAX_DPOS",
+   "drot(3) x MAX_DROT",
+   "hand targets(7) in [-1,1]"
+  ],
+  "sides": [
+   "right",
+   "left"
+  ]
+ },
+ "task": "bimanual handover: right hand picks bar from stand, hands over to left, left places on target stand",
+ "train_config": {
+  "objects": [
+   "bar",
+   "plank",
+   "rod",
+   "thick_rod"
+  ],
+  "obj_xy_noise": 0.05,
+  "obj_yaw_range": [
+   -0.52,
+   0.52
+  ],
+  "target_noise": 0.04,
+  "mass_scale": [
+   0.5,
+   2.0
+  ],
+  "friction": [
+   0.6,
+   1.2
+  ],
+  "actuator_gain_scale": [
+   0.8,
+   1.2
+  ]
+ },
+ "method": "BC + DAgger from privileged scripted expert (policies/expert.py)",
+ "rounds": 1,
+ "n_expert_episodes": 1000,
+ "n_dagger_episodes_per_round": 500,
+ "dart_noise": [
+  0.0,
+  0.03,
+  0.06,
+  0.1
+ ],
+ "samples": 498199,
+ "data_sha256": "67bfa95be156088be867d3307fb09812b2c9d69e7d6dfcf628d7358f06f50a34",
+ "history": [
+  {
+   "round": 0,
+   "samples": 330045,
+   "student_success": 0.8733333333333333
+  },
+  {
+   "round": 1,
+   "samples": 498199,
+   "student_success": 0.89
+  },
+  {
+   "round": 2,
+   "samples": 665684,
+   "student_success": 0.7733333333333333
+  },
+  {
+   "round": 3,
+   "samples": 835840,
+   "student_success": 0.34
+  }
+ ],
+ "git_commit": "8f4dd0fea21c25dbfb9436763cd946162fb04fd9",
+ "frozen": true,
+ "selection": "Checkpoint after DAgger round 1 of 3, selected by student success on held-out training-distribution seeds (900000-900299, disjoint from the eval-matrix seeds). Later rounds degraded (0.773, 0.340): the expert's labels depend on internal stage state (timers, retry counters) that is not in the observation, so labels on student-visited states become inconsistent.",
+ "sha256": "22f77a5c4faec77b1d364ec711970f8164a2c92a0f5171fb0dd923c9c53ccbad"
+}

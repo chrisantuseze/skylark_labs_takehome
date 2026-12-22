@@ -18,6 +18,19 @@
   - Revo2 Touch vs Basic is documented.
   - Every deviation and limitation now lives in `DEVIATIONS.md`.
 - **Source-checkpoint question resolved:** the recruiter approved Track A (self-built, documented, frozen Dex3 source policy as Stage 0).
+- **Dec 21 (Day 2, started early): scripted expert.** Getting a grasp that lifts took several fixes, each found by tracing or rendering a failure:
+  - Bars on the bare table can't be wrapped (the fingers can't get below the centre line) → objects rest on a 4 cm cradle stand under their middle (DEVIATIONS D4).
+  - Mesh convex hulls gave flickering edge contacts → fitted primitive collision geometry for both hands (L6).
+  - The pinch posture brings all three tips to one point, so the thumb swung over the bar into the index finger → **aperture grasp**: a chain of postures from 8 cm to 0.5 cm thumb–finger aperture at constant depth (`configs/grasp_postures.json`). This replaces the planned PCA grasp synergy from Unitree's datasets: a kinematic chain is reproducible and needs no external data.
+  - The left hand's approach swept through the held bar → vertical-first approach.
+  - The bar sagged in the right hand while it waited → the grasp frame follows the bar's actual axis (yaw and pitch), and the left hand pre-positions early.
+  - Released rods rolled off the stand → cradle lips; and the placement check now treats a rod's roll about its axis as a symmetry.
+  - Result: **expert 89.6%** over the training distribution (bar 88%, plank 98%, rod 93%, thick rod 80%).
+  - C5 redefined before any policy was evaluated (L11): +35 to +45° yaw was beyond the right arm's reach.
+- **Dec 21 (Day 2), source policy and Stage A done.**
+  - BC on 1000 expert episodes → student 87.3%. DAgger round 1 → 89.0%; rounds 2–3 degraded (77.3%, 34.0%) because the expert's labels depend on hidden stage state. Round 1 frozen as `checkpoints/dex3_source_v1.pt` (model card `checkpoints/dex3_source_v1.md`).
+  - **Stage A** (`results/eval/stageA.json`): C1 100%, C2 94.0%, C3 89.3%, C4 0% (capsule grasped every time, dropped at the handover), C5 62.7%. Teacher reference (`results/eval/expert_dex3.json`): 100 / 96.7 / 98.0 / 66.7 / 80.7%.
+  - `scripts/eval_policy.py` has an agent registry ready for the Stage B/C agents and logs every assignment metric, including fingertip and wrist tracking error.
 
 ## 0. What the graders actually reward
 
@@ -122,7 +135,7 @@ Stage A uses the same loop with the Dex3 model and identity retargeting.
 - [x] **Object set (changed):** *Upright 10 cm objects left no room for two 6–7 cm-wide hands, so objects are 24 cm bars lying across the body, and each hand grasps one end.* Train: `bar` (3×3×24), `plank` (2.4×4.4×24), `rod` (r 1.5, 24), `thick_rod` (r 2, 22). Held-out object: `capsule`. Held-out pose: yaw 35–45° (train ±30°) with the object shifted inward. Configs are in `configs/eval_matrix.yaml`.
 - [x] **Grasp feasibility (added):** both hands can lift the bar, but with different grasps and palm heights. See `results/grasp_feasibility.md` and `results/fingertip_workspace.png`, which also give a testable Stage B prediction.
 
-### Day 2: Wed Dec 23: Stage 0 source policy and Stage A
+### Day 2: Wed Dec 23: Stage 0 source policy and Stage A ✅ DONE (Dec 21)
 - [ ] **Scripted Dex3 expert** (privileged, uses object pose): wrist waypoint planner + G1 arm IK (mink), with grasps chosen from a small per-object grasp library. Hand closure is driven by a **Dex3 grasp synergy** fitted by PCA on hand joint states from Unitree's public `G1_Dex3_*` LeRobot datasets (record dataset name, revision, and license). Generate about 500–1000 successful randomized episodes in parallel on 64 cores.
 - [ ] **Source policy π_src:** an MLP (3×512, about 1 M parameters). Observations: 14 arm q/dq, 14 Dex3 q, fingertip positions, object pose and velocity, target, phase one-hot, contact flags. Actions: Δwrist pose L/R (6+6), Dex3 joint targets (7+7). Pretrain with BC plus 2–3 DAgger rounds so it is closed-loop robust. Optionally add a short PPO polish on Dex3.
 - [ ] **Freeze and release** `checkpoints/dex3_source_v1.pt` with its config, data hash, and git commit. This is the "named checkpoint" from now on.

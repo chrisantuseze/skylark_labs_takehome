@@ -12,3 +12,4 @@ condaenv.*.requirements.txt
 MUJOCO_LOG.TXT
 assets/build/
 checkpoints/*_work/
+!checkpoints/dex3_source_v1.pt
