@@ -43,7 +43,7 @@
    },
    "mean": 0.9773333333333334
   },
-  "Stage B (chain_contact)": {
+  "Stage B before (chain_contact)": {
    "C1_nominal": {
     "n": 150,
     "success": 0.0,
@@ -86,7 +86,222 @@
    },
    "mean": 0.0
   },
-  "Stage C: residual DAgger (3 seeds)": {
+  "Stage B (grasp frame, final)": {
+   "C1_nominal": {
+    "n": 150,
+    "success": 0.24,
+    "ci": [
+     0.17869214008148446,
+     0.31429285227428927
+    ]
+   },
+   "C2_pose_shift": {
+    "n": 150,
+    "success": 0.26666666666666666,
+    "ci": [
+     0.2023705573107324,
+     0.34261597429060303
+    ]
+   },
+   "C3_physics_shift": {
+    "n": 150,
+    "success": 0.28,
+    "ci": [
+     0.21432932072113414,
+     0.35665798050298214
+    ]
+   },
+   "C4_heldout_object": {
+    "n": 150,
+    "success": 0.7333333333333333,
+    "ci": [
+     0.657384025709397,
+     0.7976294426892675
+    ]
+   },
+   "C5_heldout_pose": {
+    "n": 150,
+    "success": 0.18666666666666668,
+    "ci": [
+     0.13242330549709996,
+     0.25655860836755046
+    ]
+   },
+   "mean": 0.3413333333333334
+  },
+  "**Stage C final: PPO residual on grasp-frame base**": {
+   "C1_nominal": {
+    "n": 450,
+    "success": 1.0,
+    "ci": [
+     0.9915353726939091,
+     1.0000000000000002
+    ]
+   },
+   "C2_pose_shift": {
+    "n": 450,
+    "success": 0.9577777777777777,
+    "ci": [
+     0.9349999406814564,
+     0.9728057783183003
+    ]
+   },
+   "C3_physics_shift": {
+    "n": 450,
+    "success": 1.0,
+    "ci": [
+     0.9915353726939091,
+     1.0000000000000002
+    ]
+   },
+   "C4_heldout_object": {
+    "n": 450,
+    "success": 1.0,
+    "ci": [
+     0.9915353726939091,
+     1.0000000000000002
+    ]
+   },
+   "C5_heldout_pose": {
+    "n": 450,
+    "success": 0.7288888888888889,
+    "ci": [
+     0.6860069831807645,
+     0.767895876319114
+    ]
+   },
+   "mean": 0.9373333333333334
+  },
+  "Stage C, PPO residual seed 0 only": {
+   "C1_nominal": {
+    "n": 150,
+    "success": 1.0,
+    "ci": [
+     0.9750288608542813,
+     1.0
+    ]
+   },
+   "C2_pose_shift": {
+    "n": 150,
+    "success": 0.96,
+    "ci": [
+     0.9154854608728422,
+     0.9815410911130965
+    ]
+   },
+   "C3_physics_shift": {
+    "n": 150,
+    "success": 1.0,
+    "ci": [
+     0.9750288608542813,
+     1.0
+    ]
+   },
+   "C4_heldout_object": {
+    "n": 150,
+    "success": 1.0,
+    "ci": [
+     0.9750288608542813,
+     1.0
+    ]
+   },
+   "C5_heldout_pose": {
+    "n": 150,
+    "success": 0.8933333333333333,
+    "ci": [
+     0.8337524992356726,
+     0.9332702046363619
+    ]
+   },
+   "mean": 0.9706666666666667
+  },
+  "Comparison: teacher adapter +-0.25, grasp-frame base (3 seeds)": {
+   "C1_nominal": {
+    "n": 450,
+    "success": 0.8222222222222222,
+    "ci": [
+     0.7842138891484715,
+     0.85477557325427
+    ]
+   },
+   "C2_pose_shift": {
+    "n": 450,
+    "success": 0.6133333333333333,
+    "ci": [
+     0.5675593495324557,
+     0.6571886682781636
+    ]
+   },
+   "C3_physics_shift": {
+    "n": 450,
+    "success": 0.56,
+    "ci": [
+     0.5138200071498737,
+     0.6051642375733954
+    ]
+   },
+   "C4_heldout_object": {
+    "n": 450,
+    "success": 0.88,
+    "ci": [
+     0.8467133420011128,
+     0.9068535412462582
+    ]
+   },
+   "C5_heldout_pose": {
+    "n": 450,
+    "success": 0.15555555555555556,
+    "ci": [
+     0.12499881142055087,
+     0.19194348739031178
+    ]
+   },
+   "mean": 0.6062222222222222
+  },
+  "Comparison: teacher residual unbounded, grasp-frame base (1 seed)": {
+   "C1_nominal": {
+    "n": 150,
+    "success": 1.0,
+    "ci": [
+     0.9750288608542813,
+     1.0
+    ]
+   },
+   "C2_pose_shift": {
+    "n": 150,
+    "success": 0.7266666666666667,
+    "ci": [
+     0.6503534444650609,
+     0.7916596391222133
+    ]
+   },
+   "C3_physics_shift": {
+    "n": 150,
+    "success": 0.6533333333333333,
+    "ci": [
+     0.5742027248462459,
+     0.7248061258157337
+    ]
+   },
+   "C4_heldout_object": {
+    "n": 150,
+    "success": 0.9333333333333333,
+    "ci": [
+     0.8816364734751868,
+     0.9633885392651903
+    ]
+   },
+   "C5_heldout_pose": {
+    "n": 150,
+    "success": 0.06666666666666667,
+    "ci": [
+     0.03661146073480972,
+     0.11836352652481318
+    ]
+   },
+   "mean": 0.676
+  },
+  "Comparison: teacher residual DAgger, chain_contact base (3 seeds)": {
    "C1_nominal": {
     "n": 450,
     "success": 1.0,
@@ -476,17 +691,38 @@
  },
  "cost": [
   {
-   "run": "checkpoints/revo2_residual_bc_s1/meta.json",
+   "run": "teacher residual DAgger, revo2_residual_bc_s1 (labels from the Revo2 scripted teacher)",
    "sim_steps": 1114381,
    "sim_episodes": 3200,
    "wall_s": 2580,
    "real_or_teleop_samples": 0
   },
   {
-   "run": "checkpoints/revo2_residual_bc_s2/meta.json",
+   "run": "teacher residual DAgger, revo2_residual_bc_s2 (labels from the Revo2 scripted teacher)",
    "sim_steps": 1086284,
    "sim_episodes": 3200,
    "wall_s": 2460,
+   "real_or_teleop_samples": 0
+  },
+  {
+   "run": "PPO residual seed 0 (36 parallel envs)",
+   "sim_steps": 10008576,
+   "sim_episodes": 72072,
+   "wall_s": 7224,
+   "real_or_teleop_samples": 0
+  },
+  {
+   "run": "PPO residual seed 1 (13 parallel envs)",
+   "sim_steps": 10000640,
+   "sim_episodes": 67934,
+   "wall_s": 16186,
+   "real_or_teleop_samples": 0
+  },
+  {
+   "run": "PPO residual seed 2 (13 parallel envs)",
+   "sim_steps": 10000640,
+   "sim_episodes": 52456,
+   "wall_s": 16169,
    "real_or_teleop_samples": 0
   }
  ]

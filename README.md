@@ -18,5 +18,7 @@ make assets test spec render
 - [x] Handover environment (bars, 5 eval configs, feasibility checked)
 - [x] Stage 0 / A: Dex3 source policy (`checkpoints/dex3_source_v3.pt`, model card `checkpoints/dex3_source_v3.md`, Stage A results `results/eval/stageA.json`)
 - [x] Stage B: retargeting only (`policies/retarget.py`, `configs/correspondence.yaml`, results `results/eval/stageB_*.json`, analysis `results/stageB_failure_analysis.md`)
-- [x] Stage C: retargeting + fine-tuning (residual on the frozen source, `scripts/train_residual_bc.py`, checkpoint `checkpoints/revo2_residual_bc/`, summary `results/stageC_summary.md`, plot `results/plots/stageC_m5.png`)
+- [x] Stage C: retargeting + fine-tuning: PPO residual on the frozen source and grasp-frame retargeting (`scripts/train_residual.py --grasp-frame`, checkpoint `checkpoints/revo2_gf_ppo_s0/`, summary `results/stageC_summary.md`, curve `results/plots/stageC_ppo_curve.png`)
+- [x] Findings log: `docs/FINDINGS.md` (major discoveries and fixes, with evidence)
+- [x] Demo videos: `results/videos/before_after/` and `results/videos/stages/` (labeled, C1–C5)
 - [ ] Evaluation, videos, report

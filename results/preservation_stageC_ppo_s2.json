@@ -1,0 +1,10 @@
+{
+ "share": 0.5224161744117737,
+ "palm": 1.0546059608459473,
+ "hand": 0.37607666850090027,
+ "kept": 0.0,
+ "success": 0.9,
+ "label": "stageC_ppo_s2",
+ "residual": "checkpoints/revo2_gf_ppo_s2",
+ "episodes": 50
+}

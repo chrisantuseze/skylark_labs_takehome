@@ -24,13 +24,14 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 
-def make_env(source, rkw, rank, seed):
+def make_env(source, rkw, rank, seed, res_cost=None):
     def _f():
         os.environ["OMP_NUM_THREADS"] = "1"
         sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "scripts"))
         from eval_expert import load_config
         from policies.residual import ResidualRevo2Env
-        env = ResidualRevo2Env(source, rkw, config=load_config("train"))
+        from policies.residual import RES_COST
+        env = ResidualRevo2Env(source, rkw, config=load_config("train"), res_cost=RES_COST if res_cost is None else res_cost)
         env.reset(seed=seed * 10_000 + rank)
         return env
     return _f
@@ -43,6 +44,7 @@ def main():
     ap.add_argument("--rp", default="follow")
     ap.add_argument("--contact-aware", action="store_true", help="contact-aware inverse hand map (policies/retarget.py)")
     ap.add_argument("--grasp-frame", action="store_true", help="grasp-frame retargeting (policies/retarget.py)")
+    ap.add_argument("--res-cost", type=float, default=None, help="penalty on the residual size (default policies/residual.py RES_COST)")
     ap.add_argument("--steps", type=int, default=10_000_000)
     ap.add_argument("--n-envs", type=int, default=48)
     ap.add_argument("--n-steps", type=int, default=256)
@@ -64,7 +66,7 @@ def main():
     if a.grasp_frame:
         rkw["grasp_frame"] = True
     src = str(ROOT / a.source)
-    venv = SubprocVecEnv([make_env(src, rkw, i, a.seed) for i in range(a.n_envs)], start_method="spawn")
+    venv = SubprocVecEnv([make_env(src, rkw, i, a.seed, a.res_cost) for i in range(a.n_envs)], start_method="spawn")
     venv = VecMonitor(venv)
     venv = VecNormalize(venv, norm_obs=True, norm_reward=True, clip_obs=10.0, gamma=0.99)
 
@@ -110,7 +112,7 @@ def main():
     model.learn(total_timesteps=a.steps, callback=Log())
     model.save(out / "ppo")
     venv.save(str(out / "vecnorm.pkl"))
-    meta = dict(source=a.source, retarget=rkw, steps=a.steps, n_envs=a.n_envs, seed=a.seed,
+    meta = dict(source=a.source, retarget=rkw, res_cost=a.res_cost, steps=a.steps, n_envs=a.n_envs, seed=a.seed,
                 episodes=state["eps"], wall_s=time.time() - t0, real_or_teleop_samples=0,
                 train_config="train (held-out object and pose excluded)",
                 residual=dict(hand_scale=__import__("policies.residual", fromlist=["x"]).HAND_SCALE,

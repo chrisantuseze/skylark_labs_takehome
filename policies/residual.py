@@ -34,7 +34,9 @@ DROP_PENALTY = 5.0
 class ResidualRevo2Env(gym.Env):
     metadata = {"render_modes": []}
 
-    def __init__(self, source_ckpt: str, retarget_kw: dict | None = None, config: dict | None = None):
+    def __init__(self, source_ckpt: str, retarget_kw: dict | None = None, config: dict | None = None,
+                 res_cost: float = RES_COST):
+        self.res_cost = res_cost
         import torch
         from policies.mlp import MLPPolicy
         from policies.retarget import Retargeter
@@ -80,7 +82,7 @@ class ResidualRevo2Env(gym.Env):
             r += 0.01 * float(np.sum((a.astype(np.float32) - prev) ** 2))
         if info["events"]["drop"]:
             r -= DROP_PENALTY - 2.0
-        r -= RES_COST * float(np.sum(res ** 2)) / 6.0
+        r -= self.res_cost * float(np.sum(res ** 2)) / 6.0
         r -= RES_RATE * float(np.sum((res - self._prev_res) ** 2))
         self._prev_res = res
         return self._residual_obs(obs), r, term, trunc, info

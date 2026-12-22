@@ -5,8 +5,13 @@ Success rate (%) per config: 150 episodes (50 trials × 3 evaluation seeds) per 
 | Run | C1 | C2 | C3 | C4 | C5 | mean |
 |---|---|---|---|---|---|---|
 | Stage A (Dex3 source) | 100.0 [98–100] | 97.3 [93–99] | 98.0 [94–99] | 100.0 [98–100] | 93.3 [88–96] | 97.7 |
-| Stage B (chain_contact) | 0.0 [0–2] | 0.0 [0–2] | 0.0 [0–2] | 0.0 [0–2] | 0.0 [0–2] | 0.0 |
-| Stage C: residual DAgger (3 seeds) | 100.0 [99–100] | 81.8 [78–85] | 76.7 [73–80] | 98.9 [97–100] | 38.9 [34–43] | 79.2 |
+| Stage B before (chain_contact) | 0.0 [0–2] | 0.0 [0–2] | 0.0 [0–2] | 0.0 [0–2] | 0.0 [0–2] | 0.0 |
+| Stage B (grasp frame, final) | 24.0 [18–31] | 26.7 [20–34] | 28.0 [21–36] | 73.3 [66–80] | 18.7 [13–26] | 34.1 |
+| **Stage C final: PPO residual on grasp-frame base** | 100.0 [99–100] | 95.8 [93–97] | 100.0 [99–100] | 100.0 [99–100] | 72.9 [69–77] | 93.7 |
+| Stage C, PPO residual seed 0 only | 100.0 [98–100] | 96.0 [92–98] | 100.0 [98–100] | 100.0 [98–100] | 89.3 [83–93] | 97.1 |
+| Comparison: teacher adapter +-0.25, grasp-frame base (3 seeds) | 82.2 [78–85] | 61.3 [57–66] | 56.0 [51–61] | 88.0 [85–91] | 15.6 [12–19] | 60.6 |
+| Comparison: teacher residual unbounded, grasp-frame base (1 seed) | 100.0 [98–100] | 72.7 [65–79] | 65.3 [57–72] | 93.3 [88–96] | 6.7 [4–12] | 67.6 |
+| Comparison: teacher residual DAgger, chain_contact base (3 seeds) | 100.0 [99–100] | 81.8 [78–85] | 76.7 [73–80] | 98.9 [97–100] | 38.9 [34–43] | 79.2 |
 | Baseline: Revo2 BC from scratch (2 seeds) | 84.3 [80–88] | 85.3 [81–89] | 73.3 [68–78] | 96.7 [94–98] | 15.0 [11–19] | 70.9 |
 | Ablation: residual ignores arm joint state (1 seed) | 77.3 [70–83] | 72.7 [65–79] | 55.3 [47–63] | 45.3 [38–53] | 51.3 [43–59] | 60.4 |
 | Ablation: egocentric residual (2 seeds) | 100.0 [99–100] | 84.0 [79–88] | 71.0 [66–76] | 94.7 [92–97] | 43.0 [38–49] | 78.5 |
@@ -20,5 +25,8 @@ Success rate (%) per config: 150 episodes (50 trials × 3 evaluation seeds) per 
 
 | Run | simulated steps | simulated episodes | wall clock | real / teleop samples |
 |---|---|---|---|---|
-| checkpoints/revo2_residual_bc_s1/meta.json | 1,114,381 | 3,200 | 43 min (CPU, 18 workers) | 0 |
-| checkpoints/revo2_residual_bc_s2/meta.json | 1,086,284 | 3,200 | 41 min (CPU, 18 workers) | 0 |
+| teacher residual DAgger, revo2_residual_bc_s1 (labels from the Revo2 scripted teacher) | 1,114,381 | 3,200 | 43 min (CPU) | 0 |
+| teacher residual DAgger, revo2_residual_bc_s2 (labels from the Revo2 scripted teacher) | 1,086,284 | 3,200 | 41 min (CPU) | 0 |
+| PPO residual seed 0 (36 parallel envs) | 10,008,576 | 72,072 | 120 min (CPU) | 0 |
+| PPO residual seed 1 (13 parallel envs) | 10,000,640 | 67,934 | 270 min (CPU) | 0 |
+| PPO residual seed 2 (13 parallel envs) | 10,000,640 | 52,456 | 269 min (CPU) | 0 |

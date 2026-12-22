@@ -14,7 +14,7 @@ This is the engineering record of the problems that changed the results, in the 
 | 8 | **Stage B: the Revo2 grip twists the object; the source then "re-grasps"** | retargeting | **Stage B 0% → 24 / 27 / 28 / 73 / 19%** |
 | 9 | PPO fine-tuning learned to drop the object on purpose | fine-tuning (C) | removed the reward hack; PPO still 0% (method replaced) |
 | 10 | Teacher-trained residuals did not really preserve the source | fine-tuning (C) | measured (palm corrections 1.07–1.25× the commands); replaced |
-| 11 | **Residual RL works once Stage B works** | fine-tuning (C) | **mid-training: 100 / 93 / 100 / 87 / 77%, no teacher** |
+| 11 | **Residual RL works once Stage B works** | fine-tuning (C) | **Stage C 100 / 95.8 / 100 / 100 / 72.9% (3 seeds), no teacher** |
 
 ---
 
@@ -134,7 +134,32 @@ This is the engineering record of the problems that changed the results, in the 
 
 ## 12. Final Stage C
 
-*(filled in when the 10 M-step runs finish)*
+PPO residual on the grasp-frame base. 3 seeds at the pre-registered 10 M env steps, final checkpoints, no selection on evaluation configurations (`results/stageC_summary.md`):
+
+| | C1 | C2 | C3 | C4 held-out object | C5 held-out pose | mean |
+|---|---|---|---|---|---|---|
+| Stage A: Dex3 source | 100 | 97.3 | 98.0 | 100 | 93.3 | 97.7 |
+| Stage B: retargeting only (grasp frame) | 24.0 | 26.7 | 28.0 | 73.3 | 18.7 | 34.1 |
+| **Stage C: + PPO residual (3 seeds)** | **100** | **95.8** | **100** | **100** | **72.9** | **93.7** |
+| per seed, C5 | | | | | 89.3 / 70.7 / 58.7 | |
+| Revo2 scripted teacher (reference) | 100 | 92.0 | 76.0 | 100 | 68.7 | 87.3 |
+| Revo2 BC from scratch (2 seeds) | 84.3 | 85.3 | 73.3 | 96.7 | 15.0 | 70.9 |
+
+- **Generalisation.**
+  - C1–C4 are solved: physics shift is 100% (the teacher reaches 76%), and the held-out capsule is 100%.
+  - The held-out pose is the remaining gap: 72.9%, and seed-dependent. Its failures are mostly slips at the lift (F3: 13, 16 and 52 episodes per seed), with some carry drops and placement errors.
+- **Cost (M5).**
+  - 10 M simulated steps per seed: about 72 k episodes (seed 0) and 2 h on 36 CPU workers.
+  - No demonstrations and 0 real or teleop samples.
+  - The curve passes the teacher's training-distribution score (78%) at about 1.4 M steps (seed 0) (`results/plots/stageC_ppo_curve.png`).
+- **Speed.** Median completion is 1.7 s, against 5.9 s for Stage A and the teacher. The source inherited the scripted teacher's fixed waits, and RL removed them. Peak palm speed is unchanged (0.57 vs 0.50 m/s, 99th percentile) and arm joints stay far below the URDF limits. Contact forces are *lower* (median peak 9 N, against 11 N for Stage A and 15 N for the teacher), with hand–table contact in 2% of episodes and no joint-limit steps.
+- **Tracking error is higher** (fingertip ≈ 34 mm, wrist ≈ 14 mm, against ≈ 20 mm and 9 mm in Stage B). Both are measured against the *retargeted* targets, and the residual deliberately moves the commands away from them.
+- **Preservation, honestly.**
+  - Parameter level: the source is untouched (frozen, 100% of its weights), as are the retargeting and controllers.
+  - Behaviour level, at 10 M steps: the correction is 40–56% of the executed action magnitude (palm 0.87–1.11×, fingers 0.27–0.41×). That is as large as or larger than the teacher-trained residuals; much of it is the removed waiting time.
+  - The 2 M-step snapshot of seed 0 was much gentler (0.18 overall) at 91.5% success. Training length and the size penalty set this trade-off. A run with a 6× larger penalty (0.03) is in progress to measure it.
+- **What is updated (assignment 1.5).** One new module: a residual policy (SB3 PPO; 2×256 MLP actor and critic; input = source observation, source action and the Revo2 hand state, normalised). Its output is bounded and added to the retargeted source action. Frozen: the Dex3 source network, the retargeting layer (including the grasp frame), the IK, and the controllers.
+- **Exported checkpoint:** `checkpoints/revo2_gf_ppo_s0/` (`ppo.zip`, `vecnorm.pkl`, `meta.json`). Seed 0 was chosen because it was the first run, not by score; the table above pools all 3 seeds.
 
 ---
 
