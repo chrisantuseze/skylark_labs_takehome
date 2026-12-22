@@ -102,12 +102,13 @@ class SourceAgent(Agent):
 class ExpertAgent(Agent):
     def __init__(self, hand, ckpt=None, **kw):
         self.expert = None
+        self.params = kw.get("params")          # e.g. {"dx": -0.01, "ddz": -0.02, "squeeze": 0.5}
 
     def reset(self, env):
-        from policies.expert import HandoverExpert
+        from policies.expert import ExpertParams, HandoverExpert
         self.env = env
         if self.expert is None:
-            self.expert = HandoverExpert(env)
+            self.expert = HandoverExpert(env, params=ExpertParams(**self.params) if self.params else None)
         self.expert.reset()
 
     def act(self, obs):

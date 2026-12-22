@@ -1,0 +1,228 @@
+[
+ {
+  "label": "stageB_naive",
+  "configs": {
+   "C1_nominal": {
+    "n": 150,
+    "success": 0,
+    "modes": {
+     "F1": 150
+    }
+   },
+   "C2_pose_shift": {
+    "n": 150,
+    "success": 0,
+    "modes": {
+     "F1": 143,
+     "F3": 7
+    }
+   },
+   "C3_physics_shift": {
+    "n": 150,
+    "success": 0,
+    "modes": {
+     "F1": 150
+    }
+   },
+   "C4_heldout_object": {
+    "n": 150,
+    "success": 0,
+    "modes": {
+     "F1": 150
+    }
+   },
+   "C5_heldout_pose": {
+    "n": 150,
+    "success": 0,
+    "modes": {
+     "F1": 150
+    }
+   }
+  }
+ },
+ {
+  "label": "stageB_chain",
+  "configs": {
+   "C1_nominal": {
+    "n": 150,
+    "success": 0,
+    "modes": {
+     "F3": 116,
+     "F4": 34
+    }
+   },
+   "C2_pose_shift": {
+    "n": 150,
+    "success": 0,
+    "modes": {
+     "F3": 130,
+     "F1": 20
+    }
+   },
+   "C3_physics_shift": {
+    "n": 150,
+    "success": 0,
+    "modes": {
+     "F3": 138,
+     "F1": 11,
+     "F4": 1
+    }
+   },
+   "C4_heldout_object": {
+    "n": 150,
+    "success": 0,
+    "modes": {
+     "F3": 150
+    }
+   },
+   "C5_heldout_pose": {
+    "n": 150,
+    "success": 0,
+    "modes": {
+     "F3": 54,
+     "F1": 96
+    }
+   }
+  }
+ },
+ {
+  "label": "stageB_opt",
+  "configs": {
+   "C1_nominal": {
+    "n": 150,
+    "success": 0,
+    "modes": {
+     "F1": 150
+    }
+   },
+   "C2_pose_shift": {
+    "n": 150,
+    "success": 0,
+    "modes": {
+     "F1": 150
+    }
+   },
+   "C3_physics_shift": {
+    "n": 150,
+    "success": 0,
+    "modes": {
+     "F1": 150
+    }
+   },
+   "C4_heldout_object": {
+    "n": 150,
+    "success": 0,
+    "modes": {
+     "F1": 150
+    }
+   },
+   "C5_heldout_pose": {
+    "n": 150,
+    "success": 0,
+    "modes": {
+     "F1": 150
+    }
+   }
+  }
+ },
+ {
+  "label": "stageB_opt_tuck",
+  "configs": {
+   "C1_nominal": {
+    "n": 150,
+    "success": 0,
+    "modes": {
+     "F1": 150
+    }
+   },
+   "C2_pose_shift": {
+    "n": 150,
+    "success": 0,
+    "modes": {
+     "F1": 149,
+     "F3": 1
+    }
+   },
+   "C3_physics_shift": {
+    "n": 150,
+    "success": 0,
+    "modes": {
+     "F1": 150
+    }
+   },
+   "C4_heldout_object": {
+    "n": 150,
+    "success": 0,
+    "modes": {
+     "F1": 150
+    }
+   },
+   "C5_heldout_pose": {
+    "n": 150,
+    "success": 0,
+    "modes": {
+     "F1": 150
+    }
+   }
+  }
+ },
+ {
+  "label": "expert_revo2_tuned",
+  "configs": {
+   "C1_nominal": {
+    "n": 150,
+    "success": 34,
+    "modes": {
+     "F3": 116
+    }
+   },
+   "C2_pose_shift": {
+    "n": 150,
+    "success": 25,
+    "modes": {
+     "F3": 97,
+     "F6": 14,
+     "F4": 3,
+     "F10": 2,
+     "F5": 2,
+     "F7": 5,
+     "F8": 2
+    }
+   },
+   "C3_physics_shift": {
+    "n": 150,
+    "success": 32,
+    "modes": {
+     "F3": 111,
+     "F6": 3,
+     "F7": 2,
+     "F10": 1,
+     "F5": 1
+    }
+   },
+   "C4_heldout_object": {
+    "n": 150,
+    "success": 18,
+    "modes": {
+     "F3": 103,
+     "F4": 2,
+     "F10": 24,
+     "F8": 2,
+     "F7": 1
+    }
+   },
+   "C5_heldout_pose": {
+    "n": 150,
+    "success": 57,
+    "modes": {
+     "F3": 41,
+     "F6": 39,
+     "F5": 2,
+     "F7": 9,
+     "F4": 1,
+     "F10": 1
+    }
+   }
+  }
+ }
+]

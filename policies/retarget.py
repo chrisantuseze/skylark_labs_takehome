@@ -1,0 +1,274 @@
+"""Stage B: run the frozen Dex3 source policy on the Revo2 robot through a retargeting layer.
+
+Correspondence (configs/correspondence.yaml, report table):
+  wrist/palm  Both palm sites share one convention (centroid of the finger-root links, wrist_yaw
+              frame axes: x = finger direction, y = depth below the palm). 'opt' modes also
+              preserve the *grasp frame*: the source policy controls a virtual Dex3 palm placed
+              `depth_offset` above the Revo2 palm (Dex3 aperture grasps happen 8.5 cm below the
+              palm, Revo2's at 5.5 cm), so the object ends up inside the shorter Revo2 fingers.
+  fingertips  Dex3 thumb/index/middle -> Revo2 thumb/index/middle. Ring and pinky have no
+              counterpart: 'follow' (track the middle finger's flexion) or 'tuck' (stay open).
+  joints      naive: name/normalised-range linear map, per joint.
+              opt:   fingertip-position least squares over the 6 Revo2 actuators (coupled distal
+                     joints included through the model's equality constraints), with
+                     thumb->finger vector terms (dex-retargeting "vector" style).
+              chain: grasp-synergy correspondence: the Dex3 command is projected onto the Dex3
+                     aperture chain (configs/grasp_postures.json; 8 cm -> 0.5 cm thumb-finger
+                     aperture) and the Revo2 command is the Revo2 chain posture at the same
+                     progress (squeeze past the chain end carried over in radians).
+  contacts    Dex3 thumb/index/middle tip touch <- Revo2 thumb/index/max(middle, ring, pinky).
+  obs (inv.)  Revo2 state -> the Dex3 observation the source policy expects: hand joints by the
+              inverse map (naive: inverse linear map; opt: least squares of Dex3 fingertips onto
+              the measured Revo2 fingertips), Dex3 fingertip features by Dex3 forward kinematics
+              of that configuration, palm-relative features re-expressed in the virtual palm frame.
+  actions     Dex3 action -> Revo2 action every control step (50 Hz); the env's actuator
+              velocity limits apply as for every policy.
+"""
+from __future__ import annotations
+
+import mujoco
+import numpy as np
+from scipy.optimize import least_squares
+
+from envs.handover import MAX_DPOS, MAX_DROT, SIDES, HandoverEnv
+
+# naive joint correspondence (Revo2 actuator <- Dex3 actuators, averaged over normalised range)
+# Dex3 actuator order: thumb_0 (rotation), thumb_1, thumb_2, index_0, index_1, middle_0, middle_1
+NAIVE_MAP = {
+    "thumb_metacarpal": [0],        # thumb rotation / opposition
+    "thumb_proximal": [1, 2],       # thumb flexion (Dex3 thumb_2 flexes negative: sign handled below)
+    "index_proximal": [3, 4],
+    "middle_proximal": [5, 6],
+    "ring_proximal": [5, 6],        # follow the middle finger
+    "pinky_proximal": [5, 6],
+}
+
+
+class HandKin:
+    """Palm-frame fingertip forward kinematics for one hand model (respects joint couplings)."""
+
+    def __init__(self, env: HandoverEnv):
+        self.env, self.m = env, env.model
+        self.d = mujoco.MjData(self.m)
+        self.eqs = [(self.m.jnt_qposadr[self.m.eq_obj1id[e]], self.m.jnt_qposadr[self.m.eq_obj2id[e]],
+                     self.m.eq_data[e][:2]) for e in range(self.m.neq) if self.m.eq_type[e] == mujoco.mjtEq.mjEQ_JOINT]
+        mujoco.mj_kinematics(self.m, self.d)
+        self.lo = {s: self.m.actuator_ctrlrange[env.hand_act[s]][:, 0] for s in SIDES}
+        self.hi = {s: self.m.actuator_ctrlrange[env.hand_act[s]][:, 1] for s in SIDES}
+
+    def tips(self, side: str, q: np.ndarray) -> np.ndarray:
+        d = self.d
+        d.qpos[self.env.hand_qadr[side]] = q
+        for dep, src, (off, mult) in self.eqs:
+            d.qpos[dep] = off + mult * d.qpos[src]
+        mujoco.mj_kinematics(self.m, d)
+        pp = d.site_xpos[self.env.palm_sid[side]]
+        R = d.site_xmat[self.env.palm_sid[side]].reshape(3, 3)
+        return np.array([R.T @ (d.site_xpos[t] - pp) for t in self.env.tip_sid[side]])
+
+    def norm(self, side, q):
+        return (np.asarray(q) - self.lo[side]) / (self.hi[side] - self.lo[side])
+
+    def denorm(self, side, u):
+        return self.lo[side] + np.clip(u, 0, 1) * (self.hi[side] - self.lo[side])
+
+
+def _vec_residual(tips, tgt, w_pos, w_vec):
+    r = [w_pos[:, None] * (tips - tgt)]
+    if w_vec > 0:                      # thumb -> finger vectors (opposition geometry)
+        r.append(w_vec * ((tips[1:3] - tips[0]) - (tgt[1:3] - tgt[0])))
+    return np.concatenate([x.ravel() for x in r])
+
+
+def chain_project(chain: list[np.ndarray], q: np.ndarray) -> tuple[float, float]:
+    """Project q onto a posture chain: (progress in links, squeeze past the last posture along
+    the last link's direction, in rad)."""
+    best_e, best_k = 1e9, 0.0
+    for i in range(len(chain) - 1):
+        d = chain[i + 1] - chain[i]
+        u = float(np.clip((q - chain[i]) @ d / (d @ d), 0.0, 1.0))
+        e = float(np.linalg.norm(chain[i] + u * d - q))
+        if e < best_e:
+            best_e, best_k = e, i + u
+    d = chain[-1] - chain[-2]
+    sq = max(0.0, float((q - chain[-1]) @ d / np.linalg.norm(d))) if best_k >= len(chain) - 1.001 else 0.0
+    return best_k, sq
+
+
+def chain_point(chain: list[np.ndarray], k: float, sq: float = 0.0) -> np.ndarray:
+    k = float(np.clip(k, 0, len(chain) - 1))
+    i = min(int(k), len(chain) - 2)
+    q = chain[i] + (k - i) * (chain[i + 1] - chain[i])
+    if sq > 0:
+        d = chain[-1] - chain[-2]
+        q = q + sq * d / np.linalg.norm(d)
+    return q
+
+
+class Retargeter:
+    def __init__(self, env_tgt: HandoverEnv, mode: str = "opt", rp: str = "follow", depth_offset: float | None = None):
+        assert env_tgt.hand == "revo2"
+        self.env = env_tgt
+        self.src_env = HandoverEnv("dex3")          # kinematics + observation layout of the source robot
+        self.kt, self.ks = HandKin(env_tgt), HandKin(self.src_env)
+        self.mode, self.rp = mode, rp
+        if depth_offset is None:
+            depth_offset = 0.0 if mode == "naive" else 0.03
+        import json, pathlib
+        post = json.loads((pathlib.Path(__file__).resolve().parents[1] / "configs" / "grasp_postures.json").read_text())
+        self.chain = {h: {s: [np.array(c["q"]) for c in post[h][s]["aperture"]["chain"]] for s in SIDES}
+                      for h in ("dex3", "revo2")}
+        # virtual Dex3 palm -> Revo2 palm offset, in each palm frame (the left palm frame is mirrored:
+        # its depth axis is -y)
+        self.off = {"right": np.array([0.0, depth_offset, 0.0]), "left": np.array([0.0, -depth_offset, 0.0])}
+        self.Lt, self.Ls = env_tgt.obs_layout(), self.src_env.obs_layout()
+        self.src_dim = self.Ls["phase_clock"].stop
+        names_t = [env_tgt.model.actuator(a).name for a in env_tgt.hand_act["right"]]
+        self.naive_idx = [NAIVE_MAP[n.replace("act_right_", "").replace("_joint", "")] for n in names_t]
+        self.reset()
+
+    def reset(self):
+        self.q_src = {s: np.zeros(7) for s in SIDES}       # warm starts
+        self.q_tgt = {s: np.zeros(6) for s in SIDES}
+        self.des = {s: None for s in SIDES}
+
+    # ------------------------------------------------------------------ joint maps
+    def _src_u(self, s, q_src):
+        u = self.ks.norm(s, q_src)
+        u[2] = 1.0 - u[2]                                  # Dex3 thumb_2 flexes toward its lower limit
+        return u
+
+    def fwd_hand(self, s: str, q_src: np.ndarray) -> np.ndarray:
+        """Dex3 hand joint targets -> Revo2 hand joint targets."""
+        tgt = self.ks.tips(s, q_src) - self.off[s]                     # Dex3 tips, in the Revo2 palm frame
+        if self.mode == "chain":
+            k, sq = chain_project(self.chain["dex3"][s], q_src)
+            q = np.clip(chain_point(self.chain["revo2"][s], k, sq), self.kt.lo[s], self.kt.hi[s])
+            des = self.kt.tips(s, q)
+            des[:3] = tgt
+            self.des[s] = des
+            return q
+        if self.mode == "naive":
+            u = self._src_u(s, q_src)
+            q = self.kt.denorm(s, np.array([u[i].mean() for i in self.naive_idx]))
+            des = self.kt.tips(s, q)
+            des[:3] = tgt
+            self.des[s] = des
+            return q
+        w = np.array([2.0, 1.0, 1.0])
+        lo, hi = self.kt.lo[s], self.kt.hi[s]
+
+        def res(q):
+            t = self.kt.tips(s, q)
+            r = _vec_residual(t[:3], tgt, w, 1.0)
+            if self.rp == "follow":                          # ring/pinky flex like the middle finger
+                r = np.concatenate([r, [0.3 * (q[4] - q[3]), 0.3 * (q[5] - q[3])]])
+            else:                                            # tucked: stay at the open posture
+                r = np.concatenate([r, [0.3 * (q[4] - lo[4]), 0.3 * (q[5] - lo[5])]])
+            return r
+        q0 = np.clip(self.q_tgt[s], lo, hi)
+        sol = least_squares(res, q0, bounds=(lo, hi), diff_step=1e-3, max_nfev=40, xtol=1e-6)
+        self.q_tgt[s] = sol.x
+        tips = self.kt.tips(s, sol.x)
+        des = tips.copy()
+        des[:3] = tgt
+        self.des[s] = des
+        return sol.x
+
+    def inv_hand(self, s: str, q_tgt: np.ndarray) -> np.ndarray:
+        """Measured Revo2 hand joints -> the Dex3 hand configuration shown to the source policy."""
+        if self.mode == "chain":
+            k, sq = chain_project(self.chain["revo2"][s], q_tgt)
+            return np.clip(chain_point(self.chain["dex3"][s], k, sq), self.ks.lo[s], self.ks.hi[s])
+        if self.mode == "naive":
+            u = self.kt.norm(s, q_tgt)
+            us = np.zeros(7)
+            cnt = np.zeros(7)
+            for j, idx in enumerate(self.naive_idx[:4]):      # thumb x2, index, middle define Dex3 joints
+                for i in idx:
+                    us[i] += u[j]; cnt[i] += 1
+            us = us / np.maximum(cnt, 1)
+            us[2] = 1.0 - us[2]
+            return self.ks.denorm(s, us)
+        tgt = self.kt.tips(s, q_tgt)[:3] + self.off[s]
+        lo, hi = self.ks.lo[s], self.ks.hi[s]
+        sol = least_squares(lambda q: _vec_residual(self.ks.tips(s, q), tgt, np.array([2.0, 1.0, 1.0]), 1.0),
+                            np.clip(self.q_src[s], lo, hi), bounds=(lo, hi), diff_step=1e-3, max_nfev=40, xtol=1e-6)
+        self.q_src[s] = sol.x
+        return sol.x
+
+    # ------------------------------------------------------------------ obs / action
+    def obs_to_source(self, obs: np.ndarray) -> np.ndarray:
+        env, Lt, Ls = self.env, self.Lt, self.Ls
+        out = np.zeros(self.src_dim, np.float32)
+        for k in ("obj_pos", "obj_rot", "obj_vel", "target", "handover", "flags", "obj_extents", "phase", "phase_clock"):
+            out[Ls[k]] = obs[Lt[k]]
+        for s in SIDES:
+            for k in ("arm_q", "arm_qd", "palm_rot", "target_drot"):
+                out[Ls[f"{s}_{k}"]] = obs[Lt[f"{s}_{k}"]]
+            pp, R = env.palm_pose(s)
+            tp, tR = env.palm_target[s]
+            ro = R @ self.off[s]
+            out[Ls[f"{s}_palm_pos"]] = pp - ro                                       # virtual palm
+            out[Ls[f"{s}_target_dpos"]] = 10.0 * ((tp - tR @ self.off[s]) - (pp - ro))
+            out[Ls[f"{s}_obj_in_palm"]] = obs[Lt[f"{s}_obj_in_palm"]] + self.off[s]
+            q_t = env.data.qpos[env.hand_qadr[s]]
+            q_s = self.inv_hand(s, q_t)
+            out[Ls[f"{s}_hand_q"]] = q_s
+            out[Ls[f"{s}_tips_in_palm"]] = self.ks.tips(s, q_s).ravel()
+            touch = obs[Lt[f"{s}_touch"]]
+            out[Ls[f"{s}_touch"]] = [touch[0], touch[1], touch[2:].max()]
+        return out
+
+    def action_to_target(self, a: np.ndarray) -> np.ndarray:
+        env = self.env
+        a = np.clip(np.asarray(a, np.float64), -1, 1)
+        out = np.zeros(env.action_space.shape)
+        ns, nt = 7, env.n_hand
+        for i, s in enumerate(SIDES):
+            seg = a[i * (6 + ns):(i + 1) * (6 + ns)]
+            o = out[i * (6 + nt):(i + 1) * (6 + nt)]
+            # palm: the virtual Dex3 palm follows the source action; rotating about the virtual palm
+            # moves the Revo2 palm by (dR - I) R o
+            _, tR = env.palm_target[s]
+            w = seg[3:6]
+            qd = np.zeros(4); dR = np.zeros(9)
+            mujoco.mju_axisAngle2Quat(qd, w / (np.linalg.norm(w) + 1e-9), MAX_DROT * np.linalg.norm(w))
+            mujoco.mju_quat2Mat(dR, qd)
+            dR = dR.reshape(3, 3)
+            o[:3] = seg[:3] + ((dR - np.eye(3)) @ tR @ self.off[s]) / MAX_DPOS
+            o[3:6] = w
+            lo, hi = self.ks.lo[s], self.ks.hi[s]
+            q_src = lo + 0.5 * (seg[6:] + 1) * (hi - lo)
+            q_tgt = self.fwd_hand(s, q_src)
+            o[6:] = env.hand_action_from_q(s, q_tgt)
+        return np.clip(out, -1, 1).astype(np.float32)
+
+
+class RetargetAgent:
+    """Stage B: frozen Dex3 source policy + retargeting layer, no fine-tuning."""
+
+    def __init__(self, hand, ckpt, mode="opt", rp="follow", depth_offset=None, **kw):
+        import torch
+        from policies.mlp import MLPPolicy
+        torch.set_num_threads(1)
+        assert hand == "revo2"
+        self.pol = MLPPolicy.load(ckpt)
+        assert self.pol.meta["hand"] == "dex3"
+        self.kw = dict(mode=mode, rp=rp, depth_offset=depth_offset)
+        self.rt = None
+
+    def reset(self, env):
+        self.env = env
+        if self.rt is None:
+            self.rt = Retargeter(env, **self.kw)
+        self.rt.reset()
+
+    def act(self, obs):
+        return self.rt.action_to_target(self.pol.act(self.rt.obs_to_source(obs)))
+
+    def desired_tips(self, side):
+        return self.rt.des[side]
+
+
+STAGE_AGENTS = {"retarget": RetargetAgent}      # picked up by scripts/eval_policy.py

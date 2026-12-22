@@ -41,6 +41,10 @@
   - C5: two causes found by tracing. (1) Rotation-target wind-up in the controller made the arm sink while lifting at the far pose (expert C5 72.7 → 96.7%) (L14). (2) The student's closing decision keyed on arm joint angles; v3 ignores them (L15).
   - Also fixed: stale contact flags at reset (evaluation is now deterministic) and left-hand slips after the handover (expert squeeze +0.2 rad).
   - **Stage A (v3)**: C1 100%, C2 97.3%, C3 98.0%, **C4 100%**, **C5 93.3%**. Teacher: 100 / 98.0 / 100 / 98.7 / 96.7%. Training distribution: student 96.0%, teacher 93.8%.
+- **Dec 22 (overnight): Day 3 ✅ DONE: retargeting layer, Stage B, failure analysis.**
+  - `policies/retarget.py` with four variants: naive joint map; fingertip least squares (`opt`, ring/pinky follow or tucked); grasp-synergy `chain` map. Correspondence in `configs/correspondence.yaml`, including a 3 cm virtual-palm offset that preserves the grasp frame (8.5 vs 5.5 cm grasp depth).
+  - **Stage B: 0% success for every variant** (750 episodes each). naive and opt never approach: their observations show the policy a hand it never saw (naive: thumb pinned at joint limits; opt: the Dex3 downward-thumb pre-shape forces the Revo2 hand half-closed during the reach). `chain` approaches and grasps (98% touch, 83% hold) but only 15% lift: there is no thumb opposition (the Revo2 thumb stays 9 cm lateral), the grasp is too shallow, the thumb hits the stand (63%) and the hands collide at the handover. Write-up: `results/stageB_failure_analysis.md`; automatic F1–F10 classification: `scripts/failure_analysis.py`.
+  - Reference: the privileged Revo2 expert with re-tuned grasp parameters reaches 12–38% on C1–C5 (Dex3 parameters: 1%). The task is feasible on Revo2, but the grasp must change.
 
 ## 0. What the graders actually reward
 
@@ -151,16 +155,16 @@ Stage A uses the same loop with the Dex3 model and identity retargeting.
 - [x] **Freeze and release** `checkpoints/dex3_source_v3.pt` (v1, v2 superseded) with its config, data hash, and git commit. This is the "named checkpoint" from now on.
 - [ ] **Stage A evaluation** (`scripts/eval.py --stage A`): 4 train objects + held-out, × 3 configurations, × 50 trials. This is the upper bound and reference.
 
-### Day 3: Thu Dec 24: retargeting layer, Stage B, and why it fails (covers 1.3 and 1.4)
-- [ ] **Correspondence definition (1.3)**, written as `configs/correspondence.yaml` and as a table in the report:
+### Day 3: Thu Dec 24: retargeting layer, Stage B, and why it fails (covers 1.3 and 1.4) ✅ DONE (Dec 22)
+- [x] **Correspondence definition (1.3)**, written as `configs/correspondence.yaml` and as a table in the report:
   - **Wrist and palm:** fixed transform T_palm_dex3→palm_revo2 so the *grasp frame* (palm center plus approach axis), not the flange, is preserved. The policy's wrist target goes through this offset, then into G1 arm IK.
   - **Fingertips:** Dex3 thumb ↔ Revo2 thumb, Dex3 index ↔ Revo2 index, Dex3 middle ↔ Revo2 middle. Revo2 ring and pinky have no counterpart, so two variants are compared: (i) they follow the middle finger, or (ii) they stay tucked.
   - **Joints:** fingertip-position optimization (`dex-retargeting` vector/position mode, with weights on thumb–finger vectors) that solves for the 6 active Revo2 joints under limits and coupling. Also a naive baseline: a joint-name and normalized-range linear map. Comparing the two is part of the failure analysis.
   - **Contacts:** map Dex3 pad regions to Revo2 fingertip and palm regions so contact flags in observations keep their meaning.
   - **Observations (inverse map):** Revo2 joint state → nearest Dex3 joint configuration (precomputed lookup or a small fitted regressor), so π_src sees in-distribution inputs. Tactile maps to binary per-finger contact.
   - **Actions:** the forward map above, applied at 50 Hz with rate limiting.
-- [ ] **Stage B evaluation:** same matrix as Stage A, with retargeting only and **no fine-tuning**. Run both the naive and the optimization retargeters.
-- [ ] **Failure analysis (the key graded insight).** Classify every failed episode automatically from logged phase, contact, and force data:
+- [x] **Stage B evaluation:** same matrix as Stage A, with retargeting only and **no fine-tuning**. Run both the naive and the optimization retargeters.
+- [x] **Failure analysis (the key graded insight).** Classify every failed episode automatically from logged phase, contact, and force data:
   `F1 approach/IK infeasible` · `F2 grasp miss (no stable contact)` · `F3 slip during lift` · `F4 handover collision (5-finger hands collide)` · `F5 left-hand failed to acquire` · `F6 right-hand failed to release` · `F7 drop during carry` · `F8 placement error` · `F9 joint-limit saturation` · `F10 timeout`.
   Pair the counts with mechanistic explanations: the thumb has only 2 active DoF so opposition differs, coupled finger flexion means the policy cannot set distal joints independently, the larger hand collides at the transfer pose, the fingertip workspace is offset, tactile sensing is sparser, and so on.
 

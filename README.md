@@ -17,6 +17,6 @@ make assets test spec render
 - [x] Hand spec table (1.1): `results/hand_spec.md`
 - [x] Handover environment (bars, 5 eval configs, feasibility checked)
 - [x] Stage 0 / A: Dex3 source policy (`checkpoints/dex3_source_v3.pt`, model card `checkpoints/dex3_source_v3.md`, Stage A results `results/eval/stageA.json`)
-- [ ] Stage B: retargeting only
+- [x] Stage B: retargeting only (`policies/retarget.py`, `configs/correspondence.yaml`, results `results/eval/stageB_*.json`, analysis `results/stageB_failure_analysis.md`)
 - [ ] Stage C: retargeting + fine-tuning
 - [ ] Evaluation, videos, report

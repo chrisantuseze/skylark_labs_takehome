@@ -1,0 +1,43 @@
+# Dex3 -> BrainCo Revo2 correspondence used by the Stage B retargeting layer (policies/retarget.py).
+# Both hands are mounted on the same G1_29DoF wrist_yaw_link; arm joints, arm IK and the action
+# rate (50 Hz) are shared and unchanged.
+
+palm:
+  site: "{side}_palm: centroid of the finger-root link origins, wrist_yaw_link axes (both hands)"
+  axes: {x: finger direction, y: depth below the palm (grasp approach), z: lateral}
+  grasp_depth_m: {dex3: 0.085, revo2: 0.055}   # aperture-grasp depth below the palm (configs/grasp_postures.json)
+  virtual_palm_offset_m:                       # Revo2 palm = virtual Dex3 palm + R_palm @ [0, offset, 0]
+    naive: 0.0
+    opt: 0.03                                  # = 0.085 - 0.055: keeps the grasp frame (object inside the shorter fingers)
+
+fingertips:                                    # source tip -> target tip (palm-frame positions)
+  thumb: thumb
+  index: index
+  middle: middle
+  ring: {follow: "flex like middle (q_ring = q_middle)", tuck: "stay open"}
+  pinky: {follow: "flex like middle (q_pinky = q_middle)", tuck: "stay open"}
+
+joints:
+  naive:                                       # Revo2 actuator <- mean normalised Dex3 actuators
+    thumb_metacarpal: [thumb_0]                # rotation / opposition
+    thumb_proximal: [thumb_1, thumb_2]         # flexion (thumb_2 sign flipped: it flexes to its lower limit)
+    index_proximal: [index_0, index_1]
+    middle_proximal: [middle_0, middle_1]
+    ring_proximal: [middle_0, middle_1]
+    pinky_proximal: [middle_0, middle_1]
+  opt:
+    method: "least squares over the 6 Revo2 actuators (coupled distal joints via equality constraints)"
+    residuals: "2x thumb, 1x index, 1x middle fingertip position; thumb->index and thumb->middle vectors (weight 1); ring/pinky term (weight 0.3)"
+    warm_start: previous solution
+    max_evaluations: 40
+
+contacts:                                      # Dex3 tip touch sensor <- Revo2 tip touch sensors
+  thumb: thumb
+  index: index
+  middle: max(middle, ring, pinky)
+
+observations_inverse_map:
+  hand_q: "naive: inverse linear map; opt: Dex3 configuration whose fingertips (least squares) match the measured Revo2 fingertips shifted by the palm offset"
+  tips_in_palm: "Dex3 forward kinematics of the inverse-mapped configuration"
+  palm_pos / target_dpos / obj_in_palm: "re-expressed for the virtual Dex3 palm"
+  unchanged: [arm_q, arm_qd, palm_rot, target_drot, object state, target, handover point, flags, object extents, phase, phase clock]
