@@ -90,7 +90,7 @@ class ResidualAgent:
     """Stage C evaluation agent: frozen source + retargeting + trained residual (deterministic)."""
 
     def __init__(self, hand, ckpt, residual=None, mode="chain", rp="follow", depth_offset=None, contact_aware=False,
-                 **kw):
+                 grasp_frame=False, **kw):
         import torch
         from policies.mlp import MLPPolicy
         from stable_baselines3 import PPO
@@ -106,6 +106,8 @@ class ResidualAgent:
         self.obs_mean, self.obs_var = vn.obs_rms.mean.astype(np.float32), vn.obs_rms.var.astype(np.float32)
         self.clip_obs, self.eps = vn.clip_obs, vn.epsilon
         self.kw = dict(mode=mode, rp=rp, depth_offset=depth_offset, contact_aware=contact_aware)
+        if grasp_frame:
+            self.kw["grasp_frame"] = True
         self.rt = None
 
     def reset(self, env):
@@ -127,6 +129,7 @@ class ResidualAgent:
         ro = np.clip((ro - self.obs_mean) / np.sqrt(self.obs_var + self.eps), -self.clip_obs, self.clip_obs)
         res, _ = self.model.predict(ro.astype(np.float32), deterministic=True)
         self.last_res = res
+        self.last_base = base
         return np.clip(base + self.scale * np.clip(res, -1, 1), -1, 1)
 
     def desired_tips(self, side):
@@ -153,7 +156,7 @@ class ResidualBCAgent:
         self.kw = meta.get("retarget", {"mode": "chain", "contact_aware": True})
         self.rt = None
         # diagnostic: zero a part of the residual at evaluation time ("palm" | "hand" | None)
-        self.mask = kw.get("mask_residual")
+        self.mask = kw.get("mask_residual") or ("palm" if meta.get("only") == "hand" else None)
 
     def reset(self, env):
         from policies.retarget import Retargeter
@@ -170,6 +173,7 @@ class ResidualBCAgent:
         base = self.rt.action_to_target(a_src)
         ro = np.concatenate([o_src, a_src] + [obs[sl] for sl in self.extra]).astype(np.float32)
         self.last_res = self.res.act(ro)
+        self.last_base = base
         r = self.last_res.copy()
         if self.mask:
             n = (len(r) - 12) // 2

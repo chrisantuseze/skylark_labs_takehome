@@ -42,6 +42,7 @@ def main():
     ap.add_argument("--mode", default="chain")
     ap.add_argument("--rp", default="follow")
     ap.add_argument("--contact-aware", action="store_true", help="contact-aware inverse hand map (policies/retarget.py)")
+    ap.add_argument("--grasp-frame", action="store_true", help="grasp-frame retargeting (policies/retarget.py)")
     ap.add_argument("--steps", type=int, default=10_000_000)
     ap.add_argument("--n-envs", type=int, default=48)
     ap.add_argument("--n-steps", type=int, default=256)
@@ -60,6 +61,8 @@ def main():
     out = ROOT / a.out
     out.mkdir(parents=True, exist_ok=True)
     rkw = {"mode": a.mode, "rp": a.rp, "contact_aware": a.contact_aware}
+    if a.grasp_frame:
+        rkw["grasp_frame"] = True
     src = str(ROOT / a.source)
     venv = SubprocVecEnv([make_env(src, rkw, i, a.seed) for i in range(a.n_envs)], start_method="spawn")
     venv = VecMonitor(venv)

@@ -1,0 +1,151 @@
+# Major discoveries and fixes
+
+This is the engineering record of the problems that changed the results, in the order we met them. Each entry gives the symptom, how the cause was found, the fix, and the evidence. Numbers are success rates on the evaluation matrix: C1 nominal, C2 pose shift, C3 physics shift, C4 held-out object, C5 held-out pose. Each configuration has 150 episodes unless stated otherwise. Before/after videos are in `results/videos/` (see the last section).
+
+| # | Problem | Stage | Effect of the fix |
+|---|---|---|---|
+| 1 | The held-out capsule was never released | source (A) | C4 0% → ~100% |
+| 2 | Standard DAgger made the student worse | source (A) | training score 0.87 → 0.96 instead of collapsing to 0.13 |
+| 3 | Palm rotation target wound up; the arm sank while lifting | env / teacher | teacher C5 72.7 → 96.7%, C4 59.3 → 97.3% |
+| 4 | Episodes were not reproducible | env | ±3-point run-to-run noise → identical reruns |
+| 5 | The policy keyed its grasp on arm joint angles | source (A) | C5 47 → 93% |
+| 6 | The Revo2 grasp postures had no thumb opposition | retargeting | Revo2 teacher ~1% → 100% on C1 |
+| 7 | Stage B: the grip-complete cue never arrived on Revo2 | retargeting | reached-lift 16% → 23% (success still 0%) |
+| 8 | **Stage B: the Revo2 grip twists the object; the source then "re-grasps"** | retargeting | **Stage B 0% → 24 / 27 / 28 / 73 / 19%** |
+| 9 | PPO fine-tuning learned to drop the object on purpose | fine-tuning (C) | removed the reward hack; PPO still 0% (method replaced) |
+| 10 | Teacher-trained residuals did not really preserve the source | fine-tuning (C) | measured (palm corrections 1.07–1.25× the commands); replaced |
+| 11 | **Residual RL works once Stage B works** | fine-tuning (C) | **mid-training: 100 / 93 / 100 / 87 / 77%, no teacher** |
+
+---
+
+## 1. The held-out capsule was never released (C4 0%)
+
+- **Symptom.** `dex3_source_v1` grasped the capsule and carried it to the handover every time, but never opened the right hand (C4 0%).
+- **Cause.** With fixed object sizes and no notion of task progress in the observation, the release decision depended on object-specific cues that did not carry over to the capsule's shape.
+- **Fix.** Per-episode object-size randomisation, plus the object's half-extents, the task phase (one-hot) and the time in phase in the observation. The scripted teacher also got an observable release trigger. The capsule stays held out. (DEVIATIONS L13, commit aec1bba.)
+
+## 2. Standard DAgger made the student worse
+
+- **Symptom.** Every DAgger variant degraded the student round after round, for example 0.87 → 0.44 → 0.13 on the training distribution. That covered per-step mixing, switch mixing, retraining and warm starts.
+- **How found.** We measured how much the teacher's labels disagree with what it actually does. On states the teacher drove itself the disagreement was 0.01–0.05 action units; on student-driven states it was 0.1–0.3. The teacher is a stage machine with timers, so it lags the scene when it is not the one acting, and its labels there are wrong.
+- **Dead end.** A memoryless re-implementation of the teacher (`policies/expert_markov.py`) reached only 58–72%: knowing when the grip is complete needs the closing timer.
+- **Fix: intervention ("takeover") DAgger.** The student drives for a random 0–7 s, then the teacher takes over and finishes. Only the teacher-driven steps of successful episodes are kept, so every label comes from the teacher acting on its own trajectory while still covering states the student reaches. Training-distribution success: 0.903 → 0.960. (L12, commit 83a19cd.)
+
+## 3. Rotation-target wind-up: the arm sank while lifting
+
+- **Symptom.** At the held-out pose the object dropped during the lift, for the teacher as well as the student.
+- **Cause.** When the arm could not reach a commanded palm orientation, the rotation target kept accumulating, reaching 60–100° away from the real palm. The inverse kinematics then traded position for rotation, so the arm sank. The position target already had a 5 cm clamp; the rotation target had none.
+- **Fix.** Anti-windup: the commanded orientation is kept within 0.35 rad of the measured palm. The teacher's lift de-rotation is now relative to the measured palm. Teacher C5 72.7 → 96.7%, C4 59.3 → 97.3%. (L14, commit 83a19cd.)
+
+## 4. Non-deterministic episodes
+
+- **Symptom.** Identical evaluation runs differed by up to 3 points.
+- **Cause.** `reset()` did not refresh the contact flags, so the first observation carried the previous episode's "holding" flags.
+- **Fix.** Refresh the flags at reset, and add a regression test (`tests/test_determinism.py`). All earlier numbers were superseded. (L14.)
+
+## 5. The source policy keyed its grasp on arm joint angles
+
+- **Symptom.** In C5 grasp failures the palm sat at the grasp pose within 1–5 mm and 2–3°, yet the hand never closed.
+- **Cause.** The closing decision depended on arm joint angles, which are out of distribution at a held-out pose. The arm actions are Cartesian (the IK handles joints), so the policy does not need them.
+- **Fix.** Mask arm joint positions and velocities from the policy input. To keep C5 a true held-out test, this was selected on the training-distribution score (0.960 vs 0.943), not on C5. For the record, C5 went from 47% to 93%. It also makes the source independent of arm state, which retargeting cannot change. (L15, `dex3_source_v3`.)
+
+## 6. The Revo2 grasp postures had no thumb opposition
+
+- **Symptom.** Even the scripted teacher reached only about 1% with the Revo2 hand, so it was unclear whether the Revo2 hand could do the task at all.
+- **Cause.** The Day 1 search for Revo2 closing postures started from a single point and settled on a posture with the thumb 9 cm *beside* the fingers rather than opposite them.
+- **Fix.** Add a second start with the thumb rotated fully into opposition. The Dex3 postures are unchanged. The Revo2 teacher went to 100 / 92 / 76 / 100 / 69% on C1–C5, which shows the embodiment is capable. (L16–L17, commit 2c602a1.)
+
+## 7. Stage B: the grip-complete cue never arrived on Revo2
+
+- **Symptom.** With the grasp-synergy hand map, the transferred policy approached and closed on the bar (98% touch, 85% hold) and then just kept closing.
+- **How found.** We compared the policy's hand commands on Dex3 and on Revo2. On Dex3 the fingers reach the end of the closing chain on the bar (7.8–8.0 of 8), and that is where the policy commits to squeeze and lift. The Revo2 fingers stop on the bar at about 6, so that cue never arrives.
+- **Fix (partial).** "Contact-aware" observation map: while the Revo2 hand holds the object, the policy is shown a closed Dex3 hand. Reached-lift rose 16% → 23%, but success stayed 0%. (Commit 2c602a1.)
+
+## 8. Stage B: the Revo2 grip twists the object, and the source policy "re-grasps" (main finding)
+
+- **Symptom.** Stage B stayed at 0% even after fix 7. The episodes looked like drops during the lift.
+- **Diagnosis, step by step:**
+  - Swapping one control channel for the scripted teacher did not isolate it. Teacher hand with source palm gave 0% (C1 and C2); teacher palm with source hand gave 0% on C1 and 35% on C2 (20 trials each). The two channels are coupled through the closed loop, so the failure had to be found in what the policy observes.
+  - Tracing the carry showed that the "drops" were the policy putting the bar back on the stand while still holding it. It lifted 2–5 cm, turned the palm by up to 50°, and lowered again: the behaviour of a policy trying to re-grasp.
+  - We compared the policy's inputs on Revo2 with its inputs on Dex3 at the same moment of the task, feature by feature in standard deviations of the Dex3 data. The largest gaps were the object's orientation (up to 58 SD) and the reported hand state (up to 111 SD).
+  - Then we measured the object pose relative to the palm. The Revo2 opposed thumb **twists the bar 30–55° inside the grip** as the hand closes, while Dex3 holds it nearly aligned. The source policy steers the carry from the object's orientation, so it saw a badly tilted bar and kept correcting. The Revo2 scripted teacher succeeds only because it ignores object orientation during the carry.
+  - Second cause: during the hold, the Dex3 hand posture the policy expects is clearly squeezed (thumb joint 0.50 rad), but fix 7 showed it a closed hand with no squeeze (0.04 rad). Replacing that one input with Dex3 values was what moved the policy's lift command.
+- **Dead ends.**
+  - Shifting the virtual palm by the measured difference in holding position: the approach got worse (grasps 77 → 25%), because the approach and the hold need different offsets.
+  - Reporting a "straightened" object pose: the right hand then carried properly, but the left hand aimed at a bar that wasn't there, so no handover completed.
+  - A stronger grip calibration: more grasps, but more drops, so it was rejected.
+- **Fix: grasp-frame virtual palm** (`policies/retarget.py`, `grasp_frame=True`). When a hand closes on the object, the layer computes where a Dex3 palm would be if it held this object at Dex3's usual holding pose, and freezes the transform from the real Revo2 palm to that virtual palm. While holding:
+  - the source policy sees and steers the virtual palm;
+  - the object pose stays true, so the other hand aims at the real bar;
+  - the reported hand posture is the measured Dex3 holding posture.
+
+  The usual holding pose and posture come from Dex3 source rollouts on the training distribution (`scripts/calibrate_dex3_hold.py`, giving `configs/dex3_hold_frame.json`). No Revo2 data and no evaluation configurations were used, and nothing is learned.
+- **Result (750 episodes, commit 2cd4641):**
+
+  | Stage B variant | C1 | C2 | C3 | C4 | C5 |
+  |---|---|---|---|---|---|
+  | joint-state chain map (before) | 0 | 0 | 0 | 0 | 0 |
+  | + grasp-frame virtual palm (after) | 24.0 | 26.7 | 28.0 | 73.3 | 18.7 |
+
+- **Caveat.** The diagnostics above used 20-trial subsets of C1 and C2. The final setup contains no number tuned on them (the grip calibration tested there was rejected), but the design was examined against those configurations.
+
+## 9. PPO fine-tuning learned to drop the object on purpose
+
+- **Symptom.** In the first PPO run on a residual over the frozen source, drops rose from 21% to 70%.
+- **Cause.** The action-rate penalty on exploration noise cost about −4.8 per episode, more than the −2 drop penalty. Ending the episode early by dropping was the cheapest option.
+- **Fix.** Remove the action-rate term, raise the drop penalty to −5 and shrink the residual cost. Returns then improved (−2.5 → +1.5) and drops fell to 9%, but within 6.2 M steps no episode got past the lift. The method was replaced by residual DAgger toward the Revo2 scripted teacher. (L18.)
+
+## 10. Teacher-trained residuals did not really preserve the source
+
+- **Observation.** The first Stage C residual (DAgger toward the Revo2 scripted teacher, 3×512 network, allowed to override the full action range, on the `chain_contact` base) reached 79.2% mean. But:
+  - zeroing either its palm or its hand half dropped success to about 0%;
+  - a Revo2 policy trained from scratch with the same teacher and budget reached 70.9%;
+  - measured directly (`scripts/preservation.py`), its palm corrections were **1.25×** the size of the palm commands themselves.
+
+  It was mostly imitating the teacher with the source as an input, which falls short of item 1.5 ("preserve as much of the source policy as practical").
+- **Attempts on the fixed (grasp-frame) base, all trained toward the same teacher:**
+
+  | Variant | C1 | C2 | C3 | C4 | C5 | mean | palm correction / palm command |
+  |---|---|---|---|---|---|---|---|
+  | adapter bounded to ±0.25, 2×256 (3 seeds) | 82.2 | 61.3 | 56.0 | 88.0 | 15.6 | 60.6 | 1.07 |
+  | unbounded residual, 3×512 (1 seed) | 100 | 72.7 | 65.3 | 93.3 | 6.7 | 67.6 | — |
+  | fingers-only adapter (training distribution, 1 seed) | 3.5–7% vs Stage B 17.5%: worse than no adapter | | | | | | 0 |
+
+- **Why.** The teacher's actions are a different strategy, not a correction of the source. Its finger timing is tied to its own arm motion (see entry 8's channel-swap test), so imitating it pulls the whole behaviour toward the teacher. Bounding the network limits how far it can go, but does not change where it is pulled.
+
+## 11. Stage C: residual RL works once Stage B works
+
+- **Why PPO failed before (entry 9).** It started from a base with 0% success, so the reward never included a success to reinforce.
+- **What changed.** On the grasp-frame base, Stage B already succeeds 17.5% of the time on the training distribution. That is the classic residual-RL setting: a zero-initialised, bounded correction on top of the frozen source and retargeting, trained from task reward alone. There is no teacher, so nothing pulls the policy toward another strategy.
+  - Bounds: palm motion ±0.3 of the per-step limits; finger commands ±0.5.
+  - Penalty on the correction size: 0.005·|r|².
+- **Learning curve (training-distribution rollouts, with exploration noise):** 11% at the start → 63% at 0.9 M steps → 78% at 1.4 M → 92.5% at 3.7 M steps.
+- **Preservation, and how it changes with training** (`scripts/preservation.py`, 50 episodes over C1–C5; share = mean |correction| / mean |executed action|):
+
+  | Stage C variant | mean success C1–C5 | all dims | palm | fingers |
+  |---|---|---|---|---|
+  | teacher residual, `chain_contact` base (entry 10) | 79.2 (3 seeds; shares: seed 0) | 0.26 | 1.25 | 0.15 |
+  | teacher adapter ±0.25, grasp-frame base | 60.6 (3 seeds; shares: seed 1) | 0.20 | 1.07 | 0.11 |
+  | **PPO residual at 2 M steps** (snapshot, seed 0) | 91.5 | **0.18** | **0.38** | 0.13 |
+  | **PPO residual at 10 M steps** (final, seed 0) | **97.1** | 0.40 | 0.87 | 0.27 |
+
+  Early in training the RL residual corrects much less than the teacher-trained ones while already outperforming them. With longer training and a small size penalty (0.005·|r|²) the correction grows: success rises from 91.5% to 97.1%, and the corrections roughly double. Parameter-wise the source is preserved completely in every variant (frozen, 100% of its weights). Behaviour-wise the trade-off between fidelity and success is set by training length and the size penalty. Switching the correction off gives exactly Stage B. (The 2 M-step snapshot was an intermediate checkpoint that was later overwritten; its evaluation is kept in `results/eval/stageC_ppo_s0_at2M.json` for the record, and nothing was selected on it.)
+- **Final results:** see section 12.
+
+## 12. Final Stage C
+
+*(filled in when the 10 M-step runs finish)*
+
+---
+
+## Videos
+
+`results/videos/before_after/`: each file shows the same episode (configuration and seed) three times, side by side:
+
+1. Stage A: the Dex3 source policy;
+2. Stage B *before* fix 8: joint-state map;
+3. Stage B *after* fix 8: grasp-frame retargeting.
+
+`results/videos/stages/`: Stage A, Stage B and Stage C side by side.
+
+Episodes are the first evaluation seeds of each configuration (`1000000`, `1000001`), not picked by outcome. The overlay gives the stage, robot, configuration, seed, object, time and task phase, and a banner gives the outcome. `index.json` lists every file and its outcomes. Rendered with `scripts/render_videos.py`.

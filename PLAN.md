@@ -54,6 +54,12 @@
   - Ablation: an *egocentric* residual (world-frame positions and rotations masked; object, target and handover poses given in the palm frame, `--rel-features`) reaches 100 / 84.0 / 71.0 / 94.7 / 43.0% (2 seeds, mean 78.5%), within noise of the default (79.2%). C5 is not limited by world-frame inputs. Not adopted.
   - M5 plot: `results/plots/stageC_m5.png` (`scripts/plot_stageC.py`): per-round success vs teacher episodes, and matrix success vs data budget.
   - Exported Stage C checkpoint: `checkpoints/revo2_residual_bc/` (seed 0: chosen because it was the first run, not by test score; the reported Stage C numbers pool all 3 seeds). M4 latency: `results/latency_M4.json` (Stage C policy ≈ 3.2 ms per 20 ms control step, single thread, machine under load).
+- **Dec 22 (day): Stage B fixed, Stage C redone.** Full record: `docs/FINDINGS.md` (entries 8, 10–12).
+  - **Stage B 0% → 24.0 / 26.7 / 28.0 / 73.3 / 18.7%** with grasp-frame retargeting. The Revo2 grip twists the bar 30–55° in the hand, and the held-hand posture shown to the policy lacked the Dex3 squeeze. Found by comparing the policy's inputs on Revo2 vs Dex3 at the same moment of the task. Calibration from Dex3 source rollouts only (DEVIATIONS L19).
+  - Teacher-trained Stage C variants on the new base: adapter ±0.25 60.6% mean (3 seeds); unbounded 67.6% (1 seed); fingers-only worse than Stage B. The teacher pulls toward its own strategy (preservation: palm corrections 1.07–1.25× the commands).
+  - **Stage C = PPO residual on the grasp-frame base** (no teacher; source and retargeting frozen; bounded, zero-initialised correction). It works now because Stage B already succeeds sometimes, which gives the reward a signal. Seed 0 at the pre-registered 10 M steps: **100 / 96.0 / 100 / 100 / 89.3%** (mean 97.1%; Stage A 97.7%). Seeds 1–2 running.
+  - Preservation is measured and reported as a trade-off: the share of the action that is correction was 0.18 at 2 M steps and 0.40 at 10 M.
+  - Videos: `results/videos/before_after/` (Stage A | Stage B before | Stage B after) and `results/videos/stages/` (A | B | C), C1–C5 × 2 episodes each, rendered on the CPU (`scripts/render_videos.py`).
 
 ## 0. What the graders actually reward
 

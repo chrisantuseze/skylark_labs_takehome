@@ -27,7 +27,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
-SCALE = 1.0          # residual in full action units: the residual can override the base where needed
+# residual bound: action = clip(base + scale * r), r in [-1, 1]; scale 1 lets the residual override the
+# source anywhere, a small scale keeps the action within +-scale of the source action (--scale)
 _W = {}
 
 
@@ -42,7 +43,13 @@ def _setup(source, rkw):
         _W.update(env=env, rt=Retargeter(env, **rkw), src=MLPPolicy.load(source))
         L = env.obs_layout()
         _W["extra"] = [L[f"{s}_{k}"] for s in SIDES for k in ("hand_q", "touch")]
+        n = env.n_hand
+        _W["hand_dims"] = np.r_[[0.0] * 6, [1.0] * n, [0.0] * 6, [1.0] * n].astype(np.float32)
     return _W
+
+
+def _limit(r, W, only):
+    return r * W["hand_dims"] if only == "hand" else r
 
 
 def _res_obs(W, obs):
@@ -55,6 +62,7 @@ def _res_obs(W, obs):
 
 def episode(args):
     source, rkw, cfg, seed, noise, res_path, takeover = args
+    rkw = dict(rkw); SCALE = rkw.pop("_scale", 1.0); ONLY = rkw.pop("_only", None)
     from policies.expert import HandoverExpert
     W = _setup(source, rkw)
     env, rt = W["env"], W["rt"]
@@ -74,10 +82,13 @@ def episode(args):
     while not done:
         a_exp = ex.act()
         ro, base = _res_obs(W, obs)
-        O.append(ro); Y.append(np.clip((a_exp - base) / SCALE, -1, 1))
+        y = np.clip((a_exp - base) / SCALE, -1, 1)
+        if ONLY == "hand":
+            y = y * W["hand_dims"]
+        O.append(ro); Y.append(y)
         student = res is not None and t < t_switch
         keep.append(not student)
-        a = np.clip(base + SCALE * res.act(ro), -1, 1) if student else a_exp
+        a = np.clip(base + SCALE * _limit(res.act(ro), W, ONLY), -1, 1) if student else a_exp
         if noise > 0:
             a = np.clip(a + rng.normal(0, noise, a.shape), -1, 1)
         obs, r, term, trunc, info = env.step(a)
@@ -90,6 +101,7 @@ def episode(args):
 
 def student_episode(args):
     source, rkw, cfg, seed, res_path = args
+    rkw = dict(rkw); SCALE = rkw.pop("_scale", 1.0); ONLY = rkw.pop("_only", None)
     from policies.mlp import MLPPolicy
     W = _setup(source, rkw)
     env, rt = W["env"], W["rt"]
@@ -100,7 +112,7 @@ def student_episode(args):
     done, mags = False, []
     while not done:
         ro, base = _res_obs(W, obs)
-        r = W["res"].act(ro)
+        r = _limit(W["res"].act(ro), W, ONLY)
         mags.append(float(np.abs(SCALE * r).mean()))
         obs, _, te, tr, info = env.step(np.clip(base + SCALE * r, -1, 1))
         done = te or tr
@@ -112,6 +124,11 @@ def main():
     ap.add_argument("--source", default="checkpoints/dex3_source_v3.pt")
     ap.add_argument("--mode", default="chain")
     ap.add_argument("--contact-aware", action="store_true", default=True)
+    ap.add_argument("--grasp-frame", action="store_true", help="grasp-frame retargeting (policies/retarget.py)")
+    ap.add_argument("--scale", type=float, default=1.0, help="residual bound, in action units")
+    ap.add_argument("--hidden", default="512,512,512", help="residual MLP widths")
+    ap.add_argument("--only", default=None, choices=[None, "hand"], help="'hand': correct finger commands only; "
+                    "arm / palm commands stay exactly the source's")
     ap.add_argument("--n0", type=int, default=600)
     ap.add_argument("--n-dagger", type=int, default=600)
     ap.add_argument("--rounds", type=int, default=3)
@@ -131,6 +148,11 @@ def main():
     cfg = load_config("train")
     src = str(ROOT / a.source)
     rkw = dict(mode=a.mode, contact_aware=a.contact_aware)
+    if a.grasp_frame:
+        rkw["grasp_frame"] = True
+    hidden = tuple(int(x) for x in a.hidden.split(","))
+    SCALE = a.scale
+    wkw = dict(rkw, _scale=SCALE, _only=a.only)       # what the workers get
     out = ROOT / a.out
     mask, groups, layout = None, [g for g in a.mask.split(",") if g], None
     from envs.handover import SIDES, HandoverEnv
@@ -150,17 +172,17 @@ def main():
 
     t0, hist, steps_sim, n_eps = time.time(), [], 0, 0
     with mp.get_context("spawn").Pool(a.procs) as pool:
-        res = pool.map(episode, [(src, rkw, cfg, a.seed * 10_000_000 + s, [0.0, 0.03, 0.06, 0.1][s % 4], None, False) for s in range(a.n0)],
+        res = pool.map(episode, [(src, wkw, cfg, a.seed * 10_000_000 + s, [0.0, 0.03, 0.06, 0.1][s % 4], None, False) for s in range(a.n0)],
                        chunksize=2)
         O = np.concatenate([r[0] for r in res]); Y = np.concatenate([r[1] for r in res])
         steps_sim += sum(r[3] for r in res); n_eps += a.n0
         log(f"round 0: {a.n0} expert episodes, {len(O)} samples, expert success {np.mean([r[2] for r in res]):.3f} ({time.time() - t0:.0f}s)")
         best = None
         for k in range(a.rounds + 1):
-            pol = train_bc(O, Y, a.epochs, device="cpu", seed=a.seed, threads=a.threads, log=log, mask=mask, layout=layout)
+            pol = train_bc(O, Y, a.epochs, hidden=hidden, device="cpu", seed=a.seed, threads=a.threads, log=log, mask=mask, layout=layout)
             ck = out / f"round{k}.pt"
-            pol.save(ck, dict(round=k, hand="revo2", kind="residual_bc", scale=SCALE, retarget=rkw, source=a.source, mask=groups, rel_features=a.rel_features))
-            ev = pool.map(student_episode, [(src, rkw, cfg, 900_000 + s, str(ck)) for s in range(a.n_eval)], chunksize=2)
+            pol.save(ck, dict(round=k, hand="revo2", kind="residual_bc", scale=SCALE, only=a.only, retarget=rkw, source=a.source, mask=groups, rel_features=a.rel_features))
+            ev = pool.map(student_episode, [(src, wkw, cfg, 900_000 + s, str(ck)) for s in range(a.n_eval)], chunksize=2)
             sr, mag = float(np.mean([e[0] for e in ev])), float(np.mean([e[1] for e in ev]))
             steps_sim += sum(e[2] for e in ev); n_eps += a.n_eval   # selection rollouts count as simulation too
             hist.append(dict(round=k, samples=int(len(O)), success=sr, mean_abs_residual=mag, sim_steps=steps_sim, episodes=n_eps,
@@ -170,7 +192,7 @@ def main():
                 best = (k, sr)
             if k == a.rounds:
                 break
-            res = pool.map(episode, [(src, rkw, cfg, a.seed * 10_000_000 + 100_000 * (k + 1) + s, [0.0, 0.03][s % 2], str(ck), True)
+            res = pool.map(episode, [(src, wkw, cfg, a.seed * 10_000_000 + 100_000 * (k + 1) + s, [0.0, 0.03][s % 2], str(ck), True)
                                      for s in range(a.n_dagger)], chunksize=2)
             O2 = np.concatenate([r[0] for r in res]); Y2 = np.concatenate([r[1] for r in res])
             steps_sim += sum(r[3] for r in res); n_eps += a.n_dagger
@@ -180,7 +202,7 @@ def main():
     import shutil
     shutil.copy(out / f"round{k}.pt", out / "residual.pt")
     shutil.copy(out / f"round{k}.json", out / "residual.json")
-    meta = dict(kind="residual_bc", source=a.source, retarget=rkw, scale=SCALE, obs_mask_groups=groups, selected_round=k, history=hist,
+    meta = dict(kind="residual_bc", source=a.source, retarget=rkw, scale=SCALE, only=a.only, obs_mask_groups=groups, selected_round=k, history=hist,
                 teacher="Revo2 scripted expert (policies/expert.py, HAND_GRASP['revo2'])",
                 real_or_teleop_samples=0, sim_steps=steps_sim, sim_episodes=n_eps, train_config="train (held-out object and pose excluded)",
                 wall_s=time.time() - t0)

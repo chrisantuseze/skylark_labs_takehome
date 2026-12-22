@@ -1,0 +1,10 @@
+{
+ "share": 0.2578467130661011,
+ "palm": 1.254473090171814,
+ "hand": 0.14697332680225372,
+ "kept": 0.02656400037827598,
+ "success": 0.82,
+ "label": "residual_v1_s0",
+ "residual": "checkpoints/revo2_residual_bc",
+ "episodes": 50
+}
