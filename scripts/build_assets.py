@@ -192,10 +192,10 @@ def build(hand: str, out_dir: pathlib.Path) -> dict:
                 excludes.append([wb, hb])
     # ideal gravity compensation on arms + hands (stands in for the feed-forward term of the
     # real low-level controller; documented in report)
-    for b in spec.bodies:
-        if any(k in b.name for k in ("shoulder", "elbow", "wrist")) or "hand" in b.name or \
-           any(f in b.name for f in ("thumb", "index", "middle", "ring", "pinky")):
-            b.gravcomp = 1.0
+    for side in ("left", "right"):          # whole arm subtree, incl. hand housings
+        stack = [find_body(spec, side, "shoulder_pitch_link")]
+        while stack:
+            b = stack.pop(); b.gravcomp = 1.0; stack.extend(b.bodies)
 
     # 4) sites + sensors
     sites = {}

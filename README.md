@@ -15,7 +15,7 @@ make assets test spec render
 ## Status
 - [x] Official G1+Dex3 and G1+Revo2 models built and validated (`tests/test_assets.py`)
 - [x] Hand spec table (1.1): `results/hand_spec.md`
-- [ ] Handover environment
+- [x] Handover environment (bars, 5 eval configs, feasibility checked)
 - [ ] Stage 0 / A: Dex3 source policy
 - [ ] Stage B: retargeting only
 - [ ] Stage C: retargeting + fine-tuning

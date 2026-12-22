@@ -9,6 +9,9 @@
 ## Progress log
 - **Dec 21 (Day 0), done:** repo skeleton, pinned third-party repos (`THIRD_PARTY.md`). **Official Unitree models found for both hands** (`unitree_ros`: `g1_29dof_with_hand.urdf` for Dex3, `g1_29dof_mode_15_brainco_hand.urdf` for Revo2), so the Revo2 fallback is not needed. `scripts/build_assets.py` builds both MJCFs (couplings, actuators, sites, touch sensors, contact fixes). All 7 asset tests pass. Headless EGL render works (`results/hands_compare.png`). Spec table generated (`results/hand_spec.md`). Both hands run 100 Hz command loops on the real robot (from Unitree code).
 - **First morphology finding:** Revo2 palm-to-fingertip distance is 8–9 cm vs about 12 cm for Dex3, and the Revo2 thumb collides with the index finger at high closure. Expect fingertip-retargeting workspace clipping in Stage B.
+- **Dec 21 (Day 1, started early), done:** handover env (gymnasium, both hands, potential-based phase reward, event logging for M2/M3), 5 eval configs, 19 tests passing, grasp feasibility sweep and fingertip workspace figure.
+  - **Parallel-worker lessons:** use the `spawn` start method (forked workers deadlock), set `OMP_NUM_THREADS=1`, and load the cached `.mjb` scene. Compiling meshes from NFS in every worker made a 3 s job take 7 min.
+  - **Dex3 expert postures** (pre-grasp, pinch) are in `scripts/grasp_feasibility.py`, ready for Day 2.
 - **Source-checkpoint question resolved:** the recruiter approved Track A (self-built, documented, frozen Dex3 source policy as Stage 0).
 
 ## 0. What the graders actually reward
@@ -96,7 +99,7 @@ Stage A uses the same loop with the Dex3 model and identity retargeting.
 - [x] Render headless (`MUJOCO_GL=egl`) to confirm video export works on the cluster.
 - [x] Decide Track A or B: **Track A, approved by the recruiter (Dec 21).**
 
-### Day 1: Tue Dec 22: embodiments and task environment (covers 1.1 and 1.2)
+### Day 1: Tue Dec 22: embodiments and task environment (covers 1.1 and 1.2) ✅ DONE (started Dec 21)
 - [x] **Spec table (1.1)** for Dex3-1 and Revo2 Touch: DoF, joint names, limits, actuation (direct drive vs linkage/coupled), coupling ratios, sensing (33 tactile pads vs fingertip tactile), control mode (position/force hybrid vs position/current), control frequency (from SDK docs; mark unverified values), mass, and fingertip workspace. Pull the numbers from the MJCF files programmatically (`scripts/dump_hand_spec.py`) so the table is reproducible.
 - [x] **Hand swap (1.2):** *Done differently: Unitree ships an official G1+Revo2 URDF with the vendor mount transform, so `scripts/build_assets.py` builds both embodiments from official files instead of grafting subtrees.* Original plan: a script that takes the G1 MJCF, removes the Dex3 subtrees at the `*_wrist_yaw_link` (or equivalent) attach frame, and attaches the Revo2 L/R bodies with the correct mounting transform. Update:
   - kinematics (mount offset, palm frame),
@@ -105,13 +108,14 @@ Stage A uses the same loop with the Dex3 model and identity retargeting.
   - actuators: 6 position actuators per hand with `ctrlrange` = joint limits, `forcerange` from spec, `kp`/`kv` tuned,
   - transmissions: passive distal joints coupled with `<equality joint polycoef>` (or tendons) to match the linkage ratio,
   - sensors: `touch` sensors on fingertip sites (Touch variant), joint position and velocity sensors.
-- [ ] **Asset validation tests** (`tests/test_assets.py`): the model loads, there's no initial penetration, every joint sweeps its full range without NaN, coupled joints follow their ratio, a gravity hang test is stable, and fingertip workspace point clouds for Dex3 vs Revo2 are saved as a figure. That figure is the first evidence of the morphology gap.
-- [ ] **Handover environment** `envs/handover.py` (gymnasium API, one class parameterized by `hand={dex3,revo2}`):
+- [x] **Asset validation tests** (`tests/test_assets.py`): the model loads, there's no initial penetration, every joint sweeps its full range without NaN, coupled joints follow their ratio, a gravity hang test is stable, and fingertip workspace point clouds for Dex3 vs Revo2 are saved as a figure. That figure is the first evidence of the morphology gap.
+- [x] **Handover environment** `envs/handover.py` (gymnasium API, one class parameterized by `hand={dex3,revo2}`):
   - Scene: fixed-pelvis G1, a table, an object spawned in front of the right hand, and a target zone on the left.
   - Phases (for logging and reward only, not hard-coded motion): `reach_R → grasp_R → lift → transfer (both hands on object) → release_R → carry_L → place_L`.
   - Success: object inside the target zone (±3 cm, upright where relevant), held by the left hand only at release, never touched the table between lift and place, no "teleport" (enforced physically), within T_max = 15 s.
   - Randomization: object type and size, initial xy (±5 cm) and yaw (±30°), mass (×0.5 to 2), friction (0.6 to 1.2), target position.
-- [ ] **Object set:** train objects are a cube (5 cm), a cylinder (bottle, r 3 cm), a sphere (6 cm), and a box (4×4×10 cm). Held-out object is a mug or torus with a handle, or a capsule. Held-out pose is the object rotated 90° outside the training yaw range.
+- [x] **Object set (changed):** *Upright 10 cm objects left no room for two 6–7 cm-wide hands, so objects are 24 cm bars lying across the body, and each hand grasps one end.* Train: `bar` (3×3×24), `plank` (2.4×4.4×24), `rod` (r 1.5, 24), `thick_rod` (r 2, 22). Held-out object: `capsule`. Held-out pose: yaw 35–45° (train ±30°) with the object shifted inward. Configs are in `configs/eval_matrix.yaml`.
+- [x] **Grasp feasibility (added):** both hands can lift the bar, but with different grasps and palm heights. See `results/grasp_feasibility.md` and `results/fingertip_workspace.png`, which also give a testable Stage B prediction.
 
 ### Day 2: Wed Dec 23: Stage 0 source policy and Stage A
 - [ ] **Scripted Dex3 expert** (privileged, uses object pose): wrist waypoint planner + G1 arm IK (mink), with grasps chosen from a small per-object grasp library. Hand closure is driven by a **Dex3 grasp synergy** fitted by PCA on hand joint states from Unitree's public `G1_Dex3_*` LeRobot datasets (record dataset name, revision, and license). Generate about 500–1000 successful randomized episodes in parallel on 64 cores.
