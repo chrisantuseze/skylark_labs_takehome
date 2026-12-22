@@ -70,6 +70,7 @@ OBJECTS = {
 }
 TRAIN_OBJECTS = ("bar", "plank", "rod", "thick_rod")
 HELDOUT_OBJECTS = ("capsule",)
+ROT_LEAD_MAX = 0.35   # max angle between the commanded and the actual palm orientation (rad)
 GRASP_OFFSET = 0.07   # grasp points at +-7 cm along the long axis (right hand: -y end)
 
 
@@ -346,6 +347,9 @@ class HandoverEnv(gym.Env):
         self.phase = 0
         self.phase_t = 0                         # control steps since the current phase began
         self.lift_z0 = d.xpos[b][2]
+        # contact flags of the settled scene (not the previous episode's last step)
+        touch, _, _, ot, _ = self._contacts()
+        self._touch, self._obj_table = touch, ot
         self.events = dict(drop=False, dropped_phase=None, hand_hand_steps=0, hand_table_steps=0,
                            max_contact_force=0.0, excess_force_steps=0, joint_limit_steps=0,
                            cmd_saturation_steps=0, phase_times={}, ik_err_pos=[], ik_err_rot=[])
@@ -408,6 +412,17 @@ class HandoverEnv(gym.Env):
             off = pos - cur
             if np.linalg.norm(off) > 0.05:
                 pos = cur + 0.05 * off / np.linalg.norm(off)
+            # same for orientation: an unreachable rotation target wound up to 60-100 deg from the
+            # palm made the IK trade position for rotation (the arm sank while "lifting")
+            Rc = d.site_xmat[self.palm_sid[s]].reshape(3, 3)
+            qe = np.zeros(4); mujoco.mju_mat2Quat(qe, (R @ Rc.T).flatten())
+            ve = np.zeros(3); mujoco.mju_quat2Vel(ve, qe, 1.0)
+            ang = np.linalg.norm(ve)
+            if ang > ROT_LEAD_MAX:
+                qc = np.zeros(4)
+                mujoco.mju_axisAngle2Quat(qc, ve / ang, ROT_LEAD_MAX)
+                Rm = np.zeros(9); mujoco.mju_quat2Mat(Rm, qc)
+                R = Rm.reshape(3, 3) @ Rc
             self.palm_target[s] = (pos, R)
             d.ctrl[self.arm_act[s]] = self._ik(s, pos, R)
             r = m.actuator_ctrlrange[self.hand_act[s]]
@@ -613,6 +628,22 @@ class HandoverEnv(gym.Env):
         parts += [10.0 * self.obj_extents, np.eye(len(PHASES))[self.phase],
                   [min(1.0, self.phase_t * CONTROL_DT / PHASE_CLOCK_S)]]
         return np.concatenate([np.ravel(p) for p in parts]).astype(np.float32)
+
+    def obs_layout(self) -> dict[str, slice]:
+        """Named slices of the observation vector (mirrors _obs)."""
+        names = []
+        nt = len(self.tip_sid["right"])
+        for s in SIDES:
+            names += [(f"{s}_arm_q", 7), (f"{s}_arm_qd", 7), (f"{s}_hand_q", self.n_hand), (f"{s}_palm_pos", 3),
+                      (f"{s}_palm_rot", 6), (f"{s}_target_dpos", 3), (f"{s}_target_drot", 3),
+                      (f"{s}_tips_in_palm", 3 * nt), (f"{s}_touch", nt), (f"{s}_obj_in_palm", 3)]
+        names += [("obj_pos", 3), ("obj_rot", 6), ("obj_vel", 6), ("target", 3), ("handover", 3),
+                  ("flags", 3), ("obj_extents", 3), ("phase", len(PHASES)), ("phase_clock", 1)]
+        out, i = {}, 0
+        for n, k in names:
+            out[n] = slice(i, i + k)
+            i += k
+        return out
 
     def _info(self) -> dict[str, Any]:
         return dict(phase=PHASES[self.phase], obj=self.obj, success=PHASES[self.phase] == "done",

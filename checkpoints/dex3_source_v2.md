@@ -1,5 +1,7 @@
 # Model card: `dex3_source_v2`
 
+> **Superseded by `dex3_source_v3`** (DEVIATIONS.md L12–L15). Its numbers predate the controller and determinism fixes (L14).
+
 Frozen Stage 0 / Stage A source policy (see DEVIATIONS.md D1: no public Dex3 bimanual checkpoint exists, so it was built and released here, recruiter-approved).
 
 | Field | Value |

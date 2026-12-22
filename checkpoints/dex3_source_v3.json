@@ -1,0 +1,102 @@
+{
+ "name": "dex3_source_v3",
+ "embodiment": "Unitree G1_29DoF (fixed base) + dex3",
+ "hand": "dex3",
+ "obs_dim": 137,
+ "act_dim": 26,
+ "control_hz": 50,
+ "action_layout": {
+  "per_side": [
+   "dpos(3) x MAX_DPOS",
+   "drot(3) x MAX_DROT",
+   "hand targets(7) in [-1,1]"
+  ],
+  "sides": [
+   "right",
+   "left"
+  ]
+ },
+ "task": "bimanual handover: right hand picks bar from stand, hands over to left, left places on target stand",
+ "train_config": {
+  "objects": [
+   "bar",
+   "plank",
+   "rod",
+   "thick_rod"
+  ],
+  "obj_xy_noise": 0.05,
+  "obj_yaw_range": [
+   -0.52,
+   0.52
+  ],
+  "target_noise": 0.04,
+  "mass_scale": [
+   0.5,
+   2.0
+  ],
+  "friction": [
+   0.6,
+   1.2
+  ],
+  "actuator_gain_scale": [
+   0.8,
+   1.2
+  ],
+  "size_scale": [
+   0.85,
+   1.15
+  ],
+  "length_scale": [
+   0.92,
+   1.08
+  ]
+ },
+ "method": "BC on DART-noised expert demonstrations + intervention-style DAgger (student drives, expert takes over, only expert-driven steps of successful episodes kept); policy ignores arm joint positions/velocities (obs mask); see DEVIATIONS.md L12-L15",
+ "rounds": 3,
+ "selected_round": 1,
+ "n_expert_episodes": 1000,
+ "n_dagger_episodes_per_round": 800,
+ "dagger_mix": "takeover",
+ "warm_start": false,
+ "bc_seed": 0,
+ "obs_mask_groups": [
+  "arm_q",
+  "arm_qd"
+ ],
+ "rel_features": false,
+ "dart_noise": [
+  0.0,
+  0.03,
+  0.06,
+  0.1
+ ],
+ "samples": 426686,
+ "data_sha256": "873ac9d593976ea87bb5421c433056bf2e02a56884eab148163c979fe9e41e12",
+ "history": [
+  {
+   "round": 0,
+   "samples": 321666,
+   "student_success": 0.9033333333333333
+  },
+  {
+   "round": 1,
+   "samples": 426686,
+   "student_success": 0.96
+  },
+  {
+   "round": 2,
+   "samples": 540348,
+   "student_success": 0.9433333333333334
+  },
+  {
+   "round": 3,
+   "samples": 653238,
+   "student_success": 0.9466666666666667
+  }
+ ],
+ "selection": "best of rounds 0-3 by student success on 300 training-distribution episodes (seeds 900000+, disjoint from the evaluation-matrix seeds)",
+ "git_commit": "aec1bba808498d6fe31eeb18146b692ea6fbc2a4 + working-tree changes released in the commit that adds this checkpoint",
+ "frozen": true,
+ "sha256": "8d574a311e594d79b0fb7fd5bb88cb8cc09633e6d4c3a277701a37b56d3d2cfa",
+ "trained_as": "dex3_source_v5noarm (train_source.py --mix takeover --mask arm_q,arm_qd)"
+}

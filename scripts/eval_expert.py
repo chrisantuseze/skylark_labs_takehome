@@ -26,11 +26,12 @@ _ENV = {}
 def _episode(args):
     from envs.handover import HandoverEnv
     from policies.expert import HandoverExpert, rollout
-    hand, cfg, seed, sample = args
+    from policies.expert_markov import MarkovExpert
+    hand, cfg, seed, sample, kind = args
     if hand not in _ENV:
         _ENV[hand] = HandoverEnv(hand)
     env = _ENV[hand]
-    expert = HandoverExpert(env, rng=np.random.default_rng(seed + 777) if sample else None)
+    expert = (MarkovExpert if kind == "markov" else HandoverExpert)(env, rng=np.random.default_rng(seed + 777) if sample else None)
     info, _ = rollout(env, expert, seed, config=cfg)
     e = info["events"]
     return dict(seed=seed, obj=info["obj"], success=bool(info["success"]), phase=info["phase"],
@@ -43,10 +44,10 @@ def load_config(name: str) -> dict:
     return m["train"] if name == "train" else m["configs"][name]
 
 
-def run(hand: str, cfg: dict, seeds, sample: bool, procs: int = 48):
+def run(hand: str, cfg: dict, seeds, sample: bool, procs: int = 48, kind: str = "stage"):
     os.environ.setdefault("OMP_NUM_THREADS", "1")
     with mp.get_context("spawn").Pool(procs) as p:
-        return p.map(_episode, [(hand, cfg, s, sample) for s in seeds])
+        return p.map(_episode, [(hand, cfg, s, sample, kind) for s in seeds])
 
 
 def summarize(res) -> dict:
@@ -68,9 +69,10 @@ def main():
     ap.add_argument("--seed0", type=int, default=0)
     ap.add_argument("--sample-params", action="store_true")
     ap.add_argument("--procs", type=int, default=48)
+    ap.add_argument("--expert", default="stage", choices=["stage", "markov"])
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
-    res = run(a.hand, load_config(a.config), range(a.seed0, a.seed0 + a.n), a.sample_params, a.procs)
+    res = run(a.hand, load_config(a.config), range(a.seed0, a.seed0 + a.n), a.sample_params, a.procs, a.expert)
     summ = summarize(res)
     print(json.dumps(summ, indent=1))
     if a.out:

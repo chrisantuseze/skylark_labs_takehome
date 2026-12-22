@@ -14,3 +14,4 @@ assets/build/
 checkpoints/*_work/
 !checkpoints/dex3_source_v1.pt
 !checkpoints/dex3_source_v2.pt
+!checkpoints/dex3_source_v3.pt

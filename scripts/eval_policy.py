@@ -15,7 +15,7 @@ over fingertips and steps. Desired = forward kinematics of the commanded hand ta
 or the source-embodiment fingertip targets the retargeting layer was asked to reproduce (B).
 
 Usage:
-  OMP_NUM_THREADS=1 python scripts/eval_policy.py --agent source --ckpt checkpoints/dex3_source_v2.pt \
+  OMP_NUM_THREADS=1 python scripts/eval_policy.py --agent source --ckpt checkpoints/dex3_source_v3.pt \
       --hand dex3 --label stageA --out results/eval/stageA.json
 """
 from __future__ import annotations
@@ -117,9 +117,10 @@ class ExpertAgent(Agent):
 def _load_stage_agents():
     for mod in ("policies.retarget", "policies.residual"):
         try:
-            __import__(mod)
+            m = __import__(mod, fromlist=["STAGE_AGENTS"])
         except ImportError:
-            pass
+            continue
+        AGENTS.update(getattr(m, "STAGE_AGENTS", {}))
 
 
 _W = {}
@@ -138,6 +139,10 @@ def run_episode(args):
     agent.reset(env)
     tip_err, wrist_err = [], []
     max_phase, done = 0, False
+    ever = dict(r_touch=False, r_hold=False, l_touch=False, l_hold=False)
+    min_r_obj = np.inf
+    obj_z0 = env.obj_pose()[0][2]
+    max_obj_rise = 0.0
     lo = {s: env.model.actuator_ctrlrange[env.hand_act[s]][:, 0] for s in SIDES}
     hi = {s: env.model.actuator_ctrlrange[env.hand_act[s]][:, 1] for s in SIDES}
     while not done:
@@ -145,6 +150,14 @@ def run_episode(args):
         obs, r, term, trunc, info = env.step(a)
         done = term or trunc
         max_phase = max(max_phase, env.phase)
+        ever["r_touch"] |= env.touching("right"); ever["r_hold"] |= env.holding("right")
+        ever["l_touch"] |= env.touching("left"); ever["l_hold"] |= env.holding("left")
+        op = env.obj_pose()[0]
+        max_obj_rise = max(max_obj_rise, op[2] - obj_z0)
+        if env.phase == 0:
+            # closest approach of the right fingertip centroid to the object (grasp reach, F1 vs F2)
+            tips_w = np.array([env.data.site_xpos[k] for k in env.tip_sid["right"]])
+            min_r_obj = min(min_r_obj, float(np.linalg.norm(tips_w.mean(0) - op)))
         for s in SIDES:
             des = agent.desired_tips(s)
             if des is None:
@@ -162,7 +175,12 @@ def run_episode(args):
                 excess_force_steps=int(e["excess_force_steps"]), max_contact_force=float(e["max_contact_force"]),
                 joint_limit_steps=int(e["joint_limit_steps"]),
                 tip_err_mm=float(1e3 * np.mean(tip_err)), wrist_err_mm=float(1e3 * np.mean(wrist_err)),
-                t=float(info["t"]), t_success=float(info["t"]) if info["success"] else None)
+                t=float(info["t"]), t_success=float(info["t"]) if info["success"] else None,
+                cmd_saturation_steps=int(e["cmd_saturation_steps"]),
+                ik_err_p95_mm=float(1e3 * np.percentile(e["ik_err_pos"], 95)) if e["ik_err_pos"] else 0.0,
+                min_tips_obj_mm=float(1e3 * min_r_obj) if np.isfinite(min_r_obj) else None,
+                max_obj_rise_mm=float(1e3 * max_obj_rise),
+                **{f"ever_{k}": bool(v) for k, v in ever.items()})
 
 
 METRICS = ["success", "grasp_success", "handover_success", "drop", "hand_hand_contact", "hand_table_contact",

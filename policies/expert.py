@@ -62,12 +62,15 @@ RELEASE_AFTER_STEPS = 15   # right-hand release: steps into the both-hold phase 
 
 # Per-object grasp parameters (dx, ddz, squeeze) from expert sweeps under the training
 # randomisation (results/expert_sweep.md); jitter = half-width of the demo sampling range.
+# Squeeze raised by 0.2 rad after the rotation anti-windup fix: most remaining failures were the
+# bar slipping in the left hand after the right released (expert 86.7% -> 93.8%; median peak
+# contact force 11.6 N, below the 15 N excess-force threshold; +0.45 gave 95.4% at 14.2 N).
 OBJ_GRASP = {
-    "bar":       dict(nominal=(0.005, -0.01, 0.15), jitter=(0.003, 0.004, 0.1)),
-    "plank":     dict(nominal=(0.0, -0.01, 0.2), jitter=(0.003, 0.004, 0.1)),
-    "rod":       dict(nominal=(0.005, -0.02, 0.15), jitter=(0.002, 0.002, 0.1)),
-    "thick_rod": dict(nominal=(0.005, -0.02, 0.15), jitter=(0.002, 0.002, 0.1)),
-    "_default":  dict(nominal=(0.005, -0.015, 0.15), jitter=(0.002, 0.002, 0.1)),
+    "bar":       dict(nominal=(0.005, -0.01, 0.35), jitter=(0.003, 0.004, 0.1)),
+    "plank":     dict(nominal=(0.0, -0.01, 0.4), jitter=(0.003, 0.004, 0.1)),
+    "rod":       dict(nominal=(0.005, -0.02, 0.35), jitter=(0.002, 0.002, 0.1)),
+    "thick_rod": dict(nominal=(0.005, -0.02, 0.35), jitter=(0.002, 0.002, 0.1)),
+    "_default":  dict(nominal=(0.005, -0.015, 0.35), jitter=(0.002, 0.002, 0.1)),
 }
 
 
@@ -231,7 +234,8 @@ class HandoverExpert:
             # first straight up, then carry the object centre to the handover point
             z0 = self.lift_ref[1][2] if self.lift_ref is not None else obj[2]
             obj_goal = obj + [0, 0, 0.06] if obj[2] < z0 + 0.05 else hp
-            goal = (pp + (obj_goal - obj), rot_z(-yaw_of(Ro) * 0.2) @ R_t)   # gently de-rotate the bar
+            _, Rp = env.palm_pose(s)        # relative to the measured palm: no target wind-up
+            goal = (pp + (obj_goal - obj), rot_z(-yaw_of(Ro) * 0.2) @ Rp)   # gently de-rotate the bar
             if np.linalg.norm(obj - hp) < 0.015:
                 self._set(s, "hold")
         elif st == "hold":
