@@ -30,8 +30,13 @@ def meta(path):
 
 RUNS = {
     "Stage A (Dex3 source)": (["stageA.json"], None),
-    "Stage B (chain_contact)": (["stageB_chain_contact.json"], None),
-    "Stage C: residual DAgger (3 seeds)": (["stageC_dagger.json", "stageC_dagger_s1.json", "stageC_dagger_s2.json"],
+    "Stage B before (chain_contact)": (["stageB_chain_contact.json"], None),
+    "Stage B (grasp frame, final)": (["stageB_grasp_frame.json"], None),
+    "**Stage C final: PPO residual on grasp-frame base**": (["stageC_ppo_s0.json", "stageC_ppo_s1.json", "stageC_ppo_s2.json"], None),
+    "Stage C, PPO residual seed 0 only": (["stageC_ppo_s0.json"], None),
+    "Comparison: teacher adapter +-0.25, grasp-frame base (3 seeds)": (["stageC_adapter_s0.json", "stageC_adapter_s1.json", "stageC_adapter_s2.json"], None),
+    "Comparison: teacher residual unbounded, grasp-frame base (1 seed)": (["stageC_gf_residual_s0.json"], None),
+    "Comparison: teacher residual DAgger, chain_contact base (3 seeds)": (["stageC_dagger.json", "stageC_dagger_s1.json", "stageC_dagger_s2.json"],
                                            ["checkpoints/revo2_residual_bc/meta.json", "checkpoints/revo2_residual_bc_s1/meta.json",
                                             "checkpoints/revo2_residual_bc_s2/meta.json"]),
     "Baseline: Revo2 BC from scratch (2 seeds)": (["revo2_scratch_bc.json", "revo2_scratch_bc_s1.json"], None),
@@ -54,11 +59,18 @@ cost = []
 for m in ["checkpoints/revo2_residual_bc_s1/meta.json", "checkpoints/revo2_residual_bc_s2/meta.json"]:
     d = meta(m)
     if "sim_steps" in d:
-        cost.append(dict(run=m, sim_steps=d["sim_steps"], sim_episodes=d["sim_episodes"], wall_s=round(d["wall_s"]),
+        cost.append(dict(run=f"teacher residual DAgger, {m.split('/')[1]} (labels from the Revo2 scripted teacher)", sim_steps=d["sim_steps"], sim_episodes=d["sim_episodes"], wall_s=round(d["wall_s"]),
                          real_or_teleop_samples=d["real_or_teleop_samples"]))
+for i in range(3):
+    f = ROOT / "checkpoints" / f"revo2_gf_ppo_s{i}" / "curve.json"
+    m = meta(f"checkpoints/revo2_gf_ppo_s{i}/meta.json")
+    if f.exists() and m:
+        c = json.loads(f.read_text())[-1]
+        cost.append(dict(run=f"PPO residual seed {i} ({m.get('n_envs')} parallel envs)", sim_steps=c["steps"],
+                         sim_episodes=c["episodes"], wall_s=round(c["wall_s"]), real_or_teleop_samples=0))
 md = ["# Stage C summary", "", "Success rate (%) per config: 150 episodes (50 trials × 3 evaluation seeds) per trained policy, pooled over training seeds where several; brackets: 95% Wilson interval over the pooled episodes.", ""] + lines
 md += ["", "## Adaptation cost (M5)", "", "| Run | simulated steps | simulated episodes | wall clock | real / teleop samples |", "|---|---|---|---|---|"]
-md += [f"| {c['run']} | {c['sim_steps']:,} | {c['sim_episodes']:,} | {c['wall_s'] / 60:.0f} min (CPU, 18 workers) | {c['real_or_teleop_samples']} |" for c in cost]
+md += [f"| {c['run']} | {c['sim_steps']:,} | {c['sim_episodes']:,} | {c['wall_s'] / 60:.0f} min (CPU) | {c['real_or_teleop_samples']} |" for c in cost]
 (ROOT / "results" / "stageC_summary.md").write_text("\n".join(md) + "\n")
 (ROOT / "results" / "stageC_summary.json").write_text(json.dumps(dict(success=res, cost=cost), indent=1))
 print("\n".join(md))
