@@ -36,6 +36,7 @@ RUNS = {
                                             "checkpoints/revo2_residual_bc_s2/meta.json"]),
     "Baseline: Revo2 BC from scratch (2 seeds)": (["revo2_scratch_bc.json", "revo2_scratch_bc_s1.json"], None),
     "Ablation: residual ignores arm joint state (1 seed)": (["stageC_dagger_mask.json"], None),
+    "Ablation: egocentric residual (2 seeds)": (["stageC_ego_s0.json", "stageC_ego_s1.json"], None),
     "Reference: Revo2 scripted expert": (["expert_revo2.json"], None),
     "Low data: residual, 150 ep/round": (["lowdata/residual_n150.json"], None),
     "Low data: scratch, 150 ep/round": (["lowdata/scratch_n150.json"], None),

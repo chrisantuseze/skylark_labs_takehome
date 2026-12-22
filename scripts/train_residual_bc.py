@@ -122,6 +122,7 @@ def main():
     ap.add_argument("--out", default="checkpoints/revo2_residual_bc")
     ap.add_argument("--mask", default="", help="comma-separated source-obs groups (Dex3 layout) the residual ignores, "
                     "e.g. arm_q,arm_qd")
+    ap.add_argument("--rel-features", action="store_true", help="append palm-frame relative-pose features (policies/features.py)")
     ap.add_argument("--seed", type=int, default=0, help="episode-seed offset and BC initialisation seed")
     a = ap.parse_args()
     os.environ.setdefault("OMP_NUM_THREADS", "1")
@@ -131,10 +132,12 @@ def main():
     src = str(ROOT / a.source)
     rkw = dict(mode=a.mode, contact_aware=a.contact_aware)
     out = ROOT / a.out
-    mask, groups = None, [g for g in a.mask.split(",") if g]
+    mask, groups, layout = None, [g for g in a.mask.split(",") if g], None
+    from envs.handover import SIDES, HandoverEnv
+    L = HandoverEnv("dex3").obs_layout()
+    if a.rel_features:              # slices refer to the source-observation prefix of the residual input
+        layout = {k: [v.start, v.stop] for k, v in L.items()}
     if groups:
-        from envs.handover import SIDES, HandoverEnv
-        L = HandoverEnv("dex3").obs_layout()
         mask = np.ones(L["phase_clock"].stop, np.float32)
         for g in groups:
             for k in ([f"{s}_{g}" for s in SIDES] if f"right_{g}" in L else [g]):
@@ -154,9 +157,9 @@ def main():
         log(f"round 0: {a.n0} expert episodes, {len(O)} samples, expert success {np.mean([r[2] for r in res]):.3f} ({time.time() - t0:.0f}s)")
         best = None
         for k in range(a.rounds + 1):
-            pol = train_bc(O, Y, a.epochs, device="cpu", seed=a.seed, threads=a.threads, log=log, mask=mask)
+            pol = train_bc(O, Y, a.epochs, device="cpu", seed=a.seed, threads=a.threads, log=log, mask=mask, layout=layout)
             ck = out / f"round{k}.pt"
-            pol.save(ck, dict(round=k, hand="revo2", kind="residual_bc", scale=SCALE, retarget=rkw, source=a.source, mask=groups))
+            pol.save(ck, dict(round=k, hand="revo2", kind="residual_bc", scale=SCALE, retarget=rkw, source=a.source, mask=groups, rel_features=a.rel_features))
             ev = pool.map(student_episode, [(src, rkw, cfg, 900_000 + s, str(ck)) for s in range(a.n_eval)], chunksize=2)
             sr, mag = float(np.mean([e[0] for e in ev])), float(np.mean([e[1] for e in ev]))
             steps_sim += sum(e[2] for e in ev); n_eps += a.n_eval   # selection rollouts count as simulation too
