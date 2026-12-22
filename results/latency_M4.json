@@ -1,20 +1,32 @@
 {
  "stageA_source": {
-  "policy_ms_median": 0.6778609240427613,
-  "policy_ms_p99": 0.8229811070486907,
-  "sim_step_ms_median": 2.872074954211712,
+  "policy_ms_median": 0.5127615295350552,
+  "policy_ms_p99": 0.595329599454999,
+  "sim_step_ms_median": 2.5236589135602117,
   "control_period_ms": 20.0
  },
  "stageB_chain_contact": {
-  "policy_ms_median": 2.4895290844142437,
-  "policy_ms_p99": 3.846980317030109,
-  "sim_step_ms_median": 2.9093149350956082,
+  "policy_ms_median": 1.9480950431898236,
+  "policy_ms_p99": 2.1427981881424794,
+  "sim_step_ms_median": 2.63678515329957,
   "control_period_ms": 20.0
  },
- "stageC_residual": {
-  "policy_ms_median": 3.2499433727934957,
-  "policy_ms_p99": 3.5427418560720985,
-  "sim_step_ms_median": 3.657691413536668,
+ "stageB_grasp_frame (final Stage B)": {
+  "policy_ms_median": 1.9380629528313875,
+  "policy_ms_p99": 2.065036343410611,
+  "sim_step_ms_median": 2.624185523018241,
+  "control_period_ms": 20.0
+ },
+ "stageC_ppo_residual (final Stage C)": {
+  "policy_ms_median": 2.413826063275337,
+  "policy_ms_p99": 2.8299146494828165,
+  "sim_step_ms_median": 3.100934554822743,
+  "control_period_ms": 20.0
+ },
+ "stageC_residual_dagger (comparison)": {
+  "policy_ms_median": 2.4871580535545945,
+  "policy_ms_p99": 2.729841284453869,
+  "sim_step_ms_median": 3.258600947447121,
   "control_period_ms": 20.0
  }
 }

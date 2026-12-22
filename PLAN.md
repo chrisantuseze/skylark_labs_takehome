@@ -17,7 +17,7 @@
   - Dex3 uses Unitree's real PD gains, and URDF velocity limits are now enforced. Torque limits were already active.
   - Revo2 Touch vs Basic is documented.
   - Every deviation and limitation now lives in `DEVIATIONS.md`.
-- **Source-checkpoint question resolved:** the recruiter approved Track A (self-built, documented, frozen Dex3 source policy as Stage 0).
+- **Source-checkpoint question resolved (Dec 21):** we emailed the recruiter, who gave the go-ahead to train our own Dex3 policy as the source model (Track A: self-built, documented, frozen Dex3 source policy as Stage 0).
 - **Dec 21 (Day 2, started early): scripted expert.** Getting a grasp that lifts took several fixes, each found by tracing or rendering a failure:
   - Bars on the bare table can't be wrapped (the fingers can't get below the centre line) → objects rest on a 4 cm cradle stand under their middle (DEVIATIONS D4).
   - Mesh convex hulls gave flickering edge contacts → fitted primitive collision geometry for both hands (L6).
@@ -58,9 +58,16 @@
   - **Stage B 0% → 24.0 / 26.7 / 28.0 / 73.3 / 18.7%** with grasp-frame retargeting. The Revo2 grip twists the bar 30–55° in the hand, and the held-hand posture shown to the policy lacked the Dex3 squeeze. Found by comparing the policy's inputs on Revo2 vs Dex3 at the same moment of the task. Calibration from Dex3 source rollouts only (DEVIATIONS L19).
   - Teacher-trained Stage C variants on the new base: adapter ±0.25 60.6% mean (3 seeds); unbounded 67.6% (1 seed); fingers-only worse than Stage B. The teacher pulls toward its own strategy (preservation: palm corrections 1.07–1.25× the commands).
   - **Stage C = PPO residual on the grasp-frame base** (no teacher; source and retargeting frozen; bounded, zero-initialised correction). It works now because Stage B already succeeds sometimes, which gives the reward a signal. Seed 0 at the pre-registered 10 M steps: **100 / 96.0 / 100 / 100 / 89.3%** (mean 97.1%; Stage A 97.7%). **3 seeds: 100 / 95.8 / 100 / 100 / 72.9% (mean 93.7%)**; C5 is seed-dependent (89.3 / 70.7 / 58.7).
-  - Preservation is measured and reported as a trade-off: the share of the action that is correction was 0.18 at 2 M steps and 0.40–0.56 at 10 M (larger than the teacher residuals). A 6× residual-cost run (0.03) is measuring the trade-off.
+  - Preservation is measured and reported as a trade-off: the share of the action that is correction was 0.18 at 2 M steps and 0.40–0.56 at 10 M (larger than the teacher residuals). A 6× residual-cost run (0.03) gives share 0.30 and 100 / 99.3 / 100 / 100% on C1–C4 but 5.3% on C5: less correction loses the held-out pose. Default kept.
   - Completion 1.7 s vs 5.9 s (RL removed the inherited waits; palm speed unchanged); lower contact forces.
   - Videos: `results/videos/before_after/` (Stage A | Stage B before | Stage B after) and `results/videos/stages/` (A | B | C), C1–C5 × 2 episodes each, rendered on the CPU (`scripts/render_videos.py`).
+- **Dec 22, PDF cross-check #2 (before Day 5).** Re-read every section of the assignment against the repo. Done or covered: 1.1–1.6, Stages A/B/C, ≥ 3 configurations reported in aggregate, M1–M6, the assignment-specific metrics, labeled videos for every configuration, the exported checkpoint, failure analysis, and deviations. Still open, all scheduled for Day 6:
+  - **Repository URL:** the repo has no remote yet. It needs a GitHub (or similar) repo before submission.
+  - Architecture diagram, technical report (`report/REPORT.md`), sim-to-real plan (`report/SIM2REAL.md`).
+  - Reproducibility: `make eval-A eval-B eval-C` targets and a clean-clone test; README run instructions for training and evaluation.
+  - Model card for the exported Stage C checkpoint (`checkpoints/revo2_gf_ppo_s0`) and a final pass on `THIRD_PARTY.md` licences.
+  - The PDF says learning *may* need a GPU; all learning here ran on CPU (allowed: "CPU components are acceptable"). Stated in the report.
+- **Dec 22: Day 5 ✅ DONE: full evaluation table and plots.** `results/RESULTS.md` (`scripts/make_results.py`) reports M1 per configuration with Wilson intervals, grasp/handover/task success, drops, unintended contacts, excess force, joint limits, fingertip and wrist error, completion time, latency (M4, re-measured for the final Stage B and C agents), cost (M5) and failure modes per stage (M6). Plots: `results/plots/success_by_stage.png`, `failure_modes.png`, `tracking_error.png`, `stageC_ppo_curve.png`.
 
 ## 0. What the graders actually reward
 
@@ -89,7 +96,7 @@ So the plan keeps the system small (fixed-base G1, state-based policy, MuJoCo) a
 | Target hand | **BrainCo Revo2 Touch** (11 joints, 6 active: thumb 2 active + 1 passive, 4 fingers × 1 active with coupled distal joints; fingertip tactile) | Required by the assignment. |
 | Fine-tuning | **Frozen source trunk + zero-initialized residual adapter head (PPO), KL/BC-regularized toward the retargeted action** | Preserves the source policy as much as practical (1.5) and makes the "which layers were updated" story unambiguous. |
 
-### Source-policy decision (resolve on Day 0, see §3)
+### Source-policy decision (resolved Dec 21)
 
 The PDF requires a **named pretrained checkpoint**. Research so far found **no public Dex3 bimanual-handover checkpoint that runs in a sim**:
 
@@ -100,7 +107,7 @@ The PDF requires a **named pretrained checkpoint**. Research so far found **no p
 
 **Alternative (Track B, higher risk):** start from the GR00T N1.6 G1 checkpoint, make it work with Dex3 in its native sim, then swap hands there. This uses an official named checkpoint, but there is high risk of not finishing in 6 days on T4 GPUs, and the task is single-arm. Not recommended as the primary path. It could be mentioned as future work, or run as a zero-shot data point if time allows.
 
-> **Resolved Dec 21: the recruiter approved Track A.** Question that was sent: *"No public Dex3 handover checkpoint exists, so I plan to release a documented Dex3 source policy (grounded in Unitree's public G1_Dex3 data) as Stage 0 and freeze it for all retargeting and fine-tuning. Is that acceptable?"* Proceed with Track A while you wait.
+> **Resolved Dec 21: Track A.** The recruiter was emailed on Dec 21 and gave the go-ahead to train our own Dex3 policy as the source model. It is released as a versioned checkpoint (`checkpoints/dex3_source_v3.pt`) and frozen for all retargeting and fine-tuning (DEVIATIONS D1). Track B is not pursued.
 
 ---
 
@@ -166,10 +173,12 @@ Stage A uses the same loop with the Dex3 model and identity retargeting.
 - [x] **Grasp feasibility (added):** both hands can lift the bar, but with different grasps and palm heights. See `results/grasp_feasibility.md` and `results/fingertip_workspace.png`, which also give a testable Stage B prediction.
 
 ### Day 2: Wed Dec 23: Stage 0 source policy and Stage A ✅ DONE (Dec 21)
-- [ ] **Scripted Dex3 expert** (privileged, uses object pose): wrist waypoint planner + G1 arm IK (mink), with grasps chosen from a small per-object grasp library. Hand closure is driven by a **Dex3 grasp synergy** fitted by PCA on hand joint states from Unitree's public `G1_Dex3_*` LeRobot datasets (record dataset name, revision, and license). Generate about 500–1000 successful randomized episodes in parallel on 64 cores.
-- [ ] **Source policy π_src:** an MLP (3×512, about 1 M parameters). Observations: 14 arm q/dq, 14 Dex3 q, fingertip positions, object pose and velocity, target, phase one-hot, contact flags. Actions: Δwrist pose L/R (6+6), Dex3 joint targets (7+7). Pretrain with BC plus 2–3 DAgger rounds so it is closed-loop robust. Optionally add a short PPO polish on Dex3.
+- [x] **Scripted Dex3 expert** (privileged, uses object pose): wrist waypoint planner + G1 arm IK (mink), with grasps chosen from a small per-object grasp library. Hand closure is driven by a **Dex3 grasp synergy** fitted by PCA on hand joint states from Unitree's public `G1_Dex3_*` LeRobot datasets (record dataset name, revision, and license). Generate about 500–1000 successful randomized episodes in parallel on 64 cores.
+  - *Done differently:* the arm is driven by palm-pose deltas through damped IK, and hand closure uses an aperture-grasp chain (`configs/grasp_postures.json`) instead of a PCA synergy from Unitree data (see the Day 2 progress log). 1000 episodes.
+- [x] **Source policy π_src:** an MLP (3×512, about 1 M parameters). Observations: 14 arm q/dq, 14 Dex3 q, fingertip positions, object pose and velocity, target, phase one-hot, contact flags. Actions: Δwrist pose L/R (6+6), Dex3 joint targets (7+7). Pretrain with BC plus 2–3 DAgger rounds so it is closed-loop robust. Optionally add a short PPO polish on Dex3.
+  - *Done:* BC + intervention DAgger; arm joint state masked; 137-D observation, 26-D action (model card `checkpoints/dex3_source_v3.md`). No PPO polish.
 - [x] **Freeze and release** `checkpoints/dex3_source_v3.pt` (v1, v2 superseded) with its config, data hash, and git commit. This is the "named checkpoint" from now on.
-- [ ] **Stage A evaluation** (`scripts/eval.py --stage A`): 4 train objects + held-out, × 3 configurations, × 50 trials. This is the upper bound and reference.
+- [x] **Stage A evaluation** (`scripts/eval_policy.py`, `results/eval/stageA.json`): 4 train objects + held-out, × 3 configurations, × 50 trials. This is the upper bound and reference.
 
 ### Day 3: Thu Dec 24: retargeting layer, Stage B, and why it fails (covers 1.3 and 1.4) ✅ DONE (Dec 22)
 - [x] **Correspondence definition (1.3)**, written as `configs/correspondence.yaml` and as a table in the report:
@@ -185,17 +194,18 @@ Stage A uses the same loop with the Dex3 model and identity retargeting.
   Pair the counts with mechanistic explanations: the thumb has only 2 active DoF so opposition differs, coupled finger flexion means the policy cannot set distal joints independently, the larger hand collides at the transfer pose, the fingertip workspace is offset, tactile sensing is sparser, and so on.
 
 ### Day 4: Fri Dec 25: Stage C fine-tuning (covers 1.5) ✅ DONE (Dec 22, see progress log)
-- [ ] **What is updated, stated exactly:**
+- [x] **What is updated, stated exactly:** *final version in `docs/FINDINGS.md` §12: one PPO residual module (2×256 actor and critic), bounded and added to the retargeted source action; source, retargeting, IK and controllers frozen. No synergy offset; no trunk/LoRA ablation.*
   - *Frozen:* the entire π_src trunk and action head, the observation normalizer, the retargeting geometry, and the arm IK.
   - *Trained:* (1) a **residual adapter** MLP (2×256, last layer zero-initialized) that takes [obs, a_src] and outputs a residual on the 6-D Revo2 hand command per hand plus a small wrist-pose residual (clipped to ±2 cm / ±10°), and (2) optionally a learned **per-hand synergy offset** (12 parameters).
   - Optional ablation: unfreezing only the last trunk layer (or adding LoRA to it) vs adapter-only.
-- [ ] **Algorithm:** PPO on the residual (rsl_rl or SB3), 48–60 parallel MuJoCo envs on CPU, with the value network on GPU. Reward = phase-progress + success bonus − λ‖residual‖² − penalties (drops, joint-limit hits, excessive contact force, table collisions, hand–hand collision). Add a KL/BC term toward the Stage B action early on so the policy stays close to the source.
-- [ ] Use a **training distribution that excludes the held-out object and pose.**
-- [ ] Budget: about 5–20 M env steps. **Log adaptation cost (M5):** env steps, episodes, wall-clock, GPU-hours, and **0 real or teleop samples**. Also plot a learning curve of success vs samples. That curve is the "low-data" evidence.
-- [ ] Run overnight Dec 25→26 with 3 seeds.
+- [x] **Algorithm:** PPO on the residual (rsl_rl or SB3), 48–60 parallel MuJoCo envs on CPU, with the value network on GPU. Reward = phase-progress + success bonus − λ‖residual‖² − penalties (drops, joint-limit hits, excessive contact force, table collisions, hand–hand collision). Add a KL/BC term toward the Stage B action early on so the policy stays close to the source.
+  - *Done:* SB3 PPO, 36–48 CPU envs (no GPU: the GPUs are in use by another job). Reward = phase progress + success − residual cost − drop penalty. No KL/BC term; the residual is bounded and zero-initialised instead. Teacher-based residuals were tried first and kept as comparisons.
+- [x] Use a **training distribution that excludes the held-out object and pose.**
+- [x] Budget: about 5–20 M env steps (10 M pre-registered; cost table in `results/stageC_summary.md`). **Log adaptation cost (M5):** env steps, episodes, wall-clock, GPU-hours, and **0 real or teleop samples**. Also plot a learning curve of success vs samples. That curve is the "low-data" evidence.
+- [x] Run with 3 seeds (done Dec 22).
 
-### Day 5: Sat Dec 26: full evaluation, videos, plots (covers 1.6)
-- [ ] **Evaluation matrix** (at least 3 meaningfully different configurations, as required):
+### Day 5: Sat Dec 26: full evaluation, videos, plots (covers 1.6) ✅ DONE (Dec 22)
+- [x] **Evaluation matrix** (at least 3 meaningfully different configurations, as required):
 
   | Config | Variation |
   |---|---|
@@ -206,15 +216,17 @@ Stage A uses the same loop with the Dex3 model and identity retargeting.
   | C5 held-out pose | yaw outside the training range |
 
   Stages A, B-naive, B-opt, and C × C1–C5 × 50 trials × 3 seeds, with fixed eval seeds that are shared across stages.
-- [ ] **Metrics** (`eval/metrics.py`):
+  - *Done:* every stage on C1–C5 × 50 trials × 3 evaluation seeds; Stage C also over 3 training seeds. B-naive and B-opt are in `results/eval/stageB_*.json` (0%).
+- [x] **Metrics** (logged by `scripts/eval_policy.py`, tabulated by `scripts/make_results.py` → `results/RESULTS.md`):
   - M1 task success, plus per-phase success (grasp, transfer, place), each with 95% Wilson confidence intervals.
   - M2 fingertip tracking error (retargeted target vs achieved, mm) and wrist pose error (mm / deg).
   - M3 drops, unintended contacts (hand–hand, hand–table, self), peak contact force > threshold, joint-limit violations per episode. The base is fixed, so falls N/A; state this.
   - M4 completion time and achieved control frequency (policy Hz, sim real-time factor, inference latency).
   - M5 adaptation cost, as above.
   - M6 failure-category histograms per stage.
-- [ ] **Videos:** one labeled MP4 per (stage × config), with an overlay reading "Stage B – retarget only – C4 held-out mug – seed 3". Include one success and one representative failure each, plus a stitched montage.
-- [ ] **Plots:** success by stage × config (grouped bars with CIs), failure-mode stacked bars, the training curve, tracking-error boxplots, and the fingertip workspace overlay.
+- [x] **Videos:** one labeled MP4 per (stage × config), with an overlay reading "Stage B – retarget only – C4 held-out mug – seed 3". Include one success and one representative failure each, plus a stitched montage.
+  - *Done differently:* each MP4 shows the stages side by side on the same evaluation seed (2 episodes per configuration, not hand-picked), so successes and failures appear as they occur. No separate montage.
+- [x] **Plots:** success by stage × config (grouped bars with CIs), failure-mode stacked bars, the training curve, tracking-error boxplots, and the fingertip workspace overlay.
 
 ### Day 6: Sun Dec 27: write-up, reproducibility, submit
 - [ ] **Technical report** (`report/REPORT.md` → PDF, 4–6 pages): source checkpoint card (embodiment, obs/action spaces, 50 Hz, task distribution); spec table; correspondence table; a "retained / frozen / retargeted / replaced / fine-tuned" table; results table; failure analysis explaining why B fails and what C fixed; limitations and deviations.
@@ -236,7 +248,7 @@ Stage A uses the same loop with the Dex3 model and identity retargeting.
 | Risk | Likelihood | Mitigation |
 |---|---|---|
 | No usable official Revo2 MJCF/URDF | ~~Medium~~ **Resolved Dec 21** (official Unitree URDF) | Day-0 spike. Fallback is a simplified MJCF from spec sheets, flagged as a deviation. Check `xr_teleoperate`'s BrainCo assets first. |
-| Reviewers object to a self-built Dex3 source | Medium | Email the recruiter on Day 0. Ground the source in Unitree's public Dex3 data. Release it versioned and frozen, and state the deviation openly. |
+| Reviewers object to a self-built Dex3 source | Resolved | The recruiter approved a self-trained Dex3 source model (Dec 21). Still released versioned and frozen, with the deviation stated openly (DEVIATIONS D1). |
 | Handover RL doesn't converge in time | Medium | The residual is small and zero-initialized with a KL anchor, so Stage C starts from Stage B performance. Use dense phase rewards. Fallback: residual BC from a Revo2 scripted expert (this is still fine-tuning; report it honestly). |
 | Contact instability (hands interpenetrating, jitter) | Medium | Use primitive collision geometry, `noslip`/`elliptic` cones, 2 ms timestep, tuned `solref`/`solimp`. Validate on Day 1. |
 | Stage A itself is weak | Low–Med | DAgger. Stage A only has to be a clear reference, not perfect. |
@@ -298,8 +310,8 @@ New task: e.g. bimanual box lift-and-place while standing, or a tactile-guided d
 
 ---
 
-## 9. Immediate next steps (tonight)
-1. Create the conda env and repo skeleton.
-2. Fetch the G1+Dex3 MJCF and locate the official Revo2 Touch model. **This is the single biggest unknown.**
-3. Email the recruiter about the source-checkpoint question.
-4. Load both hands in MuJoCo, render a frame headless, and dump the spec tables.
+## 9. First steps (Day 0) ✅ DONE
+- [x] Create the conda env and repo skeleton.
+- [x] Fetch the G1+Dex3 MJCF and locate the official Revo2 Touch model (both official Unitree models found).
+- [x] Email the recruiter about the source-checkpoint question: done Dec 21; go-ahead given to train our own Dex3 source model.
+- [x] Load both hands in MuJoCo, render a frame headless, and dump the spec tables.
