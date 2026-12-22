@@ -4,12 +4,14 @@ import numpy as np, torch; torch.set_num_threads(1)
 from envs.handover import HandoverEnv
 from eval_expert import load_config
 from policies.retarget import RetargetAgent
-from policies.residual import ResidualBCAgent
+from policies.residual import ResidualBCAgent, ResidualAgent
 from policies.mlp import MLPPolicy
 R = "/home/scratch1/cheze/skylark_labs_project/"
 out = {}
 for name, hand, mk in [("stageA_source", "dex3", None), ("stageB_chain_contact", "revo2", lambda: RetargetAgent("revo2", R + "checkpoints/dex3_source_v3.pt", mode="chain", contact_aware=True)),
-                       ("stageC_residual", "revo2", lambda: ResidualBCAgent("revo2", R + "checkpoints/dex3_source_v3.pt", residual=R + "checkpoints/revo2_residual_bc"))]:
+                       ("stageB_grasp_frame (final Stage B)", "revo2", lambda: RetargetAgent("revo2", R + "checkpoints/dex3_source_v3.pt", mode="chain", contact_aware=True, grasp_frame=True)),
+                       ("stageC_ppo_residual (final Stage C)", "revo2", lambda: ResidualAgent("revo2", R + "checkpoints/dex3_source_v3.pt", residual=R + "checkpoints/revo2_gf_ppo_s0", mode="chain", contact_aware=True, grasp_frame=True)),
+                       ("stageC_residual_dagger (comparison)", "revo2", lambda: ResidualBCAgent("revo2", R + "checkpoints/dex3_source_v3.pt", residual=R + "checkpoints/revo2_residual_bc"))]:
     env = HandoverEnv(hand); obs, _ = env.reset(seed=1_000_001, options={"config": load_config("C1_nominal")})
     if mk is None:
         pol = MLPPolicy.load(R + "checkpoints/dex3_source_v3.pt"); act = pol.act

@@ -21,4 +21,5 @@ make assets test spec render
 - [x] Stage C: retargeting + fine-tuning: PPO residual on the frozen source and grasp-frame retargeting (`scripts/train_residual.py --grasp-frame`, checkpoint `checkpoints/revo2_gf_ppo_s0/`, summary `results/stageC_summary.md`, curve `results/plots/stageC_ppo_curve.png`)
 - [x] Findings log: `docs/FINDINGS.md` (major discoveries and fixes, with evidence)
 - [x] Demo videos: `results/videos/before_after/` and `results/videos/stages/` (labeled, C1–C5)
-- [ ] Evaluation, videos, report
+- [x] Full evaluation (all metrics M1–M6): `results/RESULTS.md`, plots in `results/plots/`
+- [ ] Report, architecture diagram, sim-to-real plan
