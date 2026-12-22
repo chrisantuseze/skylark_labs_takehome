@@ -1,0 +1,33 @@
+round 0: 600 expert episodes, 193075 samples, expert success 0.590 (73s)
+    epoch  10 train 0.00352 val 0.00344
+    epoch  20 train 0.00279 val 0.00286
+    epoch  30 train 0.00250 val 0.00259
+    epoch  40 train 0.00226 val 0.00241
+    epoch  50 train 0.00210 val 0.00231
+    epoch  60 train 0.00201 val 0.00229
+  residual after round 0: success 0.355, mean |residual| 0.063 (471s)
+round 1: takeover DAgger, 600 episodes, success 0.692, +71365 samples
+    epoch  10 train 0.00339 val 0.00347
+    epoch  20 train 0.00279 val 0.00304
+    epoch  30 train 0.00241 val 0.00272
+    epoch  40 train 0.00220 val 0.00255
+    epoch  50 train 0.00203 val 0.00245
+    epoch  60 train 0.00195 val 0.00241
+  residual after round 1: success 0.585, mean |residual| 0.070 (1085s)
+round 2: takeover DAgger, 600 episodes, success 0.673, +66455 samples
+    epoch  10 train 0.00319 val 0.00337
+    epoch  20 train 0.00264 val 0.00284
+    epoch  30 train 0.00233 val 0.00266
+    epoch  40 train 0.00212 val 0.00248
+    epoch  50 train 0.00194 val 0.00238
+    epoch  60 train 0.00185 val 0.00232
+  residual after round 2: success 0.590, mean |residual| 0.073 (1781s)
+round 3: takeover DAgger, 600 episodes, success 0.692, +68760 samples
+    epoch  10 train 0.00307 val 0.00308
+    epoch  20 train 0.00259 val 0.00265
+    epoch  30 train 0.00227 val 0.00244
+    epoch  40 train 0.00204 val 0.00230
+    epoch  50 train 0.00186 val 0.00218
+    epoch  60 train 0.00177 val 0.00215
+  residual after round 3: success 0.645, mean |residual| 0.071 (2620s)
+selected round 3 (0.645)

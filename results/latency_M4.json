@@ -1,0 +1,20 @@
+{
+ "stageA_source": {
+  "policy_ms_median": 0.6778609240427613,
+  "policy_ms_p99": 0.8229811070486907,
+  "sim_step_ms_median": 2.872074954211712,
+  "control_period_ms": 20.0
+ },
+ "stageB_chain_contact": {
+  "policy_ms_median": 2.4895290844142437,
+  "policy_ms_p99": 3.846980317030109,
+  "sim_step_ms_median": 2.9093149350956082,
+  "control_period_ms": 20.0
+ },
+ "stageC_residual": {
+  "policy_ms_median": 3.2499433727934957,
+  "policy_ms_p99": 3.5427418560720985,
+  "sim_step_ms_median": 3.657691413536668,
+  "control_period_ms": 20.0
+ }
+}

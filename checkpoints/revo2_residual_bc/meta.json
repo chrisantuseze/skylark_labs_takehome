@@ -1,0 +1,48 @@
+{
+ "kind": "residual_bc",
+ "source": "checkpoints/dex3_source_v3.pt",
+ "retarget": {
+  "mode": "chain",
+  "contact_aware": true
+ },
+ "scale": 1.0,
+ "selected_round": 3,
+ "history": [
+  {
+   "round": 0,
+   "samples": 193075,
+   "success": 0.355,
+   "mean_abs_residual": 0.06260808739941798,
+   "sim_steps": 193075,
+   "wall_s": 471
+  },
+  {
+   "round": 1,
+   "samples": 264440,
+   "success": 0.585,
+   "mean_abs_residual": 0.0695443638609927,
+   "sim_steps": 264440,
+   "wall_s": 1085
+  },
+  {
+   "round": 2,
+   "samples": 330895,
+   "success": 0.59,
+   "mean_abs_residual": 0.07288474128011829,
+   "sim_steps": 330895,
+   "wall_s": 1781
+  },
+  {
+   "round": 3,
+   "samples": 399655,
+   "success": 0.645,
+   "mean_abs_residual": 0.07069089204864192,
+   "sim_steps": 399655,
+   "wall_s": 2620
+  }
+ ],
+ "teacher": "Revo2 scripted expert (policies/expert.py, HAND_GRASP['revo2'])",
+ "real_or_teleop_samples": 0,
+ "train_config": "train (held-out object and pose excluded)",
+ "wall_s": 2620.558567047119
+}

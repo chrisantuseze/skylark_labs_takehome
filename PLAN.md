@@ -50,6 +50,8 @@
   - **Residual DAgger (adopted, DEVIATIONS L18).** The source policy and the retargeting are frozen; a residual MLP (3×512, input = source observation + source action + Revo2 hand state) is trained by intervention DAgger toward the Revo2 reference controller (L17). Over 3 seeds: **C1 100, C2 81.8, C3 76.7, C4 98.9, C5 38.9%** (seed range on C5: 25–54%), from 0% in Stage B. Cost per seed ≈ 1.1 M simulated steps and 3,200 episodes, about 42 min on 18 CPU workers, with 0 real or teleop samples.
   - **Does the source policy matter?** A from-scratch Revo2 BC with the same teacher and budget reaches 84 / 85 / 73 / 97 / **15%** (2 seeds). At full budget the residual is ahead mainly on the held-out pose (39 vs 15%). At low data the gap is large: with 150 episodes per round (450 teacher episodes), residual 40.9% mean vs scratch 12.7%; with 50 per round, 11.3% vs 0.3%. That is the low-data evidence (`results/stageC_summary.md`).
   - Ablation: zeroing either the palm or the hand half of the residual at test time gives about 0% (C1 and C5). Both corrections are needed.
+  - Ablation: masking the arm joint state in the residual's input (the fix that lifted Stage A's C5) does not help here: 77 / 73 / 55 / 45 / 51% (mean 60 vs 79%). Not adopted. The C5 gap follows the teacher, which itself reaches only 69% on C5. The teacher is not tuned on C5, because that would leak the held-out pose.
+  - Exported Stage C checkpoint: `checkpoints/revo2_residual_bc/` (seed 0: chosen because it was the first run, not by test score; the reported Stage C numbers pool all 3 seeds). M4 latency: `results/latency_M4.json` (Stage C policy ≈ 3.2 ms per 20 ms control step, single thread, machine under load).
 
 ## 0. What the graders actually reward
 
