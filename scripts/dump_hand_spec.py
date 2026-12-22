@@ -18,17 +18,21 @@ VENDOR = {
         "Product": "Unitree Dex3-1 (3 fingers)",
         "Actuation": "6 direct-drive + 1 geared micro brushless joints, all independent",
         "Sensing": "33 tactile sensors (palm/finger pads, optional array) + joint encoders",
-        "Control mode": "hybrid force/position (per-joint PD + torque feed-forward via DDS)",
+        "Control mode": "hybrid force/position (per-joint PD + torque feed-forward via DDS); "
+                        "sim: joint PD kp=1.5 kd=0.2, URDF torque limits 1.4-2.45 Nm",
         "Control frequency": "100 Hz command loop, joint PD kp=1.5 kd=0.2 "
                              "(xr_teleoperate robot_hand_unitree.py)",
         "Source": "unitree.com/Dex3-1; unitree_ros g1_29dof_with_hand.urdf",
     },
     "revo2": {
         "Product": "BrainCo Revo2 Touch (5 fingers)",
+        "Model variant": "Unitree URDF does not state Touch/Basic; kinematics shared, Touch tactile "
+                         "modelled as fingertip touch sensors (DEVIATIONS.md L1)",
         "Actuation": "6 active motors; 5 distal joints linkage-coupled to proximal (URDF mimic)",
         "Sensing": "fingertip tactile (Touch variant) + motor position feedback",
         "Control mode": "position / speed / current via RS485, CAN FD or EtherCAT "
-                        "(Unitree: brainco_hand_service serial->DDS bridge)",
+                        "(Unitree: brainco_hand_service serial->DDS bridge); sim: position servo "
+                        "kp=2.0 kd=0.05 (assumed), URDF torque 0.5-2 Nm, velocity 2.27-2.62 rad/s",
         "Control frequency": "100 Hz serial<->DDS loop (brainco_hand_service main.cpp); "
                              "xr_teleoperate default fps=100",
         "Source": "unitree_ros g1_29dof_mode_15_brainco_hand.urdf; BrainCo product pages",

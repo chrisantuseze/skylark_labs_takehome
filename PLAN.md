@@ -12,6 +12,11 @@
 - **Dec 21 (Day 1, started early), done:** handover env (gymnasium, both hands, potential-based phase reward, event logging for M2/M3), 5 eval configs, 19 tests passing, grasp feasibility sweep and fingertip workspace figure.
   - **Parallel-worker lessons:** use the `spawn` start method (forked workers deadlock), set `OMP_NUM_THREADS=1`, and load the cached `.mjb` scene. Compiling meshes from NFS in every worker made a 3 s job take 7 min.
   - **Dex3 expert postures** (pre-grasp, pinch) are in `scripts/grasp_feasibility.py`, ready for Day 2.
+- **Dec 21, PDF cross-check:** re-read the assignment against the work so far. Fixed:
+  - 1.2 hand replacement is now done by us. Revo2 hands are grafted onto the same G1 body as Dex3 and verified against Unitree's combined model to < 0.1 mm. The two Unitree URDFs turned out to use different G1 body revisions, which would have confounded A vs B.
+  - Dex3 uses Unitree's real PD gains, and URDF velocity limits are now enforced. Torque limits were already active.
+  - Revo2 Touch vs Basic is documented.
+  - Every deviation and limitation now lives in `DEVIATIONS.md`.
 - **Source-checkpoint question resolved:** the recruiter approved Track A (self-built, documented, frozen Dex3 source policy as Stage 0).
 
 ## 0. What the graders actually reward

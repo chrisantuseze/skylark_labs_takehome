@@ -20,6 +20,7 @@ Control 50 Hz, physics 500 Hz. Episodes last at most T_MAX seconds.
 from __future__ import annotations
 
 import dataclasses
+import json
 import os
 import pathlib
 from typing import Any
@@ -163,6 +164,10 @@ class HandoverEnv(gym.Env):
         names = HAND_ACTIVE[self.hand]
         self.hand_act = {s: np.array([m.actuator(f"act_{s}_{j}_joint").id for j in names]) for s in SIDES}
         self.hand_qadr = {s: np.array([m.jnt_qposadr[m.actuator_trnid[a, 0]] for a in self.hand_act[s]])
+                          for s in SIDES}
+        # hand joint velocity limits from the URDF (rad/s), enforced as a target rate limit
+        info = json.loads((BUILD / f"g1_{self.hand}.json").read_text())
+        self.hand_vmax = {s: np.array([info["hand_velocity_limits"][f"{s}_{j}_joint"] for j in names])
                           for s in SIDES}
         self.palm_sid = {s: m.site(f"{s}_palm").id for s in SIDES}
         self.tip_sid = {s: [m.site(f"{s}_{f}_tip").id for f in FINGERS[self.hand]] for s in SIDES}
@@ -348,7 +353,10 @@ class HandoverEnv(gym.Env):
             self.palm_target[s] = (pos, R)
             d.ctrl[self.arm_act[s]] = self._ik(s, pos, R)
             r = m.actuator_ctrlrange[self.hand_act[s]]
-            d.ctrl[self.hand_act[s]] = r[:, 0] + 0.5 * (seg[6:] + 1) * (r[:, 1] - r[:, 0])
+            want = r[:, 0] + 0.5 * (seg[6:] + 1) * (r[:, 1] - r[:, 0])
+            step = self.hand_vmax[s] * CONTROL_DT          # actuator velocity limit
+            d.ctrl[self.hand_act[s]] = d.ctrl[self.hand_act[s]] + np.clip(
+                want - d.ctrl[self.hand_act[s]], -step, step)
         for _ in range(self.n_sub):
             mujoco.mj_step(m, d)
         self.t += 1

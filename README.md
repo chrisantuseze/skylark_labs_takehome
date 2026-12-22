@@ -4,7 +4,7 @@
 (bimanual object handover) from Unitree Dex3-1 hands to BrainCo Revo2 Touch hands on a fixed-base
 Unitree G1_29DoF, in MuJoCo.
 
-> Work in progress. See `PLAN.md` for the execution plan and `THIRD_PARTY.md` for provenance.
+> Work in progress. See `PLAN.md` for the execution plan, `THIRD_PARTY.md` for provenance and `DEVIATIONS.md` for deviations and limitations.
 
 ## Quickstart
 ```bash

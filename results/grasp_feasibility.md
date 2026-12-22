@@ -1,15 +1,15 @@
 # Day 1 grasp feasibility and morphology findings
 
 Reproduce: `OMP_NUM_THREADS=1 python scripts/grasp_feasibility.py {dex3 pinch | revo2 power | revo2 pinch}`
-and `python scripts/fingertip_workspace.py`. Task object: the 24 cm `bar`, scripted right-hand
+and `python scripts/fingertip_workspace.py`. Numbers are with vendor-derived actuation (Dex3 PD gains from Unitree; URDF torque and velocity limits enforced). Task object: the 24 cm `bar`, scripted right-hand
 top-down grasp of its right end, then a 10 cm lift. Grid: wrist yaw {0, ±90°} × palm offset
 dx {−4…+2 cm} × height above bar centre dz {3…9.5 cm} × 2 closure levels = 120 configurations.
 
 | Hand / grasp | Configs lifting the bar > 5 cm | Best palm height above bar | Wrist yaw that works |
 |---|---|---|---|
-| Dex3, pre-grasp (thumb folded) → thumb–index pinch | 13 / 120 | 8.0–9.5 cm | 0° only |
-| Revo2, open → power grasp (all fingers 60–90%) | 9 / 120 | 3.0–4.5 cm | 0° only |
-| Revo2, Dex3-style pinch posture | 1 / 120 | 3.0 cm | 0° |
+| Dex3, pre-grasp (thumb folded) → thumb–index pinch | 8 / 120 | 8.0 cm | 0° only |
+| Revo2, open → power grasp (all fingers 60–90%) | 14 / 120 | 3.0–4.5 cm | 0° only |
+| Revo2, Dex3-style pinch posture | 2/120 | — | — |
 
 ## Findings
 1. **Both embodiments can do the task** (fixed-base G1, bar lying across the body), so the
