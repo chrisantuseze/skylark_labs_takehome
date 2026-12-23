@@ -1,0 +1,27 @@
+{
+ "source": null,
+ "retarget": {
+  "mode": "chain",
+  "rp": "follow",
+  "contact_aware": true,
+  "grasp_frame": true
+ },
+ "res_cost": null,
+ "no_source": true,
+ "local": false,
+ "force_cost": 0.0,
+ "steps": 10000000,
+ "n_envs": 12,
+ "seed": 0,
+ "episodes": 17374,
+ "wall_s": 12614.429309606552,
+ "real_or_teleop_samples": 0,
+ "train_config": "train (held-out object and pose excluded)",
+ "residual": {
+  "hand_scale": 0.5,
+  "palm_scale": 0.3,
+  "res_cost": 0.005,
+  "res_rate": 0.0,
+  "drop_penalty": 5.0
+ }
+}

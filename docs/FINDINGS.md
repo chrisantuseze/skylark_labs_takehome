@@ -159,7 +159,39 @@ PPO residual on the grasp-frame base. 3 seeds at the pre-registered 10 M env ste
   - Behaviour level, at 10 M steps: the correction is 40–56% of the executed action magnitude (palm 0.87–1.11×, fingers 0.27–0.41×). That is as large as or larger than the teacher-trained residuals; much of it is the removed waiting time.
   - The 2 M-step snapshot of seed 0 was much gentler (0.18 overall) at 91.5% success. Training length and the size penalty set this trade-off. A run with a 6× larger penalty (0.03, 1 seed, 10 M steps) lowers the correction share to 0.30 (fingers 0.20, palm 0.96) and scores 100 / 99.3 / 100 / 100% on C1–C4, but **5.3% on C5** (grasp 17%). A smaller correction keeps more of the source behaviour inside the training distribution and loses the held-out pose. So the default penalty stays (pre-registered; not re-selected on test results). Evaluation: `results/eval/stageC_ppo_rc03_s0.json`, `results/preservation_stageC_ppo_rc03_s0.json`.
 - **What is updated (assignment 1.5).** One new module: a residual policy (SB3 PPO; 2×256 MLP actor and critic; input = source observation, source action and the Revo2 hand state, normalised). Its output is bounded and added to the retargeted source action. Frozen: the Dex3 source network, the retargeting layer (including the grasp frame), the IK, and the controllers.
-- **Exported checkpoint:** `checkpoints/revo2_gf_ppo_s0/` (`ppo.zip`, `vecnorm.pkl`, `meta.json`). Seed 0 was chosen because it was the first run, not by score; the table above pools all 3 seeds.
+- **Exported checkpoint:** superseded by §13. The deployed Stage C is the 3-seed ensemble; `checkpoints/revo2_gf_ppo_s0/` remains the single-seed reference.
+
+## 13. Deployed Stage C: 3-seed ensemble, chosen on a separate validation set
+
+**Problem.** The held-out pose (C5) depended on the training seed (89 / 71 / 59%). A reviewer watching a C5 video of one seed could see a failure that another seed does not make.
+
+**Protocol (DEVIATIONS L21).**
+- Two validation poses that are not test configurations (`configs/validation.yaml`, seeds 10 and 11): V1 is an inner pose with yaw +30..35°, and V2 is lateral.
+- The selection rule was written down before any challenger finished: take the highest mean validation success, and on a tie (within 2 points) keep the candidate with fewer changes.
+
+**Ensemble of the three L20 seeds** (their corrections averaged; nothing retrained):
+
+| | V1 | V2 | C1 | C2 | C3 | C4 | C5 | test mean |
+|---|---|---|---|---|---|---|---|---|
+| single seeds | 75 / 79 / 70 | 100 / 97 / 100 | 100 | 95.8 | 100 | 100 | 72.9 | 93.7 |
+| **ensemble (deployed)** | **100** | **100** | **100** | **99.3** | **100** | **100** | **96.7** | **99.2** |
+
+- Safety improves as well: excess-force episodes drop from 8.0% to 0.7% (Stage A 0.4%), drops from 4.8% to 0.1%, and hand–table contact is 2.1%.
+- Preservation share is 0.39 (palm 0.88, hand 0.27).
+- Latency is 2.4 ms per step (p99 2.8 ms) on CPU.
+
+**Challenger rejected (L23).** It used hand-relative inputs plus a contact-force cost (3 seeds, 10 M steps). On validation V1 / V2 the seeds scored 0 / 0, 33 / 95 and 9 / 72%, and their ensemble 68 / 95%. One seed never learned the task. Rejected, and not run on the test set.
+
+**Ablations.** Both show that the source policy, not the new module, carries the task:
+- *Source removed at test time* (correction only): 0% on C1–C5.
+- *PPO from scratch* (same reward, network, inputs and 10 M steps, full action authority; `checkpoints/revo2_scratch_ppo_s0`): 0% on C1–C5, and 0% training success throughout. Grasps occur in 2% of episodes or fewer.
+
+**Robustness (`results/ROBUSTNESS.md`).**
+- *Pose sweep:*
+  - Stage C beats Stage A beyond yaw ±40° (at −50°: 92% against 0%).
+  - It is weaker at yaw −40° (50% against 92%) and at x = 0.24 m (29% against 79%). These are stated limitations.
+- *Latency:* both Stage A and Stage C degrade at 40 ms (9% and 68%). The fragility comes from the source, so the sim-to-real plan includes latency randomisation.
+- *Perception:* 5 mm per-step noise has little effect (99%), and a 1 cm constant bias costs 5 points (94%; Stage A 74%).
 
 ---
 

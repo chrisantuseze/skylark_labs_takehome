@@ -16,7 +16,7 @@ The assignment says training from scratch does not satisfy the central requireme
 - **Remove the source action from Stage C at test time:** 0% on every configuration
   (`results/eval/ablation_stageC_s0_zero_source.json`). The trained correction is useless without the frozen source.
 - **PPO from scratch, same reward, network, budget (10 M steps) and inputs, full action authority:**
-  PENDING_SCRATCH (`checkpoints/revo2_scratch_ppo_s0`).
+  **0% on every configuration** (C1–C5, 150 episodes each; `results/eval/baseline_scratch_ppo_s0.json`, `checkpoints/revo2_scratch_ppo_s0`). Training success stayed at 0% for all 10 M steps; it grasps in at most 2% of episodes. With the same budget, the frozen source plus the bounded correction reaches 99.2%, so the transfer is doing the work.
 - **BC from scratch** with the scripted Revo2 teacher: 70.9% mean, 15% on the held-out pose (`results/stageC_summary.md`).
 - The correction is bounded (palm ±30% of the per-step limit, fingers ±0.5) and zero-initialised, so training
   starts exactly at Stage B.
@@ -80,7 +80,7 @@ The assignment says training from scratch does not satisfy the central requireme
 ## 11. "Safety metrics: excessive contact force."
 - Single Stage C seeds have excess-force steps (above 15 N) in 8.0% of episodes. The final ensemble has them in **0.7%**, against 0.4% for Stage A and 59% for the scripted Revo2 teacher.
 - The ensemble also drops the object in 0.1% of episodes (single seeds: 4.8%) and touches the table in 2.1% (Stage A: 7.3%). There are no joint-limit episodes.
-- A force-cost training variant: PENDING_V2.
+- A force-cost training variant (hand-relative inputs plus a penalty above 12 N, `--local --force-cost 0.05`, 3 seeds) was tried as a challenger and rejected under the pre-registered rule (DEVIATIONS L21/L23). Validation V1 / V2: seeds 0 / 0, 33 / 95 and 9 / 72%; ensemble 68 / 95%, against 100 / 100% for the deployed ensemble. One seed never learned the task. Averaging seeds already gives the force benefit (0.7% excess-force episodes) without the cost to success. It was not evaluated on the test set, because test numbers are not used to choose.
 
 ## 12. "Fixed base; GPU not used."
 - The assignment allows a fixed base for hand and upper-body transfer, so falls do not apply. M3 reports drops, unintended contacts, force and joint limits instead.
