@@ -1,0 +1,27 @@
+{
+ "source": "checkpoints/dex3_source_v3.pt",
+ "retarget": {
+  "mode": "chain",
+  "rp": "follow",
+  "contact_aware": true,
+  "grasp_frame": true
+ },
+ "res_cost": null,
+ "no_source": false,
+ "local": true,
+ "force_cost": 0.05,
+ "steps": 10000000,
+ "n_envs": 12,
+ "seed": 1,
+ "episodes": 44140,
+ "wall_s": 15395.82288312912,
+ "real_or_teleop_samples": 0,
+ "train_config": "train (held-out object and pose excluded)",
+ "residual": {
+  "hand_scale": 0.5,
+  "palm_scale": 0.3,
+  "res_cost": 0.005,
+  "res_rate": 0.0,
+  "drop_penalty": 5.0
+ }
+}

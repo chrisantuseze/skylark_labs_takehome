@@ -22,6 +22,7 @@ STAGES = [  # (label, files)
 ]
 REFS = [("C, single PPO residuals (3 seeds pooled; ensemble members)", [f"stageC_ppo_s{i}.json" for i in range(3)]),
         ("C ablation: residual without the source action (seed 0)", ["ablation_stageC_s0_zero_source.json"]),
+        ("Baseline: PPO from scratch, no source (same budget)", ["baseline_scratch_ppo_s0.json"]),
         ("Revo2 scripted teacher (reference, not a policy stage)", ["expert_revo2.json"])]
 CFGS = ["C1_nominal", "C2_pose_shift", "C3_physics_shift", "C4_heldout_object", "C5_heldout_pose"]
 SHORT = ["C1 nominal", "C2 pose shift", "C3 physics shift", "C4 held-out object", "C5 held-out pose"]
