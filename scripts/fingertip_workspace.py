@@ -4,7 +4,7 @@ Samples each hand's joint space uniformly (couplings applied by the kinematics) 
 fingertip positions in the palm frame: side view (forward vs depth below the palm) and front
 view (width vs depth). Right hand; the palm frame is the same for both embodiments.
 
-Usage: python scripts/fingertip_workspace.py  -> results/fingertip_workspace.png (+ .json stats)
+Usage: python scripts/fingertip_workspace.py  -> results/analysis/fingertip_workspace.png (+ .json stats)
 """
 import json
 import pathlib
@@ -68,9 +68,9 @@ def main():
     axes[1, 0].set_xlabel("forward (cm)"); axes[1, 1].set_xlabel("hand width (cm)")
     fig.suptitle("Fingertip workspace in the palm frame: Dex3-1 (top) vs Revo2 (bottom)")
     fig.tight_layout()
-    out = ROOT / "results" / "fingertip_workspace.png"
+    out = ROOT / "results" / "analysis" / "fingertip_workspace.png"
     fig.savefig(out, dpi=120)
-    (ROOT / "results" / "fingertip_workspace.json").write_text(json.dumps(stats, indent=2))
+    (ROOT / "results" / "analysis" / "fingertip_workspace.json").write_text(json.dumps(stats, indent=2))
     print("wrote", out)
     for h, st in stats.items():
         print(h, {f: (round(v["max_reach_cm"], 1), round(v["max_depth_cm"], 1)) for f, v in st.items()})

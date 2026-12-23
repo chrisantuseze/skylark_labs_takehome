@@ -14,11 +14,11 @@ for a in ax:
     a.grid(axis="y", color="#e6e6e6", lw=0.8); a.set_axisbelow(True); a.set_ylim(0, 100)
 # (a) per-round curves; x = teacher-labelled episodes collected so far (600 + 600 per round)
 for i, d in enumerate(["revo2_residual_bc", "revo2_residual_bc_s1", "revo2_residual_bc_s2"]):
-    h = json.loads((ROOT / "checkpoints" / d / "meta.json").read_text())["history"]
+    h = json.loads((ROOT / "checkpoints" / "experiments" / d / "meta.json").read_text())["history"]
     ax[0].plot([600 * (r["round"] + 1) for r in h], [100 * r["success"] for r in h], color=BLUE, lw=2, marker="o", ms=8,
                mec="white", mew=1.5, label="residual on frozen source" if i == 0 else None)
 for i, f in enumerate(["revo2_scratch_bc.json", "revo2_scratch_bc_s1.json"]):
-    h = json.loads((ROOT / "checkpoints" / f).read_text())["history"]
+    h = json.loads((ROOT / "checkpoints" / "experiments" / f).read_text())["history"]
     ax[0].plot([600 * (r["round"] + 1) for r in h], [100 * r["student_success"] for r in h], color=ORANGE, lw=2, marker="s",
                ms=8, mec="white", mew=1.5, label="Revo2 BC from scratch" if i == 0 else None)
 ax[0].axhline(78, color=INK2, lw=1, ls="--"); ax[0].text(620, 80, "teacher 78%", color=INK2, fontsize=9)
@@ -27,7 +27,7 @@ ax[0].set_title("(a) DAgger rounds, 600 episodes each", color=INK, fontsize=10, 
 ax[0].legend(frameon=False, fontsize=9, loc="lower right")
 # (b) budget sweep, mean over C1-C5
 bud = [50 * 3, 150 * 3, 600 * 4]
-res = [S["Low data: residual, 50 ep/round"]["mean"], S["Low data: residual, 150 ep/round"]["mean"], S["Stage C: residual DAgger (3 seeds)"]["mean"]]
+res = [S["Low data: residual, 50 ep/round"]["mean"], S["Low data: residual, 150 ep/round"]["mean"], S["Comparison: teacher residual DAgger, chain_contact base (3 seeds)"]["mean"]]
 scr = [S["Low data: scratch, 50 ep/round"]["mean"], S["Low data: scratch, 150 ep/round"]["mean"], S["Baseline: Revo2 BC from scratch (2 seeds)"]["mean"]]
 for y, c, m, lab in [(res, BLUE, "o", "residual on frozen source"), (scr, ORANGE, "s", "Revo2 BC from scratch")]:
     ax[1].plot(bud, [100 * v for v in y], color=c, lw=2, marker=m, ms=8, mec="white", mew=1.5, label=lab)

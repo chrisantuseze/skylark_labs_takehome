@@ -5,7 +5,7 @@ posture toward a closing posture, then lifts 10 cm. Reports lift height per conf
 
   python scripts/grasp_feasibility.py dex3 pinch     # Dex3: pre-grasp -> thumb-index pinch
   python scripts/grasp_feasibility.py revo2 power    # Revo2: open -> all fingers to 60-90% range
-Postures came from a kinematic search over the hand joint space (see results/grasp_feasibility.md).
+Postures came from a kinematic search over the hand joint space (see results/analysis/grasp_feasibility.md).
 Set OMP_NUM_THREADS=1 (spawned workers x BLAS threads otherwise oversubscribe the CPU).
 """
 import itertools

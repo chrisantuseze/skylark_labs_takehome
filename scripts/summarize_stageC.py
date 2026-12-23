@@ -39,8 +39,8 @@ RUNS = {
     "Comparison: teacher adapter +-0.25, grasp-frame base (3 seeds)": (["stageC_adapter_s0.json", "stageC_adapter_s1.json", "stageC_adapter_s2.json"], None),
     "Comparison: teacher residual unbounded, grasp-frame base (1 seed)": (["stageC_gf_residual_s0.json"], None),
     "Comparison: teacher residual DAgger, chain_contact base (3 seeds)": (["stageC_dagger.json", "stageC_dagger_s1.json", "stageC_dagger_s2.json"],
-                                           ["checkpoints/revo2_residual_bc/meta.json", "checkpoints/revo2_residual_bc_s1/meta.json",
-                                            "checkpoints/revo2_residual_bc_s2/meta.json"]),
+                                           ["checkpoints/experiments/revo2_residual_bc/meta.json", "checkpoints/experiments/revo2_residual_bc_s1/meta.json",
+                                            "checkpoints/experiments/revo2_residual_bc_s2/meta.json"]),
     "Baseline: Revo2 BC from scratch (2 seeds)": (["revo2_scratch_bc.json", "revo2_scratch_bc_s1.json"], None),
     "Ablation: residual ignores arm joint state (1 seed)": (["stageC_dagger_mask.json"], None),
     "Ablation: egocentric residual (2 seeds)": (["stageC_ego_s0.json", "stageC_ego_s1.json"], None),
@@ -58,10 +58,10 @@ for name, (files, metas) in RUNS.items():
     cells = [f"{100 * r[c]['success']:.1f} [{100 * r[c]['ci'][0]:.0f}–{100 * r[c]['ci'][1]:.0f}]" for c in CFG]
     lines.append(f"| {name} | " + " | ".join(cells) + f" | {100 * r['mean']:.1f} |")
 cost = []
-for m in ["checkpoints/revo2_residual_bc_s1/meta.json", "checkpoints/revo2_residual_bc_s2/meta.json"]:
+for m in ["checkpoints/experiments/revo2_residual_bc_s1/meta.json", "checkpoints/experiments/revo2_residual_bc_s2/meta.json"]:
     d = meta(m)
     if "sim_steps" in d:
-        cost.append(dict(run=f"teacher residual DAgger, {m.split('/')[1]} (labels from the Revo2 scripted teacher)", sim_steps=d["sim_steps"], sim_episodes=d["sim_episodes"], wall_s=round(d["wall_s"]),
+        cost.append(dict(run=f"teacher residual DAgger, {m.split('/')[-2]} (labels from the Revo2 scripted teacher)", sim_steps=d["sim_steps"], sim_episodes=d["sim_episodes"], wall_s=round(d["wall_s"]),
                          real_or_teleop_samples=d["real_or_teleop_samples"]))
 for i in range(3):
     f = ROOT / "checkpoints" / f"revo2_gf_ppo_s{i}" / "curve.json"
@@ -70,7 +70,7 @@ for i in range(3):
         c = json.loads(f.read_text())[-1]
         cost.append(dict(run=f"PPO residual seed {i} ({m.get('n_envs')} parallel envs)", sim_steps=c["steps"],
                          sim_episodes=c["episodes"], wall_s=round(c["wall_s"]), real_or_teleop_samples=0))
-dm = meta("checkpoints/revo2_gf_ppo_distilled/meta.json")
+dm = meta("checkpoints/experiments/revo2_gf_ppo_distilled/meta.json")
 if dm.get("distill"):
     h = dm["distill"]["history"]
     cost.append(dict(run="side experiment: distillation of the 3 seeds into one network (40 workers)", sim_steps=sum(x["steps_round"] for x in h),

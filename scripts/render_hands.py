@@ -1,6 +1,6 @@
 """Headless render of both embodiments (open and closed hands), close-up on the right hand.
 
-Usage: MUJOCO_GL=egl python scripts/render_hands.py   -> results/hands_compare.png
+Usage: MUJOCO_GL=egl python scripts/render_hands.py   -> results/analysis/hands_compare.png
 """
 import os
 import pathlib
@@ -39,7 +39,7 @@ def render(hand: str, closure: float, w=480, h=480) -> np.ndarray:
 
 def main():
     rows = [np.concatenate([render(h, c) for c in (0.0, 0.7)], axis=1) for h in ("dex3", "revo2")]
-    out = ROOT / "results" / "hands_compare.png"
+    out = ROOT / "results" / "analysis" / "hands_compare.png"
     imageio.imwrite(out, np.concatenate(rows, axis=0))
     print("wrote", out)
 

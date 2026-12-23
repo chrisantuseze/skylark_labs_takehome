@@ -22,7 +22,7 @@ Task success (%), 150 episodes per cell (Stage C: 3 training seeds pooled, 450 p
 | C, released checkpoint (seed 0) | 100 | 96.0 | 100 | 100 | 89.3 | 97.1 | 86.9 |
 | PPO from scratch, same budget, no source | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-- **Stage B** is the frozen source driving Revo2 through fixed retargeting maps. Five earlier maps scored 0%; why each one failed, and why the grasp-frame map works, is explained in [`results/stageB_failure_analysis.md`](results/stageB_failure_analysis.md) and report §4.
+- **Stage B** is the frozen source driving Revo2 through fixed retargeting maps. Five earlier maps scored 0%; why each one failed, and why the grasp-frame map works, is explained in [`results/failures/stageB_failure_analysis.md`](results/failures/stageB_failure_analysis.md) and report §4.
 - **Stage C** adds a single bounded residual MLP (119,576 parameters), trained in one PPO run (`make train-C`, about 2 h on CPU). The Dex3 policy (612,378 parameters), the retargeting and the controllers stay frozen; [report §3](report/REPORT.md) lists exactly which layers are updated. There were 0 real or teleoperated samples.
 - **Limitations** are reported, not hidden. Out of distribution, Stage C depends on the training seed (held-out pose C5: 89 / 71 / 59%). Objects placed close to the body are weak for every Revo2 policy (Stage C 42%, scripted teacher 47%, Dex3 source 77%).
 - **Side experiment, not deployed:** averaging the 3 seeds, or distilling that average into one network, reaches 99.2–99.3% on C1–C5 but loses the thin rod (29–39%). It is kept for reference ([`docs/FINDINGS.md`](docs/FINDINGS.md) §13–15, DEVIATIONS L26).
@@ -52,7 +52,7 @@ A fresh clone reproduces the committed evaluation episodes (report §8).
 | `checkpoints/dex3_source_v3.pt` | Stage A source policy, **frozen** | [`dex3_source_v3.md`](checkpoints/dex3_source_v3.md) |
 | `checkpoints/revo2_gf_ppo_s0/` | Stage C residual, **released** (one PPO run) | [`MODEL_CARD.md`](checkpoints/revo2_gf_ppo_s0/MODEL_CARD.md) |
 | `checkpoints/revo2_gf_ppo_s{1,2}/` | the same recipe, seeds 1 and 2 (for the pooled result) | `meta.json` |
-| `checkpoints/revo2_gf_ppo_distilled/` | side experiment: the 3 seeds distilled into one network | [`MODEL_CARD.md`](checkpoints/revo2_gf_ppo_distilled/MODEL_CARD.md) |
+| `checkpoints/experiments/revo2_gf_ppo_distilled/` | side experiment: the 3 seeds distilled into one network | [`MODEL_CARD.md`](checkpoints/experiments/revo2_gf_ppo_distilled/MODEL_CARD.md) |
 | `configs/dex3_hold_frame.json` | grasp-frame calibration from Dex3 source rollouts | `scripts/calibrate_dex3_hold.py` |
 
 ## Repository map

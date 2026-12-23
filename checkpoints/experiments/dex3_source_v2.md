@@ -7,7 +7,7 @@ Frozen Stage 0 / Stage A source policy (see DEVIATIONS.md D1: no public Dex3 bim
 | Field | Value |
 |---|---|
 | Name / version | `dex3_source_v2` |
-| File | `checkpoints/dex3_source_v2.pt` (sha256 `6f93c36764804794eadb72661e7a353d963a3e0290140c55b7c9ded701162e47`) |
+| File | `checkpoints/experiments/dex3_source_v2.pt` (sha256 `6f93c36764804794eadb72661e7a353d963a3e0290140c55b7c9ded701162e47`) |
 | Source | this repository, commit `206e38a4afce72b42c42a7e438781712155d33f8 + working-tree changes (size randomisation, phase clock, expert label fix), released in the commit that adds this checkpoint`, `scripts/train_source.py` |
 | Embodiment | Unitree G1_29DoF (fixed base) + dex3 |
 | Control rate | 50 Hz policy, 500 Hz physics (MuJoCo) |

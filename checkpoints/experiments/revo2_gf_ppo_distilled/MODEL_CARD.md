@@ -1,6 +1,6 @@
 # Model card: `revo2_gf_ppo_distilled` (side experiment, not the released Stage C)
 
-> **Not the deployed system.** The released Stage C checkpoint is the single PPO run `checkpoints/revo2_gf_ppo_s0` ([model card](../revo2_gf_ppo_s0/MODEL_CARD.md)); the method is reported over 3 seeds. This checkpoint is kept as a variance-reduction experiment: the 3 seeds' averaged correction distilled into one network (DEVIATIONS L25–L26).
+> **Not the deployed system.** The released Stage C checkpoint is the single PPO run `checkpoints/revo2_gf_ppo_s0` ([model card](../../revo2_gf_ppo_s0/MODEL_CARD.md)); the method is reported over 3 seeds. This checkpoint is kept as a variance-reduction experiment: the 3 seeds' averaged correction distilled into one network (DEVIATIONS L25–L26).
 
 A single residual policy that corrects the retargeted actions of the
 **frozen** Dex3 source policy so that they work on BrainCo Revo2 Touch hands. It is used together with
@@ -48,7 +48,7 @@ make eval-C          # or QUICK=1
 ```
 ```python
 from policies.residual import ResidualAgent
-agent = ResidualAgent("revo2", "checkpoints/dex3_source_v3.pt", residual="checkpoints/revo2_gf_ppo_distilled",
+agent = ResidualAgent("revo2", "checkpoints/dex3_source_v3.pt", residual="checkpoints/experiments/revo2_gf_ppo_distilled",
                       mode="chain", contact_aware=True, grasp_frame=True)
 agent.reset(env); action = agent.act(obs)   # env: envs.handover.HandoverEnv("revo2")
 ```

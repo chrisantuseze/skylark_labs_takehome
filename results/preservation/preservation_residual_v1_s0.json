@@ -5,6 +5,6 @@
  "kept": 0.02656400037827598,
  "success": 0.82,
  "label": "residual_v1_s0",
- "residual": "checkpoints/revo2_residual_bc",
+ "residual": "checkpoints/experiments/revo2_residual_bc",
  "episodes": 50
 }

@@ -14,7 +14,7 @@ episode seeds disjoint from evaluation (0-2 x 1e6 + i) and validation seeds. No 
 pose is seen. The output directory is a drop-in residual checkpoint: ppo.zip, vecnorm.pkl, meta.json.
 
   python scripts/distill_residual.py --teachers checkpoints/revo2_gf_ppo_s{0,1,2} \
-      --out checkpoints/revo2_gf_ppo_distilled
+      --out checkpoints/experiments/revo2_gf_ppo_distilled
 """
 from __future__ import annotations
 

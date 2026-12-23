@@ -9,7 +9,7 @@ retargeted source action. Rounds follow the source-policy recipe (DEVIATIONS.md 
             the expert-driven steps of successful episodes are added
 Training distribution = 'train' (held-out object and pose excluded). 0 real or teleop samples.
 
-Usage: OMP_NUM_THREADS=1 python scripts/train_residual_bc.py --out checkpoints/revo2_residual_bc
+Usage: OMP_NUM_THREADS=1 python scripts/train_residual_bc.py --out checkpoints/experiments/revo2_residual_bc
 """
 from __future__ import annotations
 
@@ -136,7 +136,7 @@ def main():
     ap.add_argument("--n-eval", type=int, default=200)
     ap.add_argument("--procs", type=int, default=20)
     ap.add_argument("--threads", type=int, default=8)
-    ap.add_argument("--out", default="checkpoints/revo2_residual_bc")
+    ap.add_argument("--out", default="checkpoints/experiments/revo2_residual_bc")
     ap.add_argument("--mask", default="", help="comma-separated source-obs groups (Dex3 layout) the residual ignores, "
                     "e.g. arm_q,arm_qd")
     ap.add_argument("--rel-features", action="store_true", help="append palm-frame relative-pose features (policies/features.py)")

@@ -187,12 +187,12 @@ def main():
         fc = r["fail_counts"]
         md.append(f"| {r['label']} | {sum(fc.values())} | " + " | ".join(str(fc[m] or "") for m in MODES) + f" | {r['dominant']} |")
     md += ["", "Mode definitions: " + "; ".join(f"{k} {v}" for k, v in MODES.items()) + " (`scripts/failure_analysis.py`). "
-           "Mechanistic explanation of the Stage B failures: `results/stageB_failure_analysis.md`; discoveries and fixes: `docs/FINDINGS.md`.", "",
+           "Mechanistic explanation of the Stage B failures: `results/failures/stageB_failure_analysis.md`; discoveries and fixes: `docs/FINDINGS.md`.", "",
            "## Plots", "", "- `results/plots/success_by_stage.png`: M1 by stage and configuration with 95% intervals",
            "- `results/plots/failure_modes.png`: M6 failure modes per stage",
            "- `results/plots/tracking_error.png`: M2 fingertip and wrist error distributions",
            "- `results/plots/heldout_extended.png`: M1 on the extended held-out set (3 more objects, 4 more poses)",
-           "- `results/plots/stageC_ppo_curve.png`: M5 learning curve", "- `results/fingertip_workspace.png`: Dex3 vs Revo2 fingertip workspace"]
+           "- `results/plots/stageC_ppo_curve.png`: M5 learning curve", "- `results/analysis/fingertip_workspace.png`: Dex3 vs Revo2 fingertip workspace"]
     (ROOT / "results" / "RESULTS.md").write_text("\n".join(md) + "\n")
     print("\n".join(md))
 
