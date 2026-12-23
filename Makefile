@@ -31,7 +31,7 @@ assets: third_party  ## build G1+Dex3 and G1+Revo2 MJCF
 	$(PY) scripts/build_assets.py
 test: assets
 	$(PY) -m pytest -q tests
-spec: assets  ## requirement 1.1 spec table -> results/hand_spec.md
+spec: assets  ## requirement 1.1 spec table -> results/analysis/hand_spec.md
 	$(PY) scripts/dump_hand_spec.py
 render: assets
 	$(PY) scripts/render_hands.py
@@ -45,7 +45,7 @@ train-C-seeds: ## the same recipe for seeds 0, 1, 2 (the pooled method result)
 	for s in 0 1 2; do $(PY) scripts/train_residual.py --mode chain --contact-aware --grasp-frame --steps 10000000 \
 	  --n-envs 36 --seed $$s --log-std -1.5 --out checkpoints/revo2_gf_ppo_s$$s; done
 distill-C:    ## side experiment, not the released Stage C: distil the 3 seeds into one network, about 15 min
-	$(PY) scripts/distill_residual.py --teachers $(C_SEEDS) --out checkpoints/revo2_gf_ppo_distilled --rounds 8 --episodes 1000 --epochs 30 --procs $(PROCS)
+	$(PY) scripts/distill_residual.py --teachers $(C_SEEDS) --out checkpoints/experiments/revo2_gf_ppo_distilled --rounds 8 --episodes 1000 --epochs 30 --procs $(PROCS)
 
 ## ---- evaluation: C1-C5 test matrix (configs/eval_matrix.yaml) ----
 eval-A:       ## Stage A: Dex3 source on Dex3 hands

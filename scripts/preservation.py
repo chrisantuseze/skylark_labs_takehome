@@ -5,7 +5,7 @@ action a with the retargeted source action a_src (the Stage B action in the same
   correction share   = mean |a - a_src| / mean |a|           (0 = pure source)
   steps preserved    = fraction of steps with max |a - a_src| < 0.05 on every action dimension
   arm / hand split   = the correction share separately for palm and finger commands
-Writes results/preservation_<label>.json.
+Writes results/preservation/preservation_<label>.json.
 
 Usage: OMP_NUM_THREADS=1 python scripts/preservation.py --residual checkpoints/revo2_adapter_s0 --label adapter_s0
 """
@@ -51,7 +51,7 @@ def main():
         r = pool.map(run, jobs, chunksize=1)
     out = {k: float(np.mean([x[k] for x in r])) for k in ("share", "palm", "hand", "kept", "success")}
     out.update(label=a.label, residual=a.residual, episodes=len(r))
-    (ROOT / "results" / f"preservation_{a.label}.json").write_text(json.dumps(out, indent=1))
+    (ROOT / "results" / "preservation" / f"preservation_{a.label}.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out))
 
 

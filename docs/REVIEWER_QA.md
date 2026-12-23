@@ -16,14 +16,14 @@ The assignment says training from scratch does not satisfy the central requireme
 - **Remove the source action from Stage C at test time:** 0% on every configuration
   (`results/eval/ablation_stageC_s0_zero_source.json`). The trained correction is useless without the frozen source.
 - **PPO from scratch, same reward, network, budget (10 M steps) and inputs, full action authority:**
-  **0% on every configuration** (C1–C5, 150 episodes each; `results/eval/baseline_scratch_ppo_s0.json`, `checkpoints/revo2_scratch_ppo_s0`). Training success stayed at 0% for all 10 M steps; it grasps in at most 2% of episodes. With the same budget, the frozen source plus the bounded correction reaches 93.7% over 3 seeds (97.1% for the released seed 0), so the transfer is doing the work.
+  **0% on every configuration** (C1–C5, 150 episodes each; `results/eval/baseline_scratch_ppo_s0.json`, `checkpoints/experiments/revo2_scratch_ppo_s0`). Training success stayed at 0% for all 10 M steps; it grasps in at most 2% of episodes. With the same budget, the frozen source plus the bounded correction reaches 93.7% over 3 seeds (97.1% for the released seed 0), so the transfer is doing the work.
 - **BC from scratch** with the scripted Revo2 teacher: 70.9% mean, 15% on the held-out pose (`results/stageC_summary.md`).
 - The correction is bounded (palm ±30% of the per-step limit, fingers ±0.5) and zero-initialised, so training
   starts exactly at Stage B.
 
 ## 3. "How much of the source policy is preserved (item 1.5)?"
 - **Parameters:** all of them. All 612,378 Dex3 network parameters (4 linear layers + 3 LayerNorms + stored normalisation), the retargeting layer, the IK and every controller are unchanged. One new module is trained: the residual actor `policy_net.0` (185→256), `policy_net.2` (256→256), `action_net` (256→24), 119,576 parameters. Its critic (113,665 parameters) is used only during training. No adapter is inserted into the source and no head is replaced (report §3).
-- **Behaviour:** the correction is 40% of the executed action magnitude for the released seed 0 (palm 0.87, fingers 0.27; 0.40–0.56 across the 3 seeds; `results/preservation_*.json`). That is a real change, and we report it rather than hide it. Much of it removes the source's inherited waiting time (completion 1.7 s vs 5.9 s).
+- **Behaviour:** the correction is 40% of the executed action magnitude for the released seed 0 (palm 0.87, fingers 0.27; 0.40–0.56 across the 3 seeds; `results/preservation/preservation_*.json`). That is a real change, and we report it rather than hide it. Much of it removes the source's inherited waiting time (completion 1.7 s vs 5.9 s).
 - **The trade-off was measured:**
   - 2 M steps: share 0.18, 91.5% success.
   - 6× residual cost: share 0.30, and the held-out pose falls to 5.3%.
@@ -32,7 +32,7 @@ The assignment says training from scratch does not satisfy the central requireme
 ## 4. "Stage B was engineered until it worked: that is task-specific tuning."
 - Stage B's final retargeting (`grasp_frame`) is calibrated from **Dex3 source rollouts only**: the Dex3 holding pose and holding hand posture. It uses no Revo2 data, no Revo2 reward and no policy training (DEVIATIONS L19).
 - Caveat: the diagnosis that led to it looked at C1/C2 episodes; no number was tuned on them. On the training distribution (separate seeds), Stage B scores 17.5%.
-- Every Stage B variant stays reported: naive and fingertip-optimisation maps 0%, chain 0%, chain_contact 0%, grasp_frame 34.1%. The mechanism of each failure is in `results/stageB_failure_analysis.md`.
+- Every Stage B variant stays reported: naive and fingertip-optimisation maps 0%, chain 0%, chain_contact 0%, grasp_frame 34.1%. The mechanism of each failure is in `results/failures/stageB_failure_analysis.md`.
 
 ## 5. "Did you select models on the test set?"
 - The Stage C recipe and its 10 M-step budget were fixed before training, and the final checkpoints are used.

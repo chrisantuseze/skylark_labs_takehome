@@ -5,7 +5,7 @@
 Source: `checkpoints/dex3_source_v3.pt` (frozen; Stage A: C1 100%, C2 97.3%, C3 98.0%, C4 100%, C5 93.3%).
 Retargeting layer: `policies/retarget.py`; correspondence: `configs/correspondence.yaml`.
 Evaluation: the same matrix, seeds and metrics as Stage A (C1–C5 × 50 trials × 3 seeds = 750 episodes per variant).
-Raw results: `results/eval/stageB_*.json`. Failure modes: `scripts/failure_analysis.py`, which writes `results/failures_stageB.{md,json}`.
+Raw results: `results/eval/stageB_*.json`. Failure modes: `scripts/failure_analysis.py`, which writes `results/failures/failures_stageB.{md,json}`.
 
 ## Variants
 

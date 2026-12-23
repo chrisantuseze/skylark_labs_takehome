@@ -91,7 +91,7 @@ See `results/stageC_summary.md` (simulated steps, episodes, wall clock per run; 
 | Baseline: PPO from scratch, no source (same budget) | 750 | 14 |  | 736 |  |  |  |  |  |  |  | F3 slip / failed lift (736), F1 approach / reach failure (14) |
 | Revo2 scripted teacher (reference, not a policy stage) | 95 | 1 |  | 5 |  |  |  | 88 | 1 |  |  | F7 drop during carry (88), F3 slip / failed lift (5) |
 
-Mode definitions: F1 approach / reach failure; F2 grasp miss (no stable hold); F3 slip / failed lift; F4 handover collision; F5 left hand failed to acquire; F6 right hand failed to release; F7 drop during carry; F8 placement error; F9 joint-limit saturation; F10 timeout (`scripts/failure_analysis.py`). Mechanistic explanation of the Stage B failures: `results/stageB_failure_analysis.md`; discoveries and fixes: `docs/FINDINGS.md`.
+Mode definitions: F1 approach / reach failure; F2 grasp miss (no stable hold); F3 slip / failed lift; F4 handover collision; F5 left hand failed to acquire; F6 right hand failed to release; F7 drop during carry; F8 placement error; F9 joint-limit saturation; F10 timeout (`scripts/failure_analysis.py`). Mechanistic explanation of the Stage B failures: `results/failures/stageB_failure_analysis.md`; discoveries and fixes: `docs/FINDINGS.md`.
 
 ## Plots
 
@@ -100,4 +100,4 @@ Mode definitions: F1 approach / reach failure; F2 grasp miss (no stable hold); F
 - `results/plots/tracking_error.png`: M2 fingertip and wrist error distributions
 - `results/plots/heldout_extended.png`: M1 on the extended held-out set (3 more objects, 4 more poses)
 - `results/plots/stageC_ppo_curve.png`: M5 learning curve
-- `results/fingertip_workspace.png`: Dex3 vs Revo2 fingertip workspace
+- `results/analysis/fingertip_workspace.png`: Dex3 vs Revo2 fingertip workspace

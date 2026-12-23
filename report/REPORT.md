@@ -73,7 +73,7 @@ retargeting. Around it, the evaluation loop resets the scene for each test episo
 | Component | Status | Detail |
 |---------|-----|-------------------------|
 | G1 body, arm kinematics, arm IK and PD gains, 50 Hz action interface | retained | identical in all stages |
-| Hands | replaced | Dex3-1 → Revo2 Touch from the official Unitree URDF, on the same wrist link. Coupled distal joints become equality constraints; 6 PD position actuators per hand with URDF torque limits; 5 fingertip touch sensors; URDF inertia and collision geometry, with contact fixes where hulls interpenetrate (`results/hand_spec.md`) |
+| Hands | replaced | Dex3-1 → Revo2 Touch from the official Unitree URDF, on the same wrist link. Coupled distal joints become equality constraints; 6 PD position actuators per hand with URDF torque limits; 5 fingertip touch sensors; URDF inertia and collision geometry, with contact fixes where hulls interpenetrate (`results/analysis/hand_spec.md`) |
 | Source policy | frozen | all 612,378 parameters (4 linear layers, 3 LayerNorms) and its observation normalisation; byte-identical to Stage A |
 | Observations, Revo2 → Dex3 | retargeted (fixed map) | Revo2 finger joints mapped onto the Dex3 grasp posture; while holding, the policy sees the Dex3 holding posture and a palm pose re-expressed in the Dex3 grasp frame; touch: middle ← max(middle, ring, pinky) |
 | Actions, Dex3 → Revo2 | retargeted (fixed map) | palm targets applied through the grasp frame; 7 Dex3 finger targets → 6 Revo2 actuators along a grasp-aperture synergy |

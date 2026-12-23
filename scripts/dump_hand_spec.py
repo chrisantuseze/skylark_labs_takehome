@@ -1,6 +1,6 @@
 """Requirement 1.1: per-hand spec table, extracted from the built MJCF models.
 
-Usage: python scripts/dump_hand_spec.py  -> results/hand_spec.md
+Usage: python scripts/dump_hand_spec.py  -> results/analysis/hand_spec.md
 Values not present in the models (sensing, bus, rates) come from vendor docs and are
 listed in VENDOR below with their source; anything unverified is marked as such.
 """
@@ -82,7 +82,7 @@ def main():
                 out.append(f"- {k}: {v}")
         out.append("\n| joint | min (deg) | max (deg) | type |\n|---|---:|---:|---|")
         out += [f"| {r['joint']} | {r['lo']:.1f} | {r['hi']:.1f} | {r['kind']} |" for r in rows]
-    path = ROOT / "results" / "hand_spec.md"
+    path = ROOT / "results" / "analysis" / "hand_spec.md"
     path.write_text("\n".join(out) + "\n")
     print(path.read_text())
 

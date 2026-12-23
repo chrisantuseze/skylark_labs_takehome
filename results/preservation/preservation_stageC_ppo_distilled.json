@@ -5,6 +5,6 @@
  "kept": 0.0,
  "success": 0.98,
  "label": "stageC_ppo_distilled",
- "residual": "checkpoints/revo2_gf_ppo_distilled",
+ "residual": "checkpoints/experiments/revo2_gf_ppo_distilled",
  "episodes": 50
 }

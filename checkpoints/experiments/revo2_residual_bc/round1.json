@@ -1,0 +1,12 @@
+{
+ "round": 1,
+ "hand": "revo2",
+ "kind": "residual_bc",
+ "scale": 1.0,
+ "retarget": {
+  "mode": "chain",
+  "contact_aware": true
+ },
+ "source": "checkpoints/dex3_source_v3.pt",
+ "sha256": "fe90d7540f167ee6861607a742e583fc8640f03642a8c9c2af62011347b99069"
+}

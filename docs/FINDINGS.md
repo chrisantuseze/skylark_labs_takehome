@@ -161,7 +161,7 @@ PPO residual on the grasp-frame base. 3 seeds at the pre-registered 10 M env ste
 - **Preservation, honestly.**
   - Parameter level: the source is untouched (frozen, 100% of its weights), as are the retargeting and controllers.
   - Behaviour level, at 10 M steps: the correction is 40–56% of the executed action magnitude (palm 0.87–1.11×, fingers 0.27–0.41×). That is as large as or larger than the teacher-trained residuals; much of it is the removed waiting time.
-  - The 2 M-step snapshot of seed 0 was much gentler (0.18 overall) at 91.5% success. Training length and the size penalty set this trade-off. A run with a 6× larger penalty (0.03, 1 seed, 10 M steps) lowers the correction share to 0.30 (fingers 0.20, palm 0.96) and scores 100 / 99.3 / 100 / 100% on C1–C4, but **5.3% on C5** (grasp 17%). A smaller correction keeps more of the source behaviour inside the training distribution and loses the held-out pose. So the default penalty stays (pre-registered; not re-selected on test results). Evaluation: `results/eval/stageC_ppo_rc03_s0.json`, `results/preservation_stageC_ppo_rc03_s0.json`.
+  - The 2 M-step snapshot of seed 0 was much gentler (0.18 overall) at 91.5% success. Training length and the size penalty set this trade-off. A run with a 6× larger penalty (0.03, 1 seed, 10 M steps) lowers the correction share to 0.30 (fingers 0.20, palm 0.96) and scores 100 / 99.3 / 100 / 100% on C1–C4, but **5.3% on C5** (grasp 17%). A smaller correction keeps more of the source behaviour inside the training distribution and loses the held-out pose. So the default penalty stays (pre-registered; not re-selected on test results). Evaluation: `results/eval/stageC_ppo_rc03_s0.json`, `results/preservation/preservation_stageC_ppo_rc03_s0.json`.
 - **What is updated (assignment 1.5).** One new module: a residual policy (SB3 PPO; 2×256 MLP actor and critic; input = source observation, source action and the Revo2 hand state, normalised). Its output is bounded and added to the retargeted source action. Frozen: the Dex3 source network, the retargeting layer (including the grasp frame), the IK, and the controllers.
 - **Exported checkpoint:** `checkpoints/revo2_gf_ppo_s0/` (`ppo.zip`, `vecnorm.pkl`, `meta.json`; [model card](../checkpoints/revo2_gf_ppo_s0/MODEL_CARD.md)). Seed 0 was chosen because it was the first run, not by score. After a detour through an ensemble and distillation (§13–14), this is again the released Stage C (§16).
 
@@ -188,7 +188,7 @@ PPO residual on the grasp-frame base. 3 seeds at the pre-registered 10 M env ste
 
 **Ablations.** Both show that the source policy, not the new module, carries the task:
 - *Source removed at test time* (correction only): 0% on C1–C5.
-- *PPO from scratch* (same reward, network, inputs and 10 M steps, full action authority; `checkpoints/revo2_scratch_ppo_s0`): 0% on C1–C5, and 0% training success throughout. Grasps occur in 2% of episodes or fewer.
+- *PPO from scratch* (same reward, network, inputs and 10 M steps, full action authority; `checkpoints/experiments/revo2_scratch_ppo_s0`): 0% on C1–C5, and 0% training success throughout. Grasps occur in 2% of episodes or fewer.
 
 **Robustness (`results/ROBUSTNESS.md`).**
 - *Pose sweep:*
@@ -217,7 +217,7 @@ PPO residual on the grasp-frame base. 3 seeds at the pre-registered 10 M env ste
 
 Stress tests: +40 ms latency 78% (ensemble 68%), 1 cm perception bias 95%. The sweep matches the ensemble within a few points (`results/ROBUSTNESS.md`).
 
-**What is updated (assignment 1.5), unchanged from before.** One new module, now a single 2×256 MLP residual policy: `checkpoints/revo2_gf_ppo_distilled/`. The Dex3 source, the retargeting, the IK and the controllers stay frozen.
+**What is updated (assignment 1.5), unchanged from before.** One new module, now a single 2×256 MLP residual policy: `checkpoints/experiments/revo2_gf_ppo_distilled/`. The Dex3 source, the retargeting, the IK and the controllers stay frozen.
 
 ## 15. Extended held-out set: three more objects, four more poses
 

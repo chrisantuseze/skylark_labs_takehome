@@ -1,0 +1,101 @@
+{
+ "name": "revo2_scratch_bc",
+ "embodiment": "Unitree G1_29DoF (fixed base) + revo2",
+ "hand": "revo2",
+ "obs_dim": 151,
+ "act_dim": 24,
+ "control_hz": 50,
+ "action_layout": {
+  "per_side": [
+   "dpos(3) x MAX_DPOS",
+   "drot(3) x MAX_DROT",
+   "hand targets(6) in [-1,1]"
+  ],
+  "sides": [
+   "right",
+   "left"
+  ]
+ },
+ "task": "bimanual handover: right hand picks bar from stand, hands over to left, left places on target stand",
+ "train_config": {
+  "objects": [
+   "bar",
+   "plank",
+   "rod",
+   "thick_rod"
+  ],
+  "obj_xy_noise": 0.05,
+  "obj_yaw_range": [
+   -0.52,
+   0.52
+  ],
+  "target_noise": 0.04,
+  "mass_scale": [
+   0.5,
+   2.0
+  ],
+  "friction": [
+   0.6,
+   1.2
+  ],
+  "actuator_gain_scale": [
+   0.8,
+   1.2
+  ],
+  "size_scale": [
+   0.85,
+   1.15
+  ],
+  "length_scale": [
+   0.92,
+   1.08
+  ]
+ },
+ "method": "BC + DAgger from privileged scripted expert (policies/expert.py)",
+ "rounds": 3,
+ "selected_round": 3,
+ "n_expert_episodes": 600,
+ "n_dagger_episodes_per_round": 600,
+ "dagger_mix": "takeover",
+ "warm_start": false,
+ "bc_seed": 0,
+ "obs_mask_groups": [
+  "arm_q",
+  "arm_qd"
+ ],
+ "rel_features": false,
+ "dart_noise": [
+  0.0,
+  0.03,
+  0.06,
+  0.1
+ ],
+ "samples": 391237,
+ "data_sha256": "25992b222b63b36590de76b960ad655a0c4dd6e317dd0911da199413d74625a7",
+ "history": [
+  {
+   "round": 0,
+   "samples": 193075,
+   "student_success": 0.635
+  },
+  {
+   "round": 1,
+   "samples": 255465,
+   "student_success": 0.62
+  },
+  {
+   "round": 2,
+   "samples": 320610,
+   "student_success": 0.615
+  },
+  {
+   "round": 3,
+   "samples": 391237,
+   "student_success": 0.67
+  }
+ ],
+ "selection": "best of rounds 0-3 by student success on 200 training-distribution episodes (seeds 900000+, disjoint from the evaluation-matrix seeds)",
+ "git_commit": "2c602a1d28befae33cbfa1bf12644cb747e333b5",
+ "frozen": true,
+ "sha256": "bcac2b97d64bd100002f59a8a1c9c2374d606986e7b85490a5439075cac8391d"
+}

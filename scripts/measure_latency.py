@@ -10,10 +10,10 @@ R = str(__import__("pathlib").Path(__file__).resolve().parents[1]) + "/"
 out = {}
 for name, hand, mk in [("stageA_source", "dex3", None), ("stageB_chain_contact", "revo2", lambda: RetargetAgent("revo2", R + "checkpoints/dex3_source_v3.pt", mode="chain", contact_aware=True)),
                        ("stageB_grasp_frame (final Stage B)", "revo2", lambda: RetargetAgent("revo2", R + "checkpoints/dex3_source_v3.pt", mode="chain", contact_aware=True, grasp_frame=True)),
-                       ("stageC_ppo_distilled (side experiment)", "revo2", lambda: ResidualAgent("revo2", R + "checkpoints/dex3_source_v3.pt", residual=R + "checkpoints/revo2_gf_ppo_distilled", mode="chain", contact_aware=True, grasp_frame=True)),
+                       ("stageC_ppo_distilled (side experiment)", "revo2", lambda: ResidualAgent("revo2", R + "checkpoints/dex3_source_v3.pt", residual=R + "checkpoints/experiments/revo2_gf_ppo_distilled", mode="chain", contact_aware=True, grasp_frame=True)),
                        ("stageC_ppo_residual seed 0 (final Stage C, released)", "revo2", lambda: ResidualAgent("revo2", R + "checkpoints/dex3_source_v3.pt", residual=R + "checkpoints/revo2_gf_ppo_s0", mode="chain", contact_aware=True, grasp_frame=True)),
                        ("stageC_ppo_ensemble of 3 (side experiment)", "revo2", lambda: ResidualAgent("revo2", R + "checkpoints/dex3_source_v3.pt", residual=[R + f"checkpoints/revo2_gf_ppo_s{i}" for i in range(3)], mode="chain", contact_aware=True, grasp_frame=True)),
-                       ("stageC_residual_dagger (comparison)", "revo2", lambda: ResidualBCAgent("revo2", R + "checkpoints/dex3_source_v3.pt", residual=R + "checkpoints/revo2_residual_bc"))]:
+                       ("stageC_residual_dagger (comparison)", "revo2", lambda: ResidualBCAgent("revo2", R + "checkpoints/dex3_source_v3.pt", residual=R + "checkpoints/experiments/revo2_residual_bc"))]:
     env = HandoverEnv(hand); obs, _ = env.reset(seed=1_000_001, options={"config": load_config("C1_nominal")})
     if mk is None:
         pol = MLPPolicy.load(R + "checkpoints/dex3_source_v3.pt"); act = pol.act

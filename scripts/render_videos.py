@@ -47,7 +47,7 @@ SETS = {
         ("Stage B: retargeting only (grasp frame)", "retarget", "revo2", SRC,
          {"mode": "chain", "contact_aware": True, "grasp_frame": True}),
         ("Stage C: + PPO residual (single model)", "residual", "revo2", SRC,
-         {"residual": "checkpoints/revo2_gf_ppo_distilled", "mode": "chain", "contact_aware": True, "grasp_frame": True}),
+         {"residual": "checkpoints/experiments/revo2_gf_ppo_distilled", "mode": "chain", "contact_aware": True, "grasp_frame": True}),
     ],
 }
 W, H, EVERY = 480, 360, 2          # 50 Hz control, every 2nd step -> 25 fps real time
