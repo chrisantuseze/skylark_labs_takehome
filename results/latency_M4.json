@@ -1,32 +1,44 @@
 {
  "stageA_source": {
-  "policy_ms_median": 0.5127615295350552,
-  "policy_ms_p99": 0.595329599454999,
-  "sim_step_ms_median": 2.5236589135602117,
+  "policy_ms_median": 0.5051919724792242,
+  "policy_ms_p99": 0.5721551808528603,
+  "sim_step_ms_median": 2.679605153389275,
   "control_period_ms": 20.0
  },
  "stageB_chain_contact": {
-  "policy_ms_median": 1.9480950431898236,
-  "policy_ms_p99": 2.1427981881424794,
-  "sim_step_ms_median": 2.63678515329957,
+  "policy_ms_median": 1.947382465004921,
+  "policy_ms_p99": 2.1355736395344147,
+  "sim_step_ms_median": 2.792779472656548,
   "control_period_ms": 20.0
  },
  "stageB_grasp_frame (final Stage B)": {
-  "policy_ms_median": 1.9380629528313875,
-  "policy_ms_p99": 2.065036343410611,
-  "sim_step_ms_median": 2.624185523018241,
+  "policy_ms_median": 1.9570565782487392,
+  "policy_ms_p99": 2.2472523013129857,
+  "sim_step_ms_median": 2.820504014380276,
   "control_period_ms": 20.0
  },
- "stageC_ppo_residual (final Stage C)": {
-  "policy_ms_median": 2.413826063275337,
-  "policy_ms_p99": 2.8299146494828165,
-  "sim_step_ms_median": 3.100934554822743,
+ "stageC_ppo_distilled (final Stage C, single model)": {
+  "policy_ms_median": 2.4711439618840814,
+  "policy_ms_p99": 2.621706575155258,
+  "sim_step_ms_median": 3.182057524099946,
+  "control_period_ms": 20.0
+ },
+ "stageC_ppo_residual seed 0 (comparison)": {
+  "policy_ms_median": 2.4710219586268067,
+  "policy_ms_p99": 2.681170844007285,
+  "sim_step_ms_median": 3.2144859433174133,
+  "control_period_ms": 20.0
+ },
+ "stageC_ppo_ensemble of 3 (comparison)": {
+  "policy_ms_median": 3.5584280267357826,
+  "policy_ms_p99": 4.1956311324611315,
+  "sim_step_ms_median": 3.2780480105429888,
   "control_period_ms": 20.0
  },
  "stageC_residual_dagger (comparison)": {
-  "policy_ms_median": 2.4871580535545945,
-  "policy_ms_p99": 2.729841284453869,
-  "sim_step_ms_median": 3.258600947447121,
+  "policy_ms_median": 2.519045607186854,
+  "policy_ms_p99": 2.7005552570335576,
+  "sim_step_ms_median": 3.4228393342345953,
   "control_period_ms": 20.0
  }
 }

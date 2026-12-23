@@ -1,16 +1,18 @@
 """M4: per-step policy latency (single CPU thread) for Stages A, B and C; writes results/latency_M4.json."""
-import sys, time, json; sys.path.insert(0, "/home/scratch1/cheze/skylark_labs_project"); sys.path.insert(0, "/home/scratch1/cheze/skylark_labs_project/scripts")
+import sys, time, json, pathlib; _R = pathlib.Path(__file__).resolve().parents[1]; sys.path[:0] = [str(_R), str(_R / "scripts")]
 import numpy as np, torch; torch.set_num_threads(1)
 from envs.handover import HandoverEnv
 from eval_expert import load_config
 from policies.retarget import RetargetAgent
 from policies.residual import ResidualBCAgent, ResidualAgent
 from policies.mlp import MLPPolicy
-R = "/home/scratch1/cheze/skylark_labs_project/"
+R = str(__import__("pathlib").Path(__file__).resolve().parents[1]) + "/"
 out = {}
 for name, hand, mk in [("stageA_source", "dex3", None), ("stageB_chain_contact", "revo2", lambda: RetargetAgent("revo2", R + "checkpoints/dex3_source_v3.pt", mode="chain", contact_aware=True)),
                        ("stageB_grasp_frame (final Stage B)", "revo2", lambda: RetargetAgent("revo2", R + "checkpoints/dex3_source_v3.pt", mode="chain", contact_aware=True, grasp_frame=True)),
-                       ("stageC_ppo_residual (final Stage C)", "revo2", lambda: ResidualAgent("revo2", R + "checkpoints/dex3_source_v3.pt", residual=R + "checkpoints/revo2_gf_ppo_s0", mode="chain", contact_aware=True, grasp_frame=True)),
+                       ("stageC_ppo_distilled (final Stage C, single model)", "revo2", lambda: ResidualAgent("revo2", R + "checkpoints/dex3_source_v3.pt", residual=R + "checkpoints/revo2_gf_ppo_distilled", mode="chain", contact_aware=True, grasp_frame=True)),
+                       ("stageC_ppo_residual seed 0 (comparison)", "revo2", lambda: ResidualAgent("revo2", R + "checkpoints/dex3_source_v3.pt", residual=R + "checkpoints/revo2_gf_ppo_s0", mode="chain", contact_aware=True, grasp_frame=True)),
+                       ("stageC_ppo_ensemble of 3 (comparison)", "revo2", lambda: ResidualAgent("revo2", R + "checkpoints/dex3_source_v3.pt", residual=[R + f"checkpoints/revo2_gf_ppo_s{i}" for i in range(3)], mode="chain", contact_aware=True, grasp_frame=True)),
                        ("stageC_residual_dagger (comparison)", "revo2", lambda: ResidualBCAgent("revo2", R + "checkpoints/dex3_source_v3.pt", residual=R + "checkpoints/revo2_residual_bc"))]:
     env = HandoverEnv(hand); obs, _ = env.reset(seed=1_000_001, options={"config": load_config("C1_nominal")})
     if mk is None:

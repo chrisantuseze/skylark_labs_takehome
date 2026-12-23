@@ -196,6 +196,7 @@ class ResidualAgent:
             a_src = self.src.act(o_src)
             base = self.rt.action_to_target(a_src)
         ro = residual_input(self.variant, obs, o_src, a_src, self.extra, self.L_src)
+        self.last_ro = ro                       # raw residual input (used by scripts/distill_residual.py)
         rs = []
         for model, mu, var, clip, eps in self.members:
             x = np.clip((ro - mu) / np.sqrt(var + eps), -clip, clip)

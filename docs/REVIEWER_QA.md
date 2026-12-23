@@ -23,7 +23,7 @@ The assignment says training from scratch does not satisfy the central requireme
 
 ## 3. "How much of the source policy is preserved (item 1.5)?"
 - **Parameters:** all of them. The Dex3 network, the retargeting layer, the IK and the controllers are frozen. One new module is trained: a residual PPO policy (2×256 MLP actor and critic).
-- **Behaviour:** the correction is 39% of the executed action magnitude for the final ensemble (0.40–0.56 for single seeds; `results/preservation_*.json`). That is a real change, and we report it rather than hide it. Much of it removes the source's inherited waiting time (completion 1.9 s vs 5.9 s).
+- **Behaviour:** the correction is 40% of the executed action magnitude for the deployed single model (palm 0.88, fingers 0.27; 0.40–0.56 for single PPO seeds; `results/preservation_*.json`). That is a real change, and we report it rather than hide it. Much of it removes the source's inherited waiting time (completion 1.9 s vs 5.9 s).
 - **The trade-off was measured:**
   - 2 M steps: share 0.18, 91.5% success.
   - 6× residual cost: share 0.30, and the held-out pose falls to 5.3%.
@@ -38,11 +38,23 @@ The assignment says training from scratch does not satisfy the central requireme
 - The Stage C recipe and its 10 M-step budget were fixed before training, and the final checkpoints are used.
 - Since L21, every choice between candidates uses a separate validation set (`configs/validation.yaml`): two out-of-distribution poses in directions different from C5, with their own seeds.
 - Honest caveat: the *idea* of an ensemble came from the seed spread on C5. The *decision* was made on validation: single seeds 70–79% on V1, the ensemble 100%. The per-seed test results stay in the table.
+- The ensemble was then distilled into **one network** (L25), with its rule written down before the run: the final distillation round is used, and it is deployed if it is within 2 points of the ensemble on validation. It scored 100 / 100%, so it was deployed. Test: 99.3% mean, C5 98.0%.
 
-## 6. "The held-out pose is a single narrow region."
+## 6. "One held-out object and one held-out pose are not enough."
+- Agreed. `configs/heldout_extended.yaml` adds seven test configurations, defined by fixed rules before any policy was scored on them (L24):
+  - three new objects outside the training family: an ellipsoid (a new shape class), a thin rod (radius 1.0 cm) and a tall plank;
+  - four poses, each 3 cm beyond one face of the training box.
+- All stages are reported, including where Stage C loses (`results/RESULTS.md`, `results/plots/heldout_extended.png`). Mean over C6–C12: A 85.6, B 17.8, **C 81.1**, teacher 81.6.
+  - Stage C wins at the far pose (93 vs 54%) and the outer pose (100 vs 92%).
+  - It ties on the ellipsoid and the tall plank (100%).
+  - It **loses on the thin rod (39 vs 93%) and the near pose (47 vs 77%)**.
+- Why: near-pose failures happen at reach and grasp (the scripted teacher is also 47% there). Thin-rod failures are drops during the two-hand hold. The single seed 0 scores 100% on the thin rod, but the averaged corrections of three seeds that grip a thin object differently do not. This is a known cost of averaging policies, and the distilled model inherits it from its teacher.
+- We did not tune on these numbers. A fix would need a new held-out object to test it honestly; it is listed as future work.
+
+## 6b. "The held-out pose is a single narrow region."
 - `results/plots/generalisation_sweep.png` sweeps object yaw from −50° to +50° and object x from 0.24 to 0.42 m (training range: ±30°, 0.27–0.37 m).
-- Stage C matches or beats Stage A over most of the sweep: at yaw +40° and +50°, 100% and 79% vs 79% and 4%; at x 0.42 m, 79% vs 17%.
-- Stage C is weaker than Stage A at yaw −40° (50% vs 92%) and x 0.24 m (29% vs 79%). These are stated as limitations.
+- Stage C matches or beats Stage A over most of the sweep: at yaw +40° and +50°, 100% and 71% vs 79% and 4%; at x 0.42 m, 79% vs 17% (deployed single model).
+- Stage C is weaker than Stage A at yaw −40° (50% vs 92%) and x 0.24 m (33% vs 79%). These are stated as limitations.
 
 ## 7. "1.7–1.9 s handovers look too fast to be physical or safe."
 - The source inherited fixed waiting phases from the scripted teacher, and RL removed them. Motion speed did not rise:
@@ -68,19 +80,19 @@ The assignment says training from scratch does not satisfy the central requireme
 
 | Added action latency | Stage A | Stage C |
 |---|---|---|
-| +20 ms | 92% | 97% |
-| +40 ms | 9% | 68% |
+| +20 ms | 92% | 98% |
+| +40 ms | 9% | 78% |
 
 - The source policy is latency-fragile, and that is inherited risk. The sim-to-real plan puts latency measurement first and adds latency randomisation in fine-tuning.
-- Inference is 2.4 ms per 20 ms step for a single model, single thread (`results/latency_M4.json`).
+- Inference is 2.5 ms per 20 ms step for the deployed single model, single thread (the 3-model ensemble was 3.6 ms) (`results/latency_M4.json`).
 
 ## 10. "Stage C tracking error is worse than Stage B."
 - It is measured against the *retargeted* fingertip and wrist targets. The residual moves the commands away from those targets on purpose, so a larger error is expected by construction (`results/RESULTS.md`, M2). Stage A and B errors are 16–21 mm fingertip and 8–10 mm wrist.
 
 ## 11. "Safety metrics: excessive contact force."
-- Single Stage C seeds have excess-force steps (above 15 N) in 8.0% of episodes. The final ensemble has them in **0.7%**, against 0.4% for Stage A and 59% for the scripted Revo2 teacher.
-- The ensemble also drops the object in 0.1% of episodes (single seeds: 4.8%) and touches the table in 2.1% (Stage A: 7.3%). There are no joint-limit episodes.
-- A force-cost training variant (hand-relative inputs plus a penalty above 12 N, `--local --force-cost 0.05`, 3 seeds) was tried as a challenger and rejected under the pre-registered rule (DEVIATIONS L21/L23). Validation V1 / V2: seeds 0 / 0, 33 / 95 and 9 / 72%; ensemble 68 / 95%, against 100 / 100% for the deployed ensemble. One seed never learned the task. Averaging seeds already gives the force benefit (0.7% excess-force episodes) without the cost to success. It was not evaluated on the test set, because test numbers are not used to choose.
+- Single Stage C seeds have excess-force steps (above 15 N) in 8.0% of episodes. The deployed single model (the distilled ensemble) has them in **0.5%** (ensemble 0.7%), against 0.4% for Stage A and 59% for the scripted Revo2 teacher.
+- It drops the object in 0.1% of episodes (single seeds: 4.8%) and touches the table in 2.1% (Stage A: 7.3%). There are no joint-limit episodes.
+- A force-cost training variant (hand-relative inputs plus a penalty above 12 N, `--local --force-cost 0.05`, 3 seeds) was tried as a challenger and rejected under the pre-registered rule (DEVIATIONS L21/L23). Validation V1 / V2: seeds 0 / 0, 33 / 95 and 9 / 72%; ensemble 68 / 95%, against 100 / 100% for the deployed ensemble. One seed never learned the task. Averaging seeds, and distilling the average into one network, already gives the force benefit (0.5–0.7% excess-force episodes) without the cost to success. It was not evaluated on the test set, because test numbers are not used to choose.
 
 ## 12. "Fixed base; GPU not used."
 - The assignment allows a fixed base for hand and upper-body transfer, so falls do not apply. M3 reports drops, unintended contacts, force and joint limits instead.
@@ -88,7 +100,7 @@ The assignment says training from scratch does not satisfy the central requireme
 
 ## 13. "Two videos per configuration prove nothing."
 - Agreed, which is why every claim comes from aggregate evaluation: 150 episodes per cell, Wilson intervals, 3 evaluation seeds and 3 training seeds.
-- The videos are the first evaluation episodes, not hand-picked, so they include failures, for example one C5 failure of the ensemble.
+- The videos are the first evaluation episodes, not hand-picked, so they include failures, for example the thin-rod and near-pose failures of the deployed model.
 
 ## 14. "Can I reproduce it?"
 - Pinned `environment.yml` and `requirements.lock.txt`, pinned third-party commits (`THIRD_PARTY.md`), released checkpoints, and deterministic evaluation (identical results on re-run, checked).

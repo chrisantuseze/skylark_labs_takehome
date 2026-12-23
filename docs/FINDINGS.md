@@ -190,8 +190,53 @@ PPO residual on the grasp-frame base. 3 seeds at the pre-registered 10 M env ste
 - *Pose sweep:*
   - Stage C beats Stage A beyond yaw ±40° (at −50°: 92% against 0%).
   - It is weaker at yaw −40° (50% against 92%) and at x = 0.24 m (29% against 79%). These are stated limitations.
-- *Latency:* both Stage A and Stage C degrade at 40 ms (9% and 68%). The fragility comes from the source, so the sim-to-real plan includes latency randomisation.
+- *Latency:* both Stage A and Stage C degrade at 40 ms (9% and 68% for the ensemble; 78% for the distilled single model, §14). The fragility comes from the source, so the sim-to-real plan includes latency randomisation.
 - *Perception:* 5 mm per-step noise has little effect (99%), and a 1 cm constant bias costs 5 points (94%; Stage A 74%).
+
+## 14. One deployed network: the ensemble distilled into a single model
+
+**Why.** An ensemble of three policies is harder to deploy, explain and audit than one network, and its inference takes 3.6 ms instead of 2.5 ms.
+
+**Method (DEVIATIONS L25; `scripts/distill_residual.py`).**
+- One residual network with the same architecture and observation normalisation as seed 0, initialised from seed 0.
+- It is trained to reproduce the ensemble's averaged correction, weighted by each output's command scale.
+- Training is DAgger-style: 8 rounds of 1,000 episodes (about 860 k labelled steps). In round 0 the ensemble drives; from round 2 on, the student drives.
+- Training distribution only, on seeds disjoint from evaluation and validation.
+- About 14 min on 40 CPU workers. No new reward, no RL, no demonstrations.
+
+**Selection rule, written down before the run.** Use the final round, with no choosing between rounds. Deploy it if its validation success is within 2 points of the ensemble's. Validation V1 / V2: **100 / 100%** (ensemble 100 / 100%), so it was deployed.
+
+| | C1 | C2 | C3 | C4 | C5 | mean | excess-force episodes | drops | preservation share | inference |
+|---|---|---|---|---|---|---|---|---|---|---|
+| ensemble (3 networks) | 100 | 99.3 | 100 | 100 | 96.7 | 99.2 | 0.7% | 0.1% | 0.39 | 3.6 ms |
+| **distilled (1 network, deployed)** | **100** | **98.7** | **100** | **100** | **98.0** | **99.3** | **0.5%** | **0.1%** | **0.40** | **2.5 ms** |
+
+Stress tests: +40 ms latency 78% (ensemble 68%), 1 cm perception bias 95%. The sweep matches the ensemble within a few points (`results/ROBUSTNESS.md`).
+
+**What is updated (assignment 1.5), unchanged from before.** One new module, now a single 2×256 MLP residual policy: `checkpoints/revo2_gf_ppo_distilled/`. The Dex3 source, the retargeting, the IK and the controllers stay frozen.
+
+## 15. Extended held-out set: three more objects, four more poses
+
+`configs/heldout_extended.yaml` (DEVIATIONS L24): seven test configurations, defined by fixed rules before any policy was scored on them. Adding the objects leaves earlier episodes unchanged (60 of 60 identical for Stages A and C). 150 episodes per cell; `results/plots/heldout_extended.png`.
+
+| | C6 ellipsoid | C7 thin rod | C8 tall plank | C9 near | C10 far | C11 outer | C12 inner | mean |
+|---|---|---|---|---|---|---|---|---|
+| A: Dex3 source | 100 | 92.7 | 100 | 76.7 | 54.0 | 92.0 | 84.0 | 85.6 |
+| B: retarget only | 44.0 | 1.3 | 0.0 | 10.7 | 28.0 | 28.7 | 12.0 | 17.8 |
+| **C: distilled (deployed)** | **100** | **38.7** | **100** | **47.3** | **93.3** | **100** | **88.7** | **81.1** |
+| C: single seeds 0 / 1 / 2 | 100 / 100 / 95 | 100 / 67 / 41 | 100 | 59 / 37 / 31 | 75 / 70 / 60 | 93 / 97 / 98 | 82 / 59 / 77 | 86.9 / 75.7 / 71.6 |
+| PPO from scratch | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Revo2 scripted teacher | 100 | 81.3 | 100 | 47.3 | 69.3 | 86.0 | 87.3 | 81.6 |
+
+**Findings.**
+- **Stage B.** Retargeting alone fails most on the thin rod (1%) and the tall plank (0%), the two objects whose cross-sections are furthest from the training objects. We have not diagnosed these failures one by one. Stage C fixes the tall plank completely (100%).
+- **Stage C extends the source's reach outward:**
+  - far pose: 93% vs 54%;
+  - outer pose: 100% vs 92%.
+- **Where Stage C loses:**
+  - *Near pose (47 vs 77%).* Failures happen at reach and grasp, and the scripted teacher is also 47% there. The Revo2 arm configuration close to the body is a reachability limit, not a correction the residual has learned.
+  - *Thin rod (39 vs 93%).* Failures are drops during the two-hand hold (60 of 92). **Seed 0 alone scores 100%**, but the three seeds close their fingers on a thin rod differently, and averaging their corrections produces a weaker grip than any one of them. The distilled model inherits this from its teacher. This is a real cost of averaging, and validation could not see it because it has no held-out object.
+- **No tuning on these numbers.** Fixing the thin rod honestly would need a validation object and then a new, untouched test object, so it is listed as future work.
 
 ---
 

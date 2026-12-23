@@ -1,0 +1,118 @@
+{
+ "source": "checkpoints/dex3_source_v3.pt",
+ "retarget": {
+  "mode": "chain",
+  "rp": "follow",
+  "contact_aware": true,
+  "grasp_frame": true
+ },
+ "steps": 10000000,
+ "n_envs": 36,
+ "seed": 0,
+ "episodes": 72072,
+ "wall_s": 7224.455539703369,
+ "real_or_teleop_samples": 0,
+ "train_config": "train (held-out object and pose excluded)",
+ "residual": {
+  "hand_scale": 0.5,
+  "palm_scale": 0.3,
+  "res_cost": 0.005,
+  "res_rate": 0.0,
+  "drop_penalty": 5.0
+ },
+ "kind": "distilled_ensemble",
+ "teachers": [
+  "checkpoints/revo2_gf_ppo_s0",
+  "checkpoints/revo2_gf_ppo_s1",
+  "checkpoints/revo2_gf_ppo_s2"
+ ],
+ "init": "checkpoints/revo2_gf_ppo_s0",
+ "distill": {
+  "rounds": 8,
+  "episodes_per_round": 1000,
+  "betas": [
+   1.0,
+   0.5,
+   0.0
+  ],
+  "epochs": 30,
+  "lr": 0.0001,
+  "loss": "command-scale-weighted MSE on the mean action",
+  "train_config": "train",
+  "seed_base": 50000000,
+  "history": [
+   {
+    "round": 0,
+    "beta": 1.0,
+    "rollout_success": 0.979,
+    "steps_round": 108343,
+    "steps_total": 108343,
+    "loss": 0.0006207450816481803,
+    "wall_s": 58.1
+   },
+   {
+    "round": 1,
+    "beta": 0.5,
+    "rollout_success": 0.983,
+    "steps_round": 108963,
+    "steps_total": 217306,
+    "loss": 0.0002091523662392976,
+    "wall_s": 135.7
+   },
+   {
+    "round": 2,
+    "beta": 0.0,
+    "rollout_success": 0.979,
+    "steps_round": 108545,
+    "steps_total": 325851,
+    "loss": 0.00015570688705340954,
+    "wall_s": 225.8
+   },
+   {
+    "round": 3,
+    "beta": 0.0,
+    "rollout_success": 0.985,
+    "steps_round": 106944,
+    "steps_total": 432795,
+    "loss": 0.00013101067486931612,
+    "wall_s": 320.7
+   },
+   {
+    "round": 4,
+    "beta": 0.0,
+    "rollout_success": 0.979,
+    "steps_round": 107430,
+    "steps_total": 540225,
+    "loss": 0.0001186738453099628,
+    "wall_s": 426.9
+   },
+   {
+    "round": 5,
+    "beta": 0.0,
+    "rollout_success": 0.985,
+    "steps_round": 106967,
+    "steps_total": 647192,
+    "loss": 0.00011141627159250529,
+    "wall_s": 543.0
+   },
+   {
+    "round": 6,
+    "beta": 0.0,
+    "rollout_success": 0.977,
+    "steps_round": 107351,
+    "steps_total": 754543,
+    "loss": 0.00010394849980859935,
+    "wall_s": 673.4
+   },
+   {
+    "round": 7,
+    "beta": 0.0,
+    "rollout_success": 0.986,
+    "steps_round": 108219,
+    "steps_total": 862762,
+    "loss": 9.877112156830988e-05,
+    "wall_s": 814.2
+   }
+  ]
+ }
+}

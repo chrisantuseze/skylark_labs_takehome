@@ -13,7 +13,7 @@ R = ROOT / "results"
 COL = {"A": "#257de0", "B": "#00b894", "C": "#f2a600", "T": "#666666"}
 INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
 SWEEP = [("A", "stageA", "A: Dex3 source"), ("B", "stageB", "B: Revo2 retarget only"),
-         ("C", "stageC_ens", "C: + PPO residual (ensemble)"), ("T", "teacher_revo2", "Revo2 scripted teacher")]
+         ("C", "stageC_distilled", "C: + PPO residual (single distilled model)"), ("T", "teacher_revo2", "Revo2 scripted teacher")]
 
 
 def style(ax):
@@ -53,8 +53,8 @@ def main():
 
     tests = [("_latency1", "+20 ms action latency"), ("_latency2", "+40 ms action latency"),
              ("_obj_noise0.005", "object position noise 5 mm"), ("_obj_bias0.01", "object position bias 1 cm")]
-    stages = [("A", "stageA", "A: Dex3 source"), ("B", "stageB", "B: retarget only"), ("C", "stageC_ens", "C: + PPO residual (ensemble)")]
-    nominal = {"A": "results/eval/stageA.json", "B": "results/eval/stageB_grasp_frame.json", "C": "results/eval/stageC_ppo_ens.json"}
+    stages = [("A", "stageA", "A: Dex3 source"), ("B", "stageB", "B: retarget only"), ("C", "stageC_distilled", "C: + PPO residual (single distilled model)")]
+    nominal = {"A": "results/eval/stageA.json", "B": "results/eval/stageB_grasp_frame.json", "C": "results/eval/stageC_ppo_distilled.json"}
     cfgs = ["C1_nominal", "C2_pose_shift", "C5_heldout_pose"]
     md += ["", "## Stress tests (C1, C2, C5; 20 trials × 3 seeds each; mean success %)", "",
            "| Stage | none (test matrix) | " + " | ".join(n for _, n in tests) + " |", "|---|" + "---|" * (len(tests) + 1)]
