@@ -1,0 +1,382 @@
+[
+ {
+  "file": "C1_nominal_ep0.mp4",
+  "config": "C1_nominal",
+  "seed": 1000000,
+  "panels": [
+   {
+    "stage": "Stage A: Dex3 source policy",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage B: retargeting only (grasp frame)",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage C: + PPO residual (3-seed ensemble)",
+    "outcome": "SUCCESS"
+   }
+  ]
+ },
+ {
+  "file": "C1_nominal_ep1.mp4",
+  "config": "C1_nominal",
+  "seed": 1000001,
+  "panels": [
+   {
+    "stage": "Stage A: Dex3 source policy",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage B: retargeting only (grasp frame)",
+    "outcome": "FAILED (stuck in reach)"
+   },
+   {
+    "stage": "Stage C: + PPO residual (3-seed ensemble)",
+    "outcome": "SUCCESS"
+   }
+  ]
+ },
+ {
+  "file": "C1_nominal_ep2.mp4",
+  "config": "C1_nominal",
+  "seed": 1000002,
+  "panels": [
+   {
+    "stage": "Stage A: Dex3 source policy",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage B: retargeting only (grasp frame)",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage C: + PPO residual (3-seed ensemble)",
+    "outcome": "SUCCESS"
+   }
+  ]
+ },
+ {
+  "file": "C1_nominal_ep3.mp4",
+  "config": "C1_nominal",
+  "seed": 1000003,
+  "panels": [
+   {
+    "stage": "Stage A: Dex3 source policy",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage B: retargeting only (grasp frame)",
+    "outcome": "FAILED (stuck in place)"
+   },
+   {
+    "stage": "Stage C: + PPO residual (3-seed ensemble)",
+    "outcome": "SUCCESS"
+   }
+  ]
+ },
+ {
+  "file": "C2_pose_shift_ep0.mp4",
+  "config": "C2_pose_shift",
+  "seed": 1000000,
+  "panels": [
+   {
+    "stage": "Stage A: Dex3 source policy",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage B: retargeting only (grasp frame)",
+    "outcome": "DROPPED (release_R)"
+   },
+   {
+    "stage": "Stage C: + PPO residual (3-seed ensemble)",
+    "outcome": "SUCCESS"
+   }
+  ]
+ },
+ {
+  "file": "C2_pose_shift_ep1.mp4",
+  "config": "C2_pose_shift",
+  "seed": 1000001,
+  "panels": [
+   {
+    "stage": "Stage A: Dex3 source policy",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage B: retargeting only (grasp frame)",
+    "outcome": "FAILED (stuck in place)"
+   },
+   {
+    "stage": "Stage C: + PPO residual (3-seed ensemble)",
+    "outcome": "SUCCESS"
+   }
+  ]
+ },
+ {
+  "file": "C2_pose_shift_ep2.mp4",
+  "config": "C2_pose_shift",
+  "seed": 1000002,
+  "panels": [
+   {
+    "stage": "Stage A: Dex3 source policy",
+    "outcome": "DROPPED (lift)"
+   },
+   {
+    "stage": "Stage B: retargeting only (grasp frame)",
+    "outcome": "DROPPED (lift)"
+   },
+   {
+    "stage": "Stage C: + PPO residual (3-seed ensemble)",
+    "outcome": "SUCCESS"
+   }
+  ]
+ },
+ {
+  "file": "C2_pose_shift_ep3.mp4",
+  "config": "C2_pose_shift",
+  "seed": 1000003,
+  "panels": [
+   {
+    "stage": "Stage A: Dex3 source policy",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage B: retargeting only (grasp frame)",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage C: + PPO residual (3-seed ensemble)",
+    "outcome": "SUCCESS"
+   }
+  ]
+ },
+ {
+  "file": "C3_physics_shift_ep0.mp4",
+  "config": "C3_physics_shift",
+  "seed": 1000000,
+  "panels": [
+   {
+    "stage": "Stage A: Dex3 source policy",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage B: retargeting only (grasp frame)",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage C: + PPO residual (3-seed ensemble)",
+    "outcome": "SUCCESS"
+   }
+  ]
+ },
+ {
+  "file": "C3_physics_shift_ep1.mp4",
+  "config": "C3_physics_shift",
+  "seed": 1000001,
+  "panels": [
+   {
+    "stage": "Stage A: Dex3 source policy",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage B: retargeting only (grasp frame)",
+    "outcome": "FAILED (stuck in reach)"
+   },
+   {
+    "stage": "Stage C: + PPO residual (3-seed ensemble)",
+    "outcome": "SUCCESS"
+   }
+  ]
+ },
+ {
+  "file": "C3_physics_shift_ep2.mp4",
+  "config": "C3_physics_shift",
+  "seed": 1000002,
+  "panels": [
+   {
+    "stage": "Stage A: Dex3 source policy",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage B: retargeting only (grasp frame)",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage C: + PPO residual (3-seed ensemble)",
+    "outcome": "SUCCESS"
+   }
+  ]
+ },
+ {
+  "file": "C3_physics_shift_ep3.mp4",
+  "config": "C3_physics_shift",
+  "seed": 1000003,
+  "panels": [
+   {
+    "stage": "Stage A: Dex3 source policy",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage B: retargeting only (grasp frame)",
+    "outcome": "DROPPED (both_hold)"
+   },
+   {
+    "stage": "Stage C: + PPO residual (3-seed ensemble)",
+    "outcome": "SUCCESS"
+   }
+  ]
+ },
+ {
+  "file": "C4_heldout_object_ep0.mp4",
+  "config": "C4_heldout_object",
+  "seed": 1000000,
+  "panels": [
+   {
+    "stage": "Stage A: Dex3 source policy",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage B: retargeting only (grasp frame)",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage C: + PPO residual (3-seed ensemble)",
+    "outcome": "SUCCESS"
+   }
+  ]
+ },
+ {
+  "file": "C4_heldout_object_ep1.mp4",
+  "config": "C4_heldout_object",
+  "seed": 1000001,
+  "panels": [
+   {
+    "stage": "Stage A: Dex3 source policy",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage B: retargeting only (grasp frame)",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage C: + PPO residual (3-seed ensemble)",
+    "outcome": "SUCCESS"
+   }
+  ]
+ },
+ {
+  "file": "C4_heldout_object_ep2.mp4",
+  "config": "C4_heldout_object",
+  "seed": 1000002,
+  "panels": [
+   {
+    "stage": "Stage A: Dex3 source policy",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage B: retargeting only (grasp frame)",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage C: + PPO residual (3-seed ensemble)",
+    "outcome": "SUCCESS"
+   }
+  ]
+ },
+ {
+  "file": "C4_heldout_object_ep3.mp4",
+  "config": "C4_heldout_object",
+  "seed": 1000003,
+  "panels": [
+   {
+    "stage": "Stage A: Dex3 source policy",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage B: retargeting only (grasp frame)",
+    "outcome": "FAILED (stuck in place)"
+   },
+   {
+    "stage": "Stage C: + PPO residual (3-seed ensemble)",
+    "outcome": "SUCCESS"
+   }
+  ]
+ },
+ {
+  "file": "C5_heldout_pose_ep0.mp4",
+  "config": "C5_heldout_pose",
+  "seed": 1000000,
+  "panels": [
+   {
+    "stage": "Stage A: Dex3 source policy",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage B: retargeting only (grasp frame)",
+    "outcome": "DROPPED (lift)"
+   },
+   {
+    "stage": "Stage C: + PPO residual (3-seed ensemble)",
+    "outcome": "FAILED (stuck in place)"
+   }
+  ]
+ },
+ {
+  "file": "C5_heldout_pose_ep1.mp4",
+  "config": "C5_heldout_pose",
+  "seed": 1000001,
+  "panels": [
+   {
+    "stage": "Stage A: Dex3 source policy",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage B: retargeting only (grasp frame)",
+    "outcome": "FAILED (stuck in reach)"
+   },
+   {
+    "stage": "Stage C: + PPO residual (3-seed ensemble)",
+    "outcome": "SUCCESS"
+   }
+  ]
+ },
+ {
+  "file": "C5_heldout_pose_ep2.mp4",
+  "config": "C5_heldout_pose",
+  "seed": 1000002,
+  "panels": [
+   {
+    "stage": "Stage A: Dex3 source policy",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage B: retargeting only (grasp frame)",
+    "outcome": "FAILED (stuck in grasp_R)"
+   },
+   {
+    "stage": "Stage C: + PPO residual (3-seed ensemble)",
+    "outcome": "SUCCESS"
+   }
+  ]
+ },
+ {
+  "file": "C5_heldout_pose_ep3.mp4",
+  "config": "C5_heldout_pose",
+  "seed": 1000003,
+  "panels": [
+   {
+    "stage": "Stage A: Dex3 source policy",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage B: retargeting only (grasp frame)",
+    "outcome": "DROPPED (lift)"
+   },
+   {
+    "stage": "Stage C: + PPO residual (3-seed ensemble)",
+    "outcome": "SUCCESS"
+   }
+  ]
+ }
+]

@@ -1,6 +1,8 @@
-# Model card: `revo2_gf_ppo_distilled` (deployed Stage C)
+# Model card: `revo2_gf_ppo_distilled` (side experiment, not the released Stage C)
 
-The only trained module in Stage C. A single residual policy that corrects the retargeted actions of the
+> **Not the deployed system.** The released Stage C checkpoint is the single PPO run `checkpoints/revo2_gf_ppo_s0` ([model card](../revo2_gf_ppo_s0/MODEL_CARD.md)); the method is reported over 3 seeds. This checkpoint is kept as a variance-reduction experiment: the 3 seeds' averaged correction distilled into one network (DEVIATIONS L25–L26).
+
+A single residual policy that corrects the retargeted actions of the
 **frozen** Dex3 source policy so that they work on BrainCo Revo2 Touch hands. It is used together with
 `checkpoints/dex3_source_v3.pt` and the grasp-frame retargeting layer, never on its own: with the source
 action removed it scores 0% (`results/eval/ablation_stageC_s0_zero_source.json`).

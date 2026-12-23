@@ -15,6 +15,10 @@ This is the engineering record of the problems that changed the results, in the 
 | 9 | PPO fine-tuning learned to drop the object on purpose | fine-tuning (C) | removed the reward hack; PPO still 0% (method replaced) |
 | 10 | Teacher-trained residuals did not really preserve the source | fine-tuning (C) | measured (palm corrections 1.07–1.25× the commands); replaced |
 | 11 | **Residual RL works once Stage B works** | fine-tuning (C) | **Stage C 100 / 95.8 / 100 / 100 / 72.9% (3 seeds), no teacher** |
+| 12 | Final Stage C: one PPO run, seed 0 released | fine-tuning (C) | 97.1% on C1–C5 (seed 0); method 93.7% over 3 seeds |
+| 13–14 | Side experiment: seed ensemble and distillation | fine-tuning (C) | C5 72.9 → 96.7–98.0%, but thin rod 100 → 29–39%; not deployed (§16) |
+| 15 | Extended held-out set: 3 objects, 4 poses | evaluation | Stage C 78.1% vs source 85.6%; weak at the near pose |
+| 16 | Back to a single PPO run | fine-tuning (C) | simpler, reproducible pipeline; seed spread reported |
 
 ---
 
@@ -159,9 +163,9 @@ PPO residual on the grasp-frame base. 3 seeds at the pre-registered 10 M env ste
   - Behaviour level, at 10 M steps: the correction is 40–56% of the executed action magnitude (palm 0.87–1.11×, fingers 0.27–0.41×). That is as large as or larger than the teacher-trained residuals; much of it is the removed waiting time.
   - The 2 M-step snapshot of seed 0 was much gentler (0.18 overall) at 91.5% success. Training length and the size penalty set this trade-off. A run with a 6× larger penalty (0.03, 1 seed, 10 M steps) lowers the correction share to 0.30 (fingers 0.20, palm 0.96) and scores 100 / 99.3 / 100 / 100% on C1–C4, but **5.3% on C5** (grasp 17%). A smaller correction keeps more of the source behaviour inside the training distribution and loses the held-out pose. So the default penalty stays (pre-registered; not re-selected on test results). Evaluation: `results/eval/stageC_ppo_rc03_s0.json`, `results/preservation_stageC_ppo_rc03_s0.json`.
 - **What is updated (assignment 1.5).** One new module: a residual policy (SB3 PPO; 2×256 MLP actor and critic; input = source observation, source action and the Revo2 hand state, normalised). Its output is bounded and added to the retargeted source action. Frozen: the Dex3 source network, the retargeting layer (including the grasp frame), the IK, and the controllers.
-- **Exported checkpoint:** superseded by §13. The deployed Stage C is the 3-seed ensemble; `checkpoints/revo2_gf_ppo_s0/` remains the single-seed reference.
+- **Exported checkpoint:** `checkpoints/revo2_gf_ppo_s0/` (`ppo.zip`, `vecnorm.pkl`, `meta.json`; [model card](../checkpoints/revo2_gf_ppo_s0/MODEL_CARD.md)). Seed 0 was chosen because it was the first run, not by score. After a detour through an ensemble and distillation (§13–14), this is again the released Stage C (§16).
 
-## 13. Deployed Stage C: 3-seed ensemble, chosen on a separate validation set
+## 13. Side experiment (not deployed): 3-seed ensemble, chosen on a separate validation set
 
 **Problem.** The held-out pose (C5) depended on the training seed (89 / 71 / 59%). A reviewer watching a C5 video of one seed could see a failure that another seed does not make.
 
@@ -174,7 +178,7 @@ PPO residual on the grasp-frame base. 3 seeds at the pre-registered 10 M env ste
 | | V1 | V2 | C1 | C2 | C3 | C4 | C5 | test mean |
 |---|---|---|---|---|---|---|---|---|
 | single seeds | 75 / 79 / 70 | 100 / 97 / 100 | 100 | 95.8 | 100 | 100 | 72.9 | 93.7 |
-| **ensemble (deployed)** | **100** | **100** | **100** | **99.3** | **100** | **100** | **96.7** | **99.2** |
+| **ensemble** | **100** | **100** | **100** | **99.3** | **100** | **100** | **96.7** | **99.2** |
 
 - Safety improves as well: excess-force episodes drop from 8.0% to 0.7% (Stage A 0.4%), drops from 4.8% to 0.1%, and hand–table contact is 2.1%.
 - Preservation share is 0.39 (palm 0.88, hand 0.27).
@@ -193,7 +197,7 @@ PPO residual on the grasp-frame base. 3 seeds at the pre-registered 10 M env ste
 - *Latency:* both Stage A and Stage C degrade at 40 ms (9% and 68% for the ensemble; 78% for the distilled single model, §14). The fragility comes from the source, so the sim-to-real plan includes latency randomisation.
 - *Perception:* 5 mm per-step noise has little effect (99%), and a 1 cm constant bias costs 5 points (94%; Stage A 74%).
 
-## 14. One deployed network: the ensemble distilled into a single model
+## 14. Side experiment (not deployed): the ensemble distilled into a single model
 
 **Why.** An ensemble of three policies is harder to deploy, explain and audit than one network, and its inference takes 3.6 ms instead of 2.5 ms.
 
@@ -209,7 +213,7 @@ PPO residual on the grasp-frame base. 3 seeds at the pre-registered 10 M env ste
 | | C1 | C2 | C3 | C4 | C5 | mean | excess-force episodes | drops | preservation share | inference |
 |---|---|---|---|---|---|---|---|---|---|---|
 | ensemble (3 networks) | 100 | 99.3 | 100 | 100 | 96.7 | 99.2 | 0.7% | 0.1% | 0.39 | 3.6 ms |
-| **distilled (1 network, deployed)** | **100** | **98.7** | **100** | **100** | **98.0** | **99.3** | **0.5%** | **0.1%** | **0.40** | **2.5 ms** |
+| **distilled (1 network)** | **100** | **98.7** | **100** | **100** | **98.0** | **99.3** | **0.5%** | **0.1%** | **0.40** | **2.5 ms** |
 
 Stress tests: +40 ms latency 78% (ensemble 68%), 1 cm perception bias 95%. The sweep matches the ensemble within a few points (`results/ROBUSTNESS.md`).
 
@@ -223,7 +227,7 @@ Stress tests: +40 ms latency 78% (ensemble 68%), 1 cm perception bias 95%. The s
 |---|---|---|---|---|---|---|---|---|
 | A: Dex3 source | 100 | 92.7 | 100 | 76.7 | 54.0 | 92.0 | 84.0 | 85.6 |
 | B: retarget only | 44.0 | 1.3 | 0.0 | 10.7 | 28.0 | 28.7 | 12.0 | 17.8 |
-| **C: distilled (deployed)** | **100** | **38.7** | **100** | **47.3** | **93.3** | **100** | **88.7** | **81.1** |
+| C: distilled (side experiment) | **100** | **38.7** | **100** | **47.3** | **93.3** | **100** | **88.7** | **81.1** |
 | C: single seeds 0 / 1 / 2 | 100 / 100 / 95 | 100 / 67 / 41 | 100 | 59 / 37 / 31 | 75 / 70 / 60 | 93 / 97 / 98 | 82 / 59 / 77 | 86.9 / 75.7 / 71.6 |
 | PPO from scratch | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Revo2 scripted teacher | 100 | 81.3 | 100 | 47.3 | 69.3 | 86.0 | 87.3 | 81.6 |
@@ -238,6 +242,19 @@ Stress tests: +40 ms latency 78% (ensemble 68%), 1 cm perception bias 95%. The s
   - *Thin rod (39 vs 93%).* Failures are drops during the two-hand hold (60 of 92). **Seed 0 alone scores 100%**, but the three seeds close their fingers on a thin rod differently, and averaging their corrections produces a weaker grip than any one of them. The distilled model inherits this from its teacher. This is a real cost of averaging, and validation could not see it because it has no held-out object.
 - **No tuning on these numbers.** Fixing the thin rod honestly would need a validation object and then a new, untouched test object, so it is listed as future work.
 
+## 16. Back to a single PPO run (released Stage C)
+
+- **Why.** The brief asks for simplicity and reproducibility, and for an exact statement of what is updated. The ensemble (§13) adds a combination step, and distillation (§14) adds a second training stage. Both serve one goal: lowering seed variance on a held-out configuration.
+- **What the side experiment showed.**
+  - Averaging helps where the seeds make *uncorrelated* mistakes: C5 72.9 → 96.7–98.0%, and excess-force episodes 8.0 → 0.5–0.7%.
+  - It hurts where they use *incompatible* strategies. On the thin rod, seed 0 scores 100% but seeds 1 and 2 only 67% and 41%, and the averaged grip holds 29–39%.
+  - A behavioural comparison on about 15 k states shows the seeds do not share one correction. Each seed's correction differs from the distilled model by 0.12–0.14 per step (the correction itself averages 0.14; R² ≈ 0). The distilled model matches the average (R² 0.99), not any one seed.
+- **Decision (DEVIATIONS L26).**
+  - Stage C is one PPO residual run (`make train-C`). The method is reported over three seeds pooled, so the spread is visible: C1–C5 93.7%, extended set 78.1%.
+  - The released checkpoint is seed 0 (97.1%, 86.9%), named the export as the first run before any test result.
+  - Validation does not separate the seeds (87.5 / 88.0 / 85.0%). Seed 0 also happens to score best on the test sets, which is why the pooled numbers are the headline.
+- **Exactly what is updated.** One new residual actor: `policy_net.0` 185→256, `policy_net.2` 256→256, `action_net` 256→24, 119,576 parameters. Its critic (113,665 parameters) is used only in training. All 612,378 source parameters, the retargeting maps and every controller module are unchanged.
+
 ---
 
 ## Videos
@@ -248,6 +265,8 @@ Stress tests: +40 ms latency 78% (ensemble 68%), 1 cm perception bias 95%. The s
 2. Stage B *before* fix 8: joint-state map;
 3. Stage B *after* fix 8: grasp-frame retargeting.
 
-`results/videos/stages/`: Stage A, Stage B and Stage C side by side.
+`results/videos/stages/`: Stage A, Stage B and Stage C (seed 0, released) side by side, 3 episodes for each of C1–C12.
+
+`results/videos/stages_ensemble/` (C1–C5, 4 episodes each) and `results/videos/stages_distilled/` (C1–C12, 3 each): the same layout with the side-experiment models as Stage C.
 
 Episodes are the first evaluation seeds of each configuration (`1000000`, `1000001`), not picked by outcome. The overlay gives the stage, robot, configuration, seed, object, time and task phase, and a banner gives the outcome. `index.json` lists every file and its outcomes. Rendered with `scripts/render_videos.py`.

@@ -18,10 +18,13 @@ STAGES = [  # (label, files)
     ("A: Dex3 source", ["stageA.json"]),
     ("B before: Revo2 retarget (joint-state map)", ["stageB_chain_contact.json"]),
     ("B: Revo2 retarget only (grasp frame)", ["stageB_grasp_frame.json"]),
-    ("C: Revo2 retarget + PPO residual, single distilled model (final)", ["stageC_ppo_distilled.json"]),
+    ("C: Revo2 retarget + PPO residual (3 training seeds pooled)", [f"stageC_ppo_s{i}.json" for i in range(3)]),
 ]
-REFS = [("C, 3-seed ensemble (distillation teacher; validation-selected, L22)", ["stageC_ppo_ens.json"]),
-        ("C, single PPO residuals (3 seeds pooled; ensemble members)", [f"stageC_ppo_s{i}.json" for i in range(3)]),
+REFS = [("C, released checkpoint: seed 0", ["stageC_ppo_s0.json"]),
+        ("C, seed 1", ["stageC_ppo_s1.json"]),
+        ("C, seed 2", ["stageC_ppo_s2.json"]),
+        ("Side experiment (not deployed): 3-seed ensemble", ["stageC_ppo_ens.json"]),
+        ("Side experiment (not deployed): ensemble distilled into one network", ["stageC_ppo_distilled.json"]),
         ("C ablation: residual without the source action (seed 0)", ["ablation_stageC_s0_zero_source.json"]),
         ("Baseline: PPO from scratch, no source (same budget)", ["baseline_scratch_ppo_s0.json"]),
         ("Revo2 scripted teacher (reference, not a policy stage)", ["expert_revo2.json"])]
@@ -83,19 +86,20 @@ XCFGS = ["C6_heldout_ellipsoid", "C7_heldout_thin_rod", "C8_heldout_tall_plank",
          "C10_heldout_pose_far", "C11_heldout_pose_outer", "C12_heldout_pose_inner"]
 XSHORT = ["C6 ellipsoid", "C7 thin rod", "C8 tall plank", "C9 near", "C10 far", "C11 outer", "C12 inner"]
 XROWS = [("A: Dex3 source", "stageA"), ("B: retarget only (grasp frame)", "stageB_grasp_frame"),
-         ("**C: single distilled model (final)**", "stageC_ppo_distilled"), ("C, 3-seed ensemble", "stageC_ppo_ens"),
-         ("C, seed 0", "stageC_ppo_s0"), ("C, seed 1", "stageC_ppo_s1"), ("C, seed 2", "stageC_ppo_s2"),
+         ("**C: PPO residual, 3 seeds pooled**", ["stageC_ppo_s0", "stageC_ppo_s1", "stageC_ppo_s2"]),
+         ("C, released checkpoint: seed 0", "stageC_ppo_s0"), ("C, seed 1", "stageC_ppo_s1"), ("C, seed 2", "stageC_ppo_s2"),
+         ("Side experiment: 3-seed ensemble", "stageC_ppo_ens"), ("Side experiment: ensemble distilled into one network", "stageC_ppo_distilled"),
          ("Baseline: PPO from scratch", "baseline_scratch_ppo_s0"), ("Revo2 scripted teacher (reference)", "expert_revo2")]
 
 
 def xload(f):
-    p = X / f"{f}.json"
-    if not p.exists():
+    fs = f if isinstance(f, list) else [f]
+    if not all((X / f"{g}.json").exists() for g in fs):
         return None
-    d = json.loads(p.read_text())["configs"]
+    ds = [json.loads((X / f"{g}.json").read_text())["configs"] for g in fs]
     out = {}
     for c in XCFGS:
-        e = d[c]["episodes"]; k = sum(x["success"] for x in e); lo, hi = wilson(k, len(e))
+        e = [x for d in ds for x in d[c]["episodes"]]; k = sum(x["success"] for x in e); lo, hi = wilson(k, len(e))
         out[c] = (100 * k / len(e), 100 * lo, 100 * hi)
     return out
 
@@ -103,25 +107,25 @@ def xload(f):
 def extended_section():
     md = ["", "## M1 on the extended held-out set (`configs/heldout_extended.yaml`, DEVIATIONS L24)", "",
           "Seven more test configurations, defined by fixed rules before any policy was scored on them: three new objects outside "
-          "the training family (C6–C8) and the object 3 cm beyond each face of the training box (C9–C12). 150 episodes per cell.", "",
+          "the training family (C6–C8) and the object 3 cm beyond each face of the training box (C9–C12). 150 episodes per cell (450 for the pooled row).", "",
           "| Stage | " + " | ".join(XSHORT) + " | mean |", "|---|" + "---|" * (len(XCFGS) + 1)]
     data = {}
     for label, f in XROWS:
         r = xload(f)
         if r is None:
             continue
-        data[f] = (label, r)
+        data[f if isinstance(f, str) else "stageC_pooled"] = (label, r)
         md.append(f"| {label} | " + " | ".join(f"{r[c][0]:.1f} [{r[c][1]:.0f}–{r[c][2]:.0f}]" for c in XCFGS)
                   + f" | {np.mean([r[c][0] for c in XCFGS]):.1f} |")
     P = ROOT / "results" / "plots"
     fig, ax = plt.subplots(figsize=(10, 4)); style(ax)
     show = [("stageA", "A: Dex3 source"), ("stageB_grasp_frame", "B: retarget only (grasp frame)"),
-            ("stageC_ppo_distilled", "C: + PPO residual, single distilled model (final)"), ("expert_revo2", "Revo2 scripted teacher (reference)")]
+            ("stageC_pooled", "C: + PPO residual (3 training seeds pooled)"), ("expert_revo2", "Revo2 scripted teacher (reference)")]
     w = 0.2; x = np.arange(len(XCFGS))
     for i, (f, name) in enumerate(show):
         r = data[f][1]
         v = np.array([r[c][0] for c in XCFGS]); lo = v - np.array([r[c][1] for c in XCFGS]); hi = np.array([r[c][2] for c in XCFGS]) - v
-        ax.bar(x + (i - 1.5) * w, v, w * 0.9, color={"stageA": COL[0], "stageB_grasp_frame": COL[2], "stageC_ppo_distilled": COL[3]}.get(f, "#9a9a9a"), label=name, yerr=[lo, hi],
+        ax.bar(x + (i - 1.5) * w, v, w * 0.9, color={"stageA": COL[0], "stageB_grasp_frame": COL[2], "stageC_pooled": COL[3]}.get(f, "#9a9a9a"), label=name, yerr=[lo, hi],
                ecolor=INK2, capsize=2, error_kw=dict(lw=0.8))
         for xi, vi in zip(x + (i - 1.5) * w, v):
             if vi < 0.5:
@@ -151,8 +155,9 @@ def main():
     md = ["# Results (Day 5): all required metrics", "",
           "Generated by `scripts/make_results.py` from `results/eval/*.json`. 50 trials × 3 evaluation seeds per configuration "
           "(150 episodes per cell; the pooled single-seed Stage C row has 450 per cell). Evaluation seeds are fixed and shared across stages. "
-          "Brackets are 95% Wilson intervals. The deployed Stage C is ONE network: the 3-seed ensemble distilled into a single "
-          "residual policy (`checkpoints/revo2_gf_ppo_distilled`, DEVIATIONS L25), chosen on the validation set, not on these numbers.", "",
+          "Brackets are 95% Wilson intervals. Stage C is ONE PPO residual run; its row pools 3 independent training seeds (450 episodes per cell) "
+          "to show the method's result and its seed spread. The released checkpoint is seed 0 (`checkpoints/revo2_gf_ppo_s0`), named the export "
+          "before any test result as the first run (DEVIATIONS L26). The ensemble and distillation rows are a variance-reduction side experiment, not the deployed system.", "",
           "## M1: task success by configuration (%)", "",
           "| Stage | " + " | ".join(SHORT) + " | mean |", "|---|" + "---|" * 6]
     for r in rows + refs:
