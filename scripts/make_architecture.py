@@ -1,7 +1,9 @@
-"""Architecture diagram for the report: report/architecture.png (Stages A, B and C on one page).
+"""System architecture diagram for the report: report/architecture.png.
 
-Colour = what happens to the component during transfer: grey frozen / retained, white signals, green retargeted
-(fixed maps, no learning), amber trained (Stage C only), blue replaced embodiment.
+One figure shows all three stages. The inner loop is the 50 Hz control loop (observation -> retargeting ->
+policy -> retargeting -> controllers -> simulator -> next observation); the dashed outer frame is the evaluation
+loop that resets the simulator for every test episode and records the metrics. Colour says what happens to each
+component during transfer. Sized to be read at the width of an A4 page.
 """
 import pathlib
 import matplotlib; matplotlib.use("Agg")
@@ -9,93 +11,103 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-INK, INK2 = "#191919", "#555555"
-FROZEN, RETARGET, TRAINED, EMBOD, DATA = "#e6e6e6", "#c9eee2", "#fde3a7", "#d3e5fa", "#ffffff"
-EDGE = {FROZEN: "#8a8a8a", RETARGET: "#00a07c", TRAINED: "#d68f00", EMBOD: "#257de0", DATA: "#b0b0b0"}
+INK, INK2 = "#191919", "#4a4a4a"
+FROZEN, RETARGET, TRAINED, SIM, SIGNAL, EVAL = "#e6e6e6", "#c9eee2", "#fde3a7", "#d3e5fa", "#ffffff", "#f3eefc"
+EDGE = {FROZEN: "#7a7a7a", RETARGET: "#00a07c", TRAINED: "#d68f00", SIM: "#257de0", SIGNAL: "#9a9a9a",
+        EVAL: "#7a5bc4"}
+TITLE, BODY, LABEL = 9.8, 8.4, 8.2
 
 
-def box(ax, x, y, w, h, title, body="", fc=FROZEN, bold=False):
-    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.02,rounding_size=0.12",
-                                fc=fc, ec=EDGE[fc], lw=1.7 if bold else 1.0))
-    ax.text(x + w / 2, y + h - 0.22, title, ha="center", va="top", fontsize=8.6, color=INK, weight="bold")
+def box(ax, x, y, w, h, title, body="", fc=FROZEN, lw=1.1, tag=None):
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.02,rounding_size=0.15",
+                                fc=fc, ec=EDGE[fc], lw=lw))
+    ax.text(x + w / 2, y + h - 0.28, title, ha="center", va="top", fontsize=TITLE, color=INK, weight="bold")
     if body:
-        ax.text(x + w / 2, y + h - 0.62, body, ha="center", va="top", fontsize=7.1, color=INK2, linespacing=1.4)
-    return (x, y, w, h)
+        ax.text(x + w / 2, y + h - 0.85, body, ha="center", va="top", fontsize=BODY, color=INK2, linespacing=1.3)
+    if tag:
+        ax.text(x + w - 0.15, y + 0.12, tag, ha="right", va="bottom", fontsize=7.8, color=EDGE[fc], style="italic")
 
 
-def arrow(ax, p, q, label="", dy=0.1, color=INK2, style="-|>", ls="-", va="bottom"):
-    ax.add_patch(FancyArrowPatch(p, q, arrowstyle=style, mutation_scale=11, color=color, lw=1.1, linestyle=ls,
-                                 shrinkA=0, shrinkB=1))
+def path(ax, pts, color=INK2, ls="-", label=None, lpos=None, lha="center", lva="bottom"):
+    for p, q in zip(pts[:-2], pts[1:-1]):
+        ax.plot([p[0], q[0]], [p[1], q[1]], color=color, lw=1.3, ls=ls, solid_capstyle="round")
+    ax.add_patch(FancyArrowPatch(pts[-2], pts[-1], arrowstyle="-|>", mutation_scale=12,
+                                 color=color, lw=1.3, linestyle=ls, shrinkA=0, shrinkB=1))
     if label:
-        ax.text((p[0] + q[0]) / 2, (p[1] + q[1]) / 2 + dy, label, ha="center", va=va, fontsize=7.2, color=INK2)
-
-
-def right(b): return (b[0] + b[2], b[1] + b[3] / 2)
-def left(b): return (b[0], b[1] + b[3] / 2)
-def top(b): return (b[0] + b[2] / 2, b[1] + b[3])
-def bottom(b): return (b[0] + b[2] / 2, b[1])
+        ax.text(*lpos, label, ha=lha, va=lva, fontsize=LABEL, color=color)
 
 
 def main():
-    fig, ax = plt.subplots(figsize=(15, 8.6))
-    ax.set_xlim(0, 30); ax.set_ylim(0, 17.2); ax.axis("off")
-    ax.text(0.2, 16.9, "Dex3-1 → BrainCo Revo2 transfer on a fixed-base Unitree G1_29DoF (MuJoCo, 50 Hz policy / 500 Hz physics)",
-            fontsize=12, color=INK, weight="bold", va="top")
+    fig, ax = plt.subplots(figsize=(12, 7.3))
+    ax.set_xlim(0, 26.5); ax.set_ylim(-1.0, 16.0); ax.axis("off")
 
-    # ---------------- Stage A ----------------
-    ax.text(0.2, 15.7, "Stage A: source policy on its own embodiment", fontsize=10, color=INK, weight="bold")
-    a_obs = box(ax, 0.3, 12.7, 5.2, 2.5, "Dex3 observation (137-D)", "palm poses, Dex3 hand q (7/hand),\nfingertips, touch, object pose + size,\ntarget, phase", fc=DATA)
-    a_pol = box(ax, 7.1, 12.7, 5.4, 2.5, "π_src: Dex3 source policy", "MLP 3×512, LayerNorm + SiLU\nBC + DAgger from a scripted expert\ndex3_source_v3.pt", bold=True)
-    a_act = box(ax, 14.1, 12.7, 5.6, 2.5, "Dex3 action (26-D)", "per side: Δpalm position (3),\nΔpalm rotation (3), hand targets (7)", fc=DATA)
-    a_rob = box(ax, 23.0, 12.7, 6.5, 2.5, "G1 arms + Dex3-1 hands", "IK → arm PD (500 Hz)\nhand PD, 7 joints per hand\nMuJoCo handover scene", fc=EMBOD)
-    arrow(ax, right(a_obs), left(a_pol)); arrow(ax, right(a_pol), left(a_act)); arrow(ax, right(a_act), left(a_rob))
-    arrow(ax, (26.25, 12.7), (26.25, 12.2), style="-", ls=(0, (3, 2)))
-    arrow(ax, (26.25, 12.2), (2.9, 12.2), style="-", ls=(0, (3, 2)))
-    arrow(ax, (2.9, 12.2), (2.9, 12.7), ls=(0, (3, 2)))
+    # stage key
+    ax.text(0.15, 15.9, "Stage A: Dex3 hands, no retargeting  ·  Stage B: Revo2 hands + retargeting  ·  "
+            "Stage C: Stage B + residual  ·  italic tags: stages that use a box", fontsize=9.4, color=INK, va="top")
 
-    # ---------------- Stages B and C ----------------
-    ax.text(0.2, 11.2, "Stages B and C: the same frozen π_src drives the Revo2 hands through retargeting (B); Stage C adds one trained residual",
-            fontsize=10, color=INK, weight="bold")
-    b_obs = box(ax, 0.3, 7.0, 5.2, 3.5, "Revo2 observation (151-D)", "palm poses, Revo2 hand q (6/hand),\nfingertips, touch (5/hand),\nobject pose + size, target, phase", fc=DATA)
-    b_inv = box(ax, 0.3, 2.2, 5.2, 3.8, "Inverse retarget (obs)", "Revo2 hand q → Dex3 hand q\n(contact-aware chain map)\nobject pose re-expressed in\nthe Dex3 grasp frame\n→ Dex3-frame obs (137-D)", fc=RETARGET)
-    b_pol = box(ax, 7.1, 2.2, 5.4, 3.8, "π_src (FROZEN)", "same network and weights\nas Stage A\nall 612,378 parameters frozen\nno adapter, no new head", bold=True)
-    b_fwd = box(ax, 14.1, 2.2, 5.6, 3.8, "Forward retarget (action)", "palm targets via the grasp frame\n(calibrated from Dex3 rollouts)\nDex3 7 → Revo2 6 finger joints\n(chain map)\n→ base action a_base (24-D)", fc=RETARGET)
-    ax.add_patch(plt.Circle((21.35, 4.1), 0.5, fc="white", ec=INK2, lw=1.1))
-    ax.text(21.35, 4.1, "+", ha="center", va="center", fontsize=14, color=INK)
-    b_rob = box(ax, 23.0, 2.2, 6.5, 3.8, "G1 arms + Revo2 Touch hands", "same G1 body, IK and arm PD\nRevo2 PD, 6 actuators per hand\nofficial Unitree URDF → MJCF", fc=EMBOD)
-    res = box(ax, 14.1, 7.0, 8.2, 3.5, "Residual policy r (TRAINED, Stage C only)", "actor MLP 185→256→256→24 (119.6 k params), SiLU\ninput: Dex3-frame obs + a_src + Revo2 hand q and touch\noutput ×0.3 (palm) / ×0.5 (fingers), zero-initialised\none PPO run, 10 M steps (critic used in training only)\ncheckpoints/revo2_gf_ppo_s0", fc=TRAINED, bold=True)
+    # evaluation loop frame
+    ax.add_patch(FancyBboxPatch((0.15, 0.2), 26.2, 14.55, boxstyle="round,pad=0.02,rounding_size=0.25",
+                                fc="none", ec=EDGE[EVAL], lw=1.3, ls=(0, (5, 3))))
+    ax.text(0.5, 14.45, "Evaluation loop: for every stage, configuration and seed, reset the scene, run one episode, "
+            "log the metrics", fontsize=9.4, color=EDGE[EVAL], weight="bold", va="top")
 
-    arrow(ax, bottom(b_obs), top(b_inv))
-    arrow(ax, right(b_inv), left(b_pol), "o_src")
-    arrow(ax, right(b_pol), left(b_fwd), "a_src")
-    arrow(ax, right(b_fwd), (20.85, 4.1), "a_base")
-    arrow(ax, (21.85, 4.1), left(b_rob))
-    ax.text(21.35, 3.45, "a = clip(a_base + s·r)", ha="center", va="top", fontsize=7.2, color=INK2)
-    arrow(ax, (21.35, 7.0), (21.35, 4.6))
-    ax.text(21.55, 5.8, "r", ha="left", va="center", fontsize=8, color=INK2)
-    # residual inputs
-    arrow(ax, (5.5, 9.6), (14.1, 9.6), "Revo2 hand q, touch", color=EDGE[TRAINED])
-    arrow(ax, (5.5, 5.0), (6.3, 5.0), color=EDGE[TRAINED], style="-")
-    arrow(ax, (6.3, 5.0), (6.3, 8.3), color=EDGE[TRAINED], style="-")
-    arrow(ax, (6.3, 8.3), (14.1, 8.3), "o_src", color=EDGE[TRAINED])
-    arrow(ax, (13.8, 4.1), (13.8, 7.5), color=EDGE[TRAINED], style="-")
-    arrow(ax, (13.8, 7.5), (14.1, 7.5), color=EDGE[TRAINED])
-    ax.text(13.6, 7.6, "a_src", ha="right", va="bottom", fontsize=7.2, color=INK2)
-    arrow(ax, (26.25, 2.2), (26.25, 1.5), style="-", ls=(0, (3, 2)))
-    arrow(ax, (26.25, 1.5), (2.9, 1.5), style="-", ls=(0, (3, 2)))
-    arrow(ax, (2.9, 1.5), (2.9, 2.2), ls=(0, (3, 2)))
-    ax.text(14.5, 1.1, "closed loop at 50 Hz", ha="center", fontsize=7.6, color=INK2)
+    # forward path of the 50 Hz control loop
+    y, h = 7.3, 3.3
+    my = y + h / 2
+    box(ax, 0.5, y, 3.9, h, "Observation", "palm poses,\nhand joints, touch,\nobject pose, phase", SIGNAL)
+    box(ax, 5.35, y, 4.3, h, "Retarget obs", "Revo2 → Dex3 view:\nhand posture, palm\nin the grasp frame", RETARGET, tag="B, C")
+    box(ax, 10.6, y, 3.9, h, "Dex3 policy", "π_src, handover MLP\n612 k parameters\nfrozen", FROZEN, lw=2.0, tag="A, B, C")
+    box(ax, 15.45, y, 4.3, h, "Retarget action", "Dex3 → Revo2:\npalm via grasp frame,\n7 → 6 finger targets", RETARGET, tag="B, C")
+    ax.add_patch(plt.Circle((20.65, my), 0.42, fc="white", ec=INK2, lw=1.3))
+    ax.text(20.65, my, "+", ha="center", va="center", fontsize=15, color=INK)
+    box(ax, 21.55, y, 4.45, h, "Controllers", "arm IK → joint PD\nhand joint PD\n500 Hz, not learned", FROZEN, tag="A, B, C")
+    path(ax, [(4.4, my), (5.35, my)], label="o", lpos=(4.88, my + 0.12))
+    path(ax, [(9.65, my), (10.6, my)], label="o_src", lpos=(10.13, my + 0.2))
+    path(ax, [(14.5, my), (15.45, my)], label="a_src", lpos=(14.98, my - 0.15), lva="top")
+    path(ax, [(19.75, my), (20.23, my)])
+    path(ax, [(21.07, my), (21.55, my)])
+    ax.text(20.65, my - 0.6, "targets", ha="center", va="top", fontsize=7.8, color=INK2)
+
+    # residual (Stage C) and its training
+    box(ax, 10.6, 10.95, 9.15, 2.85, "Residual policy (Stage C only)",
+        "the only trained module\nMLP 185→256→256→24, 120 k parameters\nbounded output, zero-initialised", TRAINED, lw=2.0)
+    path(ax, [(7.5, y + h), (7.5, 11.5), (10.6, 11.5)], color=EDGE[TRAINED], label="o_src, hand\njoints, touch",
+         lpos=(7.3, 11.2), lha="right", lva="center")
+    path(ax, [(14.98, my), (14.98, 10.95)], color=EDGE[TRAINED])
+    path(ax, [(19.75, 11.5), (20.65, 11.5), (20.65, my + 0.42)], color=EDGE[TRAINED])
+    box(ax, 21.55, 10.95, 4.45, 2.85, "PPO training", "Stage C only\nsimulation, 10 M steps", SIGNAL)
+    path(ax, [(21.55, 12.9), (19.75, 12.9)], color=EDGE[TRAINED], ls=(0, (3, 2)))
+    ax.text(20.65, 13.0, "updates", ha="center", va="bottom", fontsize=7.8, color=EDGE[TRAINED])
+
+    # simulator and the return path
+    box(ax, 5.35, 3.55, 14.4, 2.3, "MuJoCo: Unitree G1_29DoF, fixed base, 500 Hz physics",
+        "Dex3-1 hands (Stage A) or BrainCo Revo2 Touch hands (Stages B, C)\n"
+        "object, pose and physics set by the test configuration", SIM, lw=1.5)
+    path(ax, [(23.8, y), (23.8, 4.7), (19.75, 4.7)], label="torques", lpos=(23.95, 5.9), lha="left")
+    path(ax, [(5.35, 4.7), (2.45, 4.7), (2.45, y)], label="next\nobservation", lpos=(2.25, 5.95), lha="right",
+         lva="center")
+    ax.text(12.55, 6.45, "control loop: one action every 20 ms (50 Hz)", ha="center", fontsize=8.6, color=INK2,
+            style="italic")
+
+    # evaluation harness
+    box(ax, 0.5, 0.55, 6.5, 2.3, "Test configurations", "C1–C12, 3 seeds × 50 trials,\nthe same for every stage", EVAL)
+    box(ax, 19.0, 0.55, 7.0, 2.3, "Metrics M1–M6", "success, drops, contacts, force,\nerror, time → tables, plots", EVAL)
+    path(ax, [(7.0, 1.7), (8.5, 1.7), (8.5, 3.55)], color=EDGE[EVAL], label="reset", lpos=(8.7, 2.5), lha="left")
+    path(ax, [(17.5, 3.55), (17.5, 1.7), (19.0, 1.7)], color=EDGE[EVAL], label="episode log", lpos=(17.3, 2.5),
+         lha="right")
 
     # legend
-    lx, ly = 0.3, 0.05
-    for i, (fc, name) in enumerate([(FROZEN, "frozen / retained"), (RETARGET, "retargeted (fixed maps)"),
-                                    (TRAINED, "trained (Stage C only)"), (EMBOD, "embodiment (hands replaced)"), (DATA, "signal")]):
-        x = lx + i * 6.1
-        ax.add_patch(FancyBboxPatch((x, ly), 0.6, 0.45, boxstyle="round,pad=0.02,rounding_size=0.08", fc=fc, ec=EDGE[fc]))
-        ax.text(x + 0.85, ly + 0.22, name, va="center", fontsize=8.5, color=INK)
+    items = [(FROZEN, "frozen / retained"), (RETARGET, "retargeting (fixed maps)"), (TRAINED, "trained"),
+             (SIM, "simulator (hands swapped)"), (EVAL, "evaluation"), (SIGNAL, "signal / training only")]
+    x = 0.2
+    for fc, name in items:
+        ax.add_patch(FancyBboxPatch((x, -0.8), 0.55, 0.42, boxstyle="round,pad=0.02,rounding_size=0.08",
+                                    fc=fc, ec=EDGE[fc]))
+        ax.text(x + 0.8, -0.59, name, va="center", fontsize=8.8, color=INK)
+        x += 1.6 + 0.18 * len(name)
+
     out = ROOT / "report" / "architecture.png"
-    out.parent.mkdir(exist_ok=True)
-    fig.savefig(out, dpi=160, bbox_inches="tight", facecolor="white"); plt.close(fig)
+    fig.savefig(out, dpi=180, bbox_inches="tight", facecolor="white"); plt.close(fig)
     print(out)
 
 

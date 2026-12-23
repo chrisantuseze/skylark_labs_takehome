@@ -1,214 +1,262 @@
-# Transferring a Dex3-1 bimanual handover policy to BrainCo Revo2 Touch hands on a Unitree G1_29DoF
+# Transferring a Dex3-1 bimanual handover policy to BrainCo Revo2 Touch hands
 
-Skylark Labs Robotics take-home, Assignment 1 (manipulation embodiment transfer). Simulation: MuJoCo,
-fixed-base G1_29DoF, 50 Hz policy and 500 Hz physics. All training ran on CPU, with 0 real or teleoperated samples.
+Skylark Labs take-home, Assignment 1. Unitree G1_29DoF (fixed base) in MuJoCo.
+Repository: <https://github.com/chrisantuseze/skylark_labs_takehome>
 
-![Architecture](architecture.png)
+## Summary
 
-## 1. Summary
+A Dex3-1 handover policy is moved to BrainCo Revo2 Touch hands without changing any of its weights. Stage B
+adds a fixed retargeting layer between the policy and the new hands. Stage C adds one small residual network,
+trained with PPO in simulation, that corrects the retargeted commands. No real or teleoperated data is used.
 
-A frozen Dex3 handover policy is moved to Revo2 hands in two steps:
+| Task success (%) | C1–C5 mean | held-out object (C4) | held-out pose (C5) | 7 more held-out configs (C6–C12) |
+|------------------------|---------|---------|---------|------------|
+| A: Dex3 source policy on Dex3 hands | 97.7 | 100 | 93.3 | 85.6 |
+| B: same policy on Revo2, retargeting only | 34.1 | 73.3 | 18.7 | 17.8 |
+| C: B + residual, 3 training seeds pooled | 93.7 | 100 | 72.9 | 78.1 |
+| C: released checkpoint (seed 0) | 97.1 | 100 | 89.3 | 86.9 |
 
-- **Stage B:** a fixed retargeting layer, with no learning.
-- **Stage C:** one small residual network, trained in a single PPO run, that corrects the retargeted commands.
+Retargeting alone fails because the policy's closed-loop cues (how the hand looks when a grasp is complete, how
+the object sits in the hand) do not transfer, not because fingertips are placed inaccurately (§4). The residual
+recovers the task, and it depends on the source: the same training without the source policy reaches 0% (§5).
+The main weakness is the held-out pose, where results vary with the training seed (59–89%).
 
-Task success, 150 episodes per cell (`results/RESULTS.md`). Stage C is reported over 3 independent training seeds (450 episodes per cell) so the seed spread is visible; the released checkpoint is seed 0.
+## 1. Task, source policy and evaluation
 
-| | C1 nominal | C2 pose shift | C3 physics shift | C4 held-out object | C5 held-out pose | mean | C6–C12 extended held-out (mean of 7) |
-|---|---|---|---|---|---|---|---|
-| **A**: Dex3 source on Dex3 | 100 | 97.3 | 98.0 | 100 | 93.3 | 97.7 | 85.6 |
-| **B**: frozen source on Revo2, retargeting only | 24.0 | 26.7 | 28.0 | 73.3 | 18.7 | 34.1 | 17.8 |
-| **C**: B + one trained residual network, 3 seeds pooled | **100** | **95.8** | **100** | **100** | **72.9** | **93.7** | **78.1** |
-| C, released checkpoint (seed 0) | 100 | 96.0 | 100 | 100 | 89.3 | 97.1 | 86.9 |
-| PPO from scratch, same budget, no source | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+**Task.** The right hand picks a bar up from a stand and lifts it, hands it to the left hand, releases it, and
+the left hand places it on a target stand. Success means the object rests on the target, level and still, after
+a real two-hand handover. The policy runs at 50 Hz; physics runs at 500 Hz.
 
-**Main findings.**
+**Source policy.** No public Dex3 bimanual handover checkpoint exists, so the source was trained in this
+repository and frozen before any Revo2 work. From then on it is treated as a released, versioned model.
 
-1. **Retargeting fails for identifiable reasons, and fixing them needs no learning.** Five retargeting maps scored 0%. The cause was not fingertip accuracy, which was best in the variant that failed most completely. The cause was that the source policy's *closed-loop cues* did not transfer:
-   - the hand posture at which it decides the grasp is complete;
-   - the object orientation inside the grip, because the Revo2 thumb twists the bar 30–55°.
+| | `dex3_source_v3` |
+|-------|---------------------------|
+| Embodiment | Unitree G1_29DoF, fixed base, Dex3-1 hands (7 joints each) |
+| Observation (137-D) | arm and hand joints, palm poses, fingertips and touch, object pose and size, target, task phase |
+| Action (26-D) | per hand: palm position and rotation increments (6) and 7 finger targets |
+| Control rate | 50 Hz |
+| Task distribution | 4 training objects (bar, plank, two rods); object position ±5 cm, yaw ±30°; mass, friction and actuator-gain randomisation |
+| Training | MLP 3 × 512; behaviour cloning from a scripted expert plus DAgger; 427 k state–action pairs |
+| Release | `checkpoints/dex3_source_v3.pt` (sha256 `8d574a31…`), commit `83a19cd`, model card alongside |
 
-   A grasp-frame correspondence, calibrated from Dex3 rollouts only, raises Stage B from 0% to 34% (§4).
-2. **A bounded residual on the frozen source restores the task on Revo2.** It reaches 100% on C1, C3 and C4 and 93.7% overall. The same budget and reward without the source policy gives 0%, and removing the source action at test time also gives 0%. The capability comes from the transferred policy (§5).
-3. **Generalisation has limits, and they are reported.** The held-out pose depends on the training seed (C5: 89 / 71 / 59%). On seven more held-out configurations, defined before testing, Stage C is close to the source on average (78.1% vs 85.6%). It beats the source at the far pose (68% vs 54%) and is weaker at the near pose (42% vs 77%) and on a thin rod (69% vs 93%) (§6).
+**Evaluation.** Every stage runs on the same configurations and seeds: 3 seeds × 50 trials, so 150 episodes per
+configuration (450 for the pooled Stage C). Intervals in `results/RESULTS.md` are 95% Wilson. Stage C choices
+were made on a separate validation set (`configs/validation.yaml`), never on these configurations.
 
-## 2. Setup
+| | Configuration | Change from the training distribution |
+|---|--------|-------------------------|
+| C1 | nominal | none: training objects at the nominal pose |
+| C2 | pose shift | object position ±5 cm, yaw ±30°, target ±4 cm |
+| C3 | physics shift | mass ×0.5–2, friction 0.5–1.3, actuator gain ×0.8–1.2 |
+| C4 | held-out object | a capsule, never seen in training |
+| C5 | held-out pose | object beyond the training box (x 0.39 m against 0.27–0.37 m), yaw −30° to −35° |
+| C6–C8 | held-out objects | ellipsoid, thin rod (1 cm radius), tall plank |
+| C9–C12 | held-out poses | object 3 cm beyond each face of the training box (near, far, outer, inner) |
 
-**Task.** The right hand picks up a 24 cm bar lying on a stand and lifts it. It then hands the bar to the left hand, which places it on a target stand. There are seven phases, and success means the bar rests on the target stand, level and still. All phases are observed in closed loop.
+C6–C12 were added after C1–C5 to test generalisation more broadly. They were defined by fixed rules before any
+policy was run on them.
 
-**Embodiments** (`results/hand_spec.md`). Both use the same G1_29DoF body from the official Unitree URDF, with the same arms, IK and arm PD gains. Only the hands differ.
+## 2. System architecture
 
-| | Dex3-1 | Revo2 Touch |
-|---|---|---|
-| Fingers / joints / actuators | 3 / 7 / 7 (independent) | 5 / 11 / 6 (5 distal joints coupled by linkages) |
-| Palm-to-fingertip, open hand | 12–13 cm | 8–11 cm |
-| Thumb | swings in a plane opposite two fingers | metacarpal rotation into opposition |
-| Tactile in the model | tip touch sensors | 5 fingertip touch sensors |
-| Real control loop | 100 Hz DDS | 100 Hz serial ↔ DDS (`brainco_hand_service`, Modbus at 460,800 baud) |
+![System architecture. The inner loop is the 50 Hz control loop; the dashed frame is the evaluation loop.](architecture.png){width=100%}
 
-**Evaluation.** 50 trials × 3 seeds per configuration, with seeds fixed and shared across stages. Intervals are 95% Wilson.
-
-- C1–C5 test matrix: `configs/eval_matrix.yaml`.
-- Extended held-out set C6–C12: `configs/heldout_extended.yaml`.
-- Validation set, used only for model selection: `configs/validation.yaml`, with its own seeds.
-
-**Source policy** (`checkpoints/dex3_source_v3.md`). No public Dex3 bimanual handover checkpoint exists. With the recruiter's approval we trained one and froze it before any transfer work (DEVIATIONS D1).
-
-- Training: an MLP (3 × 512), trained by BC plus DAgger from a privileged scripted expert.
-- Inputs and outputs: 137-D observation (proprioception plus object state) and 26-D action (palm pose deltas and hand targets).
-- Stage A score: 97.7% on C1–C5.
+At each 20 ms step the simulator produces an observation. In Stages B and C the retargeting layer converts it
+into the observation a Dex3 hand would produce, the frozen source policy outputs a Dex3 action, and the
+retargeting layer converts that into Revo2 palm and finger targets. In Stage C the residual adds a bounded
+correction. The controllers (arm IK and joint PD, hand joint PD) turn the targets into torques, the simulator
+advances, and the next observation closes the loop. Stage A runs the same loop on Dex3 hands, with no
+retargeting. Around it, the evaluation loop resets the scene for each test episode and logs the metrics.
 
 ## 3. What is retained, frozen, retargeted, replaced and fine-tuned
 
-| Component | Status |
-|---|---|
-| G1 body, arm kinematics, IK, arm PD gains, 50 Hz action interface | **Retained** |
-| Dex3-1 hands | **Replaced** by Revo2 Touch: official Unitree URDF grafted at `*_wrist_yaw_link`, mimic joints turned into equality constraints, PD actuators, touch sensors |
-| Source policy π_src (all weights and its observation normalisation) | **Frozen**: never updated (sha256 in its model card) |
-| Observations (Revo2 → Dex3) | **Retargeted** by fixed maps. Hand posture uses the inverse grasp-synergy chain map; while holding, the posture is the Dex3 holding posture. Palm and object poses are re-expressed in the Dex3 grasp frame |
-| Actions (Dex3 → Revo2) | **Retargeted** by fixed maps. Palm targets go through the grasp frame; 7 Dex3 finger joints map to 6 Revo2 actuators through the aperture-chain synergy |
-| Grasp-frame calibration | **Computed once** from Dex3 source rollouts (`configs/dex3_hold_frame.json`); no Revo2 data |
-| Residual policy (new module) | **Trained**: the only learned module in Stage C (exact layers below). Its output is bounded (palm ×0.3, fingers ×0.5) and its output layer starts at zero, so training starts exactly at Stage B |
+| Component | Status | Detail |
+|---------|-----|-------------------------|
+| G1 body, arm kinematics, arm IK and PD gains, 50 Hz action interface | retained | identical in all stages |
+| Hands | replaced | Dex3-1 → Revo2 Touch from the official Unitree URDF, on the same wrist link. Coupled distal joints become equality constraints; 6 PD position actuators per hand with URDF torque limits; 5 fingertip touch sensors; URDF inertia and collision geometry, with contact fixes where hulls interpenetrate (`results/hand_spec.md`) |
+| Source policy | frozen | all 612,378 parameters (4 linear layers, 3 LayerNorms) and its observation normalisation; byte-identical to Stage A |
+| Observations, Revo2 → Dex3 | retargeted (fixed map) | Revo2 finger joints mapped onto the Dex3 grasp posture; while holding, the policy sees the Dex3 holding posture and a palm pose re-expressed in the Dex3 grasp frame; touch: middle ← max(middle, ring, pinky) |
+| Actions, Dex3 → Revo2 | retargeted (fixed map) | palm targets applied through the grasp frame; 7 Dex3 finger targets → 6 Revo2 actuators along a grasp-aperture synergy |
+| Grasp-frame calibration | computed once | from 40 Dex3 source rollouts in simulation; no Revo2 data |
+| Residual policy | trained (new) | actor `policy_net.0` 185→256, `policy_net.2` 256→256, `action_net` 256→24: **119,576 parameters**. A critic (113,665) and an exploration-noise vector (24) are used only during training |
 
-**Exactly which parameters are updated** (`checkpoints/revo2_gf_ppo_s0/MODEL_CARD.md`):
+Nothing else is updated: no adapter is inserted into the source network, no head is replaced, and the
+controllers are not tuned. The full correspondence (joints, fingertips, palm and wrist, contacts, observations,
+actions) is in `configs/correspondence.yaml`.
 
-| Module | Layers | Parameters | During Stage C |
-|---|---|---|---|
-| Source policy π_src | `net.0`, `net.3`, `net.6`, `net.9`: linear 137→512→512→512→26; `net.1`, `net.4`, `net.7`: LayerNorm; stored observation normalisation | 612,378 | **frozen** (byte-identical to Stage A) |
-| Retargeting layer | inverse and forward maps, grasp frame | 0 learnable | **fixed** (one calibration file from Dex3 rollouts) |
-| Arm IK, arm PD gains, Revo2 PD gains | controller modules | set when the models are built | **unchanged** |
-| Residual actor (used at deployment) | `policy_net.0` 185→256, `policy_net.2` 256→256, `action_net` 256→24, SiLU | 119,576 | **trained** |
-| Exploration noise `log_std` | 24 values | 24 | trained, used only for sampling during training |
-| Residual critic | `value_net` 185→256→256→1 | 113,665 | trained, used only during training, not deployed |
+## 4. Stage B: why retargeting alone fails, and what fixes it
 
-No adapter is inserted into the source network, no head is replaced, and no normalisation statistic of the source changes. Correspondence details: `configs/correspondence.yaml`.
+Each retargeting variant was evaluated on all 750 test episodes, and its failures were traced to a mechanism.
 
-## 4. Why retargeting fails, and what fixed it (before any fine-tuning)
+| Retargeting variant | Success | Why it fails |
+|---------|--|--------------------------|
+| Joint-name linear map | 0% | The open Revo2 thumb looks to the policy like a Dex3 thumb at both joint limits, a state it never saw. It closes the hand before reaching the bar. |
+| Fingertip least squares | 0% | Matching Dex3 fingertip positions keeps the smaller Revo2 hand half-closed during the reach, so the policy stops 11 cm short. This variant had the lowest fingertip error (16 mm). |
+| Grasp-synergy chain map | 0% | Grasps transfer (85% hold the bar), but the Revo2 fingers stop on the bar before the Dex3 "grasp complete" posture is reached, so the policy never lifts. |
+| + report a closed Dex3 hand while holding | 0% | The lift starts, but the Revo2 thumb twists the bar 30–55° in the hand. The policy reads this as a bad grasp and puts the bar back. |
+| + grasp frame (final Stage B) | 34% | While holding, the policy sees and steers a virtual Dex3 palm placed where a Dex3 hand would hold this object, so its cues match what it learned on Dex3. |
 
-Each Stage B variant was run on all 750 test episodes, and its failure was traced to a mechanism. Full analysis: `results/stageB_failure_analysis.md`, `docs/FINDINGS.md` §5–8.
+Fingertip accuracy is the wrong objective. The source policy acts on its own closed-loop cues, and retargeting
+has to reproduce those. The remaining Stage B failures are dynamic: slips during the lift (192 of 494 failures),
+reach failures where the rotated Revo2 thumb meets the stand (111), and placement errors (103). A static map
+cannot correct grip force or contact geometry, so these are what Stage C has to learn.
 
-| Variant | Success | Mechanism of failure |
-|---|---|---|
-| Joint-name linear map | 0% | "Open" is not mapped to "open". The open Revo2 thumb appears to the policy as a Dex3 thumb pinned at both joint limits, a state it never saw. The policy closes the hand in place (F1, reach failure). |
-| Fingertip least squares (ring/pinky follow or tuck) | 0% | Reproducing the Dex3 pre-shape's fingertips forces the Revo2 hand half-closed during the reach. The policy sees a closing hand and hovers 11 cm from the bar. This variant had the *lowest* fingertip error (16 mm), so tracking error is the wrong objective. It also took 25 ms per step, over the 20 ms budget. |
-| Grasp-synergy chain map | 0% | The approach and grasp transfer: 98% touch, 85% hold. But on Dex3 the policy commits to the lift when the measured closure reaches 7.8 of 8 along the chain, and the Revo2 hand stops on the bar at about 6. The policy waits for a cue that never comes (F3). |
-| + contact-aware posture | 0% | Shows a closed Dex3 hand while holding. The lift starts, but the policy then puts the bar back and "re-grasps". |
-| **+ grasp-frame virtual palm** | **34%** | Comparing inputs on Revo2 and Dex3 at the same task moment found two large gaps. The object's orientation in the hand was off by up to 58 SD, because the opposed Revo2 thumb twists the bar 30–55° while closing. The reported hand posture lacked the Dex3 squeeze. **Fix:** while holding, the policy sees and steers a virtual Dex3 palm placed where a Dex3 hand would hold this object, and sees the Dex3 holding posture. The object pose stays true, so the other hand aims at the real bar. |
+The grasp-frame design came from inspecting failed C1/C2 episodes. No number was tuned on them, but the design
+did see them. Every later choice used the validation set.
 
-**What remains after the fix** (494 failed episodes):
+## 5. Stage C: residual fine-tuning
 
-- 111 reach failures (F1): the rotated Revo2 thumb meets the stand lip;
-- 192 slips at the lift (F3);
-- 103 placement errors (F8);
-- 68 carry drops and release failures (F6, F7);
-- 20 others (F2, F4, F5).
+**Method.** A residual policy reads the Dex3-frame observation, the source action, and the Revo2 finger joints
+and touch. Its output is scaled (palm ×0.3, fingers ×0.5 of the command range), added to the retargeted action,
+and clipped. The output layer starts at zero, so training starts exactly at Stage B. It is trained with PPO on
+the training distribution only. The reward is task-phase progress, minus 5 for a drop, minus a small cost on
+the correction size (0.005·‖r‖²). The recipe and the 10 M-step budget were fixed before training, and the final
+checkpoint is used.
 
-These are dynamics mismatches that a static map cannot remove: grip force, finger length and contact geometry. That makes them the target for Stage C.
+The same recipe was run with three seeds to measure its spread. Seed 0 is the released checkpoint: it was the
+first run, and it was named the export before any test result existed.
 
-**Caveat.** The diagnosis used 20-trial subsets of C1/C2. No number was tuned on them, but the design was examined against them.
+![Stage C training: success of the training rollouts, with Stage B and the scripted Revo2 controller as references.](../results/plots/stageC_ppo_curve.png){width=70%}
 
-## 5. Stage C: a residual on the frozen source
+**Adaptation cost (M5).** One run: 10 M simulated steps (72 k episodes), 2.0 h on CPU with 36 parallel
+environments. No demonstrations, no real or teleoperated samples.
 
-**Method** (DEVIATIONS L18–L20, L26). One command: `make train-C`.
+**Is this transfer, or a new policy?**
 
-- PPO on the residual only, on the grasp-frame Stage B base, using the training distribution only.
-- Reward: task-phase progress, a −5 drop penalty and 0.005·‖correction‖².
-- Recipe and budget (10 M steps, final checkpoint) were fixed before training. The same recipe was run with 3 seeds to measure its spread.
-- Seed 0 is the released checkpoint. It was named the export as the first run, before any test result. Validation does not separate the seeds (V1 / V2 means 87.5 / 88.0 / 85.0%).
+| Control | C1–C5 success |
+|--------------------------|--------|
+| Released residual (seed 0) with the source action set to zero | 0% |
+| PPO from scratch: same reward, network size, inputs and 10 M steps, no source | 0% |
+| Behaviour cloning from the scripted Revo2 controller | 70.9% (C5: 15%) |
+| The scripted Revo2 controller itself | 87.3% |
 
-| Cost (M5), one run | |
-|---|---|
-| Simulated experience | 10 M steps, 72 k episodes (seed 0) |
-| Wall clock | 2.0 h on CPU with 36 environments (seeds 1 and 2: 4.5 h with 13 environments) |
-| Demonstrations, real or teleop data | none |
+Without the source policy, neither the trained residual nor PPO from scratch completes a single episode.
 
-**Side experiment, not deployed: reducing seed variance.** Averaging the three seeds' corrections (an ensemble) raises C5 to 96.7%, and distilling that average into one network gives 99.3% on C1–C5 (`docs/FINDINGS.md` §13–14). Both add pipeline stages for one configuration's gain. Both also lose the thin rod (29–39% against seed 0's 100%), because averaging incompatible grips weakens the grip. Results, checkpoints and videos are kept, but the released system is the single run.
+**How much of the source is preserved.** All source parameters are unchanged. In behaviour, the correction is
+40% of the executed action magnitude, mostly in palm motion (87% of the palm command against 27% of the finger
+command). Much of it removes waiting time the source learned from its scripted teacher: completion takes 1.7 s
+against 5.9 s for Stage A. A 6× larger correction cost lowers the share to 30% and keeps C1–C4 at 99–100%, but
+C5 falls to 5%. On these hands, staying closer to the source costs generalisation.
 
-**Preservation (assignment 1.5).**
-
-- *Parameters:* all source, retargeting and controller parameters are unchanged.
-- *Behaviour:* the correction is 40% of the executed action magnitude for seed 0 (0.40–0.56 across seeds). It is mostly palm motion (0.87 of the palm command against 0.27 of the fingers), and much of it removes waiting time the source inherited (completion 1.7 s vs 5.9 s).
-- *The trade-off was measured.* A 6× larger correction penalty lowers the share to 0.30 and keeps C1–C4 at 99–100%, but drops C5 to 5%. Keeping more of the source's motion inside the training range costs the held-out pose on Revo2.
-
-**Is it really transfer?**
-
-| Control | C1–C5 mean |
-|---|---|
-| PPO with no source (same reward, network, inputs and 10 M steps; full action authority) | 0% |
-| Released residual (seed 0) with the source action removed | 0% |
-| BC from scratch on the scripted Revo2 teacher | 70.9% (C5 15%) |
-| Scripted Revo2 teacher itself | 87.3% |
+**Side experiment, not used in the released system.** Averaging the three seeds' corrections, or distilling
+that average into one network, raises C5 to 97–98%. It also lowers the thin-rod score to 29–39% (seed 0: 100%)
+and adds two stages to the pipeline. Details are in `docs/FINDINGS.md` §13–16.
 
 ## 6. Results
 
-**All required metrics, C1–C5 pooled** (`results/RESULTS.md`):
+All required metrics, pooled over C1–C5. `results/RESULTS.md` has per-configuration values and intervals.
 
-| Stage | grasp | handover | success | drops | hand–table contact | excess-force episodes (>15 N) | fingertip / wrist error | completion | inference |
-|---|---|---|---|---|---|---|---|---|---|
-| A | 99.6 | 97.7 | 97.7 | 2.1 | 7.3 | 0.4 | 16 / 8 mm | 5.9 s | 0.5 ms |
-| B | 80.1 | 49.6 | 34.1 | 32.5 | 40.5 | 15.7 | 21 / 10 mm | 3.7 s | 2.0 ms |
-| C, 3 seeds pooled | 99.1 | 94.9 | 93.7 | 4.8 | 2.8 | 8.0 | 34 / 15 mm | 1.9 s | 2.9 ms |
-| C, seed 0 (released) | 98.9 | 97.6 | 97.1 | 1.5 | 2.1 | 0.7 | 32 / 15 mm | 1.7 s | 2.9 ms |
+| Metric | A: source on Dex3 | B: retarget only | C: 3 seeds pooled | C: seed 0 |
+|-----------|-------|-------|-------|-------|
+| **M1** task success (%) | 97.7 | 34.1 | 93.7 | 97.1 |
+| grasp / handover success (%) | 99.6 / 97.7 | 80.1 / 49.6 | 99.1 / 94.9 | 98.9 / 97.6 |
+| **M2** fingertip / wrist tracking error (mm) | 16 / 8 | 21 / 10 | 34 / 15 | 32 / 15 |
+| **M3** object drops (% of episodes) | 2.1 | 32.5 | 4.8 | 1.5 |
+| hand–table / hand–hand contact (%) | 7.3 / 0.0 | 40.5 / 2.7 | 2.8 / 0.2 | 2.1 / 0.4 |
+| excess contact force, > 15 N (%) | 0.4 | 15.7 | 8.0 | 0.7 |
+| joint-limit violations (%) | 0 | 0.1 | 0 | 0 |
+| **M4** median completion time (s) | 5.9 | 3.7 | 1.9 | 1.7 |
+| policy inference per step (ms; budget 20 ms) | 0.5 | 2.0 | 2.9 | 2.9 |
+| **M5** adaptation data | n/a | 40 Dex3 sim rollouts, no training | 3 × 10 M sim steps | 10 M sim steps, 2.0 h |
+| real or teleoperation samples | 0 | 0 | 0 | 0 |
+| **M6** failed episodes (main modes) | 17 / 750 (slip at lift, carry drop) | 494 / 750 (slip at lift, reach) | 141 / 2250 (slip at lift, carry drop) | 22 / 750 (slip at lift) |
 
-- There are no joint-limit episodes in any stage.
-- Stage C's tracking error is measured against the *retargeted* targets, which the residual moves away from on purpose.
-- The base is fixed, which the assignment allows, so M3 balance is reported as contacts, drops and forces.
+Tracking error is measured against each stage's own commanded targets. Stage C's residual moves away from the
+retargeted targets on purpose, so its error is larger by construction. The base is fixed, so falls do not
+apply; M3 is covered by drops, unintended contacts, contact force and joint limits.
 
-**Extended held-out set** (`results/plots/heldout_extended.png`):
+![Task success by stage and configuration, with 95% intervals. "B before" is the joint-name retargeting.](../results/plots/success_by_stage.png){width=100%}
 
-| | C6 ellipsoid | C7 thin rod | C8 tall plank | C9 near | C10 far | C11 outer | C12 inner |
-|---|---|---|---|---|---|---|---|
-| A | 100 | 92.7 | 100 | 76.7 | 54.0 | 92.0 | 84.0 |
-| B | 44.0 | 1.3 | 0.0 | 10.7 | 28.0 | 28.7 | 12.0 |
-| C, 3 seeds pooled | 98.4 | 69.1 | 100 | **42.2** | 68.2 | 95.8 | 72.7 |
-| C, seed 0 (released) | 100 | 100 | 100 | 58.7 | 74.7 | 92.7 | 82.0 |
+![Task success on the extended held-out set. Grey bars: the scripted Revo2 controller, for reference.](../results/plots/heldout_extended.png){width=100%}
 
-- *C9, near pose:* Stage C fails at reach and grasp, and the scripted Revo2 teacher is also 47% there.
-- *C7, thin rod:* strongly seed-dependent (100 / 67 / 41%). The failures are drops during the two-hand hold.
-- We did not tune on these configurations.
+On the extended set Stage C is close to the source on average (78.1% against 85.6%). It beats the source at
+the far pose (68% against 54%) and is worse at the near pose (42% against 77%). The scripted Revo2 controller
+also reaches only 47% at the near pose, so the Revo2 hand itself reaches that position poorly. The thin rod
+depends on the training seed (41–100%).
 
-**Robustness** (`results/ROBUSTNESS.md`; mean success over C1, C2 and C5; released checkpoint):
+![Failure modes as a share of all C1–C5 episodes.](../results/plots/failure_modes.png){width=85%}
 
-| Stage | no perturbation | +20 ms latency | +40 ms latency | 5 mm pose noise | 1 cm pose bias |
+**Videos.** `results/videos/stages/` shows Stages A, B and C side by side, three episodes for each of C1–C12,
+labelled with stage, configuration, seed and outcome. The episodes are the first evaluation seeds, not picked by
+outcome, so failures are included. `results/videos/before_after/` shows Stage B before and after the grasp-frame
+fix.
+
+## 7. Sim-to-real deployment plan
+
+Nothing has been run on hardware. The plan is ordered by what the simulated stress tests showed to matter
+(`results/ROBUSTNESS.md`; the full plan is `report/SIM2REAL.md`).
+
+| Stress test, mean of C1, C2, C5 (%) | none | +20 ms latency | +40 ms latency | 5 mm pose noise | 1 cm pose bias |
 |---|---|---|---|---|---|
-| A | 97 | 92 | 9 | 96 | 74 |
-| C (seed 0) | 95 | 92 | 72 | 91 | 81 |
+| A: source on Dex3 | 97 | 92 | 9 | 96 | 74 |
+| C: seed 0 | 95 | 92 | 72 | 91 | 81 |
 
-Pose sweep: inside the training range Stage C is at 96–100%. Outside it:
-- *Stage C better:* yaw +50° (58% vs 4%), x 0.42 m (75% vs 17%).
-- *Stage C worse:* yaw −40° (29% vs 92%), x 0.24 m (54% vs 79%).
+**Calibration.**
 
-**Failure modes (M6)** over all C1–C5 episodes:
+- Revo2 finger zero and range against the encoders (< 2° error).
+- Hand mount on the wrist link (< 2 mm, < 1°); this transform defines the grasp frame.
+- Camera-to-base extrinsics for the object pose (bias < 5 mm, since a 1 cm bias costs 14 points).
+- A map from real touch readings to the simulated touch range.
+- Arm reach checks to fixed targets (< 5 mm).
 
-| Stage | Failures | Main modes |
-|---|---|---|
-| A | 17 | 10 slips at the lift, 7 carry drops |
-| B | 494 | see §4 |
-| C, seed 0 | 22 | 14 slips at the lift, 3 carry drops, 3 placement errors, 2 reach failures |
-| C, 3 seeds pooled | 141 | 87 slips at the lift, 22 carry drops, 15 placement errors, 11 release failures |
+**Control rate and latency.** The policy runs at 50 Hz with 2.9 ms of compute. Arm targets go through IK to the
+G1 joint PD loop over DDS, and the Revo2 hands run a 100 Hz serial-to-DDS loop (`brainco_hand_service`).
+End-to-end latency is measured first. Up to 20 ms, deploy as is. Between 20 and 40 ms, retrain only the residual
+with the measured delays. Above 40 ms, reduce perception latency first, because the source policy itself fails
+at 40 ms.
 
-**Videos.**
-- `results/videos/stages/`: A, B and C (seed 0) side by side, 3 episodes per configuration for C1–C12. Episodes are not picked by outcome.
-- `results/videos/before_after/`: Stage B before and after the grasp-frame fix.
-- `results/videos/stages_ensemble/` and `stages_distilled/`: the side experiment.
+**Safety limits, enforced outside the network.**
 
-## 7. Limitations and deviations
+- Palm motion ≤ 1 cm and 0.08 rad per step; the residual is bounded by construction.
+- Joint position, velocity and torque clamps at 90% of the URDF limits.
+- Palm targets clipped to the table workspace; objects placed only inside the validated region.
+- Fingers open if the estimated grip force stays above 15 N for 100 ms.
+- Hold position and open the hands on stale inputs (> 40 ms) or unexpected contact.
+- A hardware e-stop and a torque-limited arm mode in every stage.
 
-- **Self-built source** (D1, approved). It was frozen before transfer work and is versioned with a hash.
-- **Privileged object state** (L8). The policies read the simulator's object pose; a 1 cm bias costs Stage C 14 points (Stage A: 23). Perception is the second-ranked sim-to-real risk.
-- **Revo2 actuator gains are assumed** (L3), and the tactile model is idealised. See `report/SIM2REAL.md`, which ranks latency, perception, hand model, force and workspace by measured sensitivity.
-- **Seed sensitivity out of distribution** (§6). C5 ranges 59–89% across training seeds, and the thin rod 41–100%. One released run cannot hide this, so we report all three. Near poses are weak for every policy, including the scripted teacher.
-- **Fixed base and CPU-only training**, both allowed. The upright humanoid is not balancing.
-- **Model selection.** Since L21 every choice uses the validation set. Earlier Stage B design decisions looked at C1/C2 subsets (§4 caveat). Every rejected candidate is still reported: `docs/FINDINGS.md`, `docs/REVIEWER_QA.md`, `DEVIATIONS.md` (L1–L26).
+**Staged hardware validation.** Each stage has a fixed number of trials and a go / no-go gate.
 
-## 8. Reproduce
+| Stage | Setup | Go | Stop |
+|-|----------|----------|--------|
+| 1 | hands on the bench, replaying simulated finger trajectories | finger tracking within 1.5× of simulation; latency measured | offset > 5 mm after calibration |
+| 2 | arms in the air, full policy on a static recorded object pose | palm paths within 1 cm of simulation | any clamp or watchdog trigger |
+| 3 | right-hand grasp and lift, training objects | ≥ 90% grasp in 20 trials, no force-cap event | > 20% drops |
+| 4 | full handover with a foam bar | ≥ 80% success in 20 trials | any unintended collision |
+| 5 | training objects at C1/C2 poses, then a held-out object and pose | M1–M6 reported as in simulation | — |
+
+The source network and the retargeting stay frozen on hardware. If a gate fails, the simulation is refitted to
+the bench measurements and only the residual is retrained.
+
+## 8. Limitations
+
+- **Self-trained source policy.** It was frozen and versioned before any transfer work, but it is not a
+  third-party checkpoint.
+- **Seed sensitivity out of distribution.** C5 ranges 59–89% across three training seeds, and the thin rod
+  41–100%. C1–C4 are 95–100% for every seed.
+- **Near poses** are weak for every Revo2 policy tested, including the scripted controller.
+- **Privileged object state.** The policies read the true object pose; hardware needs a perception system.
+- **Hand model.** The Revo2 PD gains are chosen, not identified, and the touch model is idealised.
+- **Fixed base, CPU-only training.** Both are allowed by the brief; balance is not tested.
+
+Deviations from the brief and every design decision, including rejected candidates, are listed in
+`DEVIATIONS.md`.
+
+## 9. Reproducing the results
 
 ```bash
-make setup && conda activate skylark      # pinned: environment.yml + requirements.lock.txt
-make assets test                          # fetch pinned upstream repos, build both MJCF models, 24 tests
-make eval-A eval-B eval-C [QUICK=1]       # main table from the released checkpoints
-make eval-ext validate results            # extended held-out set, validation, tables and plots
-make train-C                              # optional: retrain Stage C, one PPO run (about 2 h on CPU)
+make setup && conda activate skylark   # pinned environment
+make assets test                       # upstream repos, MJCF models, tests
+make eval-A eval-B eval-C              # C1-C5 per stage (QUICK=1: 5 trials)
+make eval-ext results                  # C6-C12, tables and plots
+make train-C                           # retrain Stage C (about 2 h, CPU)
 ```
 
-A fresh clone produced the same episodes as the committed evaluation files: 75 of 75 for A and C, and 75 of 75 outcomes for B (one timeout episode differs by about 10⁻⁶ mm in tracking error). The clone used the same conda environment. Upstream versions and licences: `THIRD_PARTY.md`.
+| Deliverable | Location |
+|---------|-----------------|
+| Source policy and model card | `checkpoints/dex3_source_v3.pt`, `checkpoints/dex3_source_v3.md` |
+| Released Stage C checkpoint and model card | `checkpoints/revo2_gf_ppo_s0/` |
+| Evaluation configurations | `configs/eval_matrix.yaml`, `configs/heldout_extended.yaml`, `configs/validation.yaml` |
+| Results, plots, raw episode data | `results/RESULTS.md`, `results/plots/`, `results/eval/` |
+| Videos | `results/videos/` |
+| Upstream repositories, versions, licences, modifications | `THIRD_PARTY.md` |
+| Deviations and design decisions | `DEVIATIONS.md`, `docs/FINDINGS.md` |
