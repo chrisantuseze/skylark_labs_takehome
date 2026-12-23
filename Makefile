@@ -78,5 +78,4 @@ videos:       ## labeled A/B/C side-by-side videos, CPU rendering (keep LP_NUM_T
 	  --configs C1_nominal,C2_pose_shift,C3_physics_shift,C4_heldout_object,C5_heldout_pose,C6_heldout_ellipsoid,C7_heldout_thin_rod,C8_heldout_tall_plank,C9_heldout_pose_near,C10_heldout_pose_far,C11_heldout_pose_outer,C12_heldout_pose_inner
 report:       ## architecture diagram + report/REPORT.pdf (pandoc + pdflatex)
 	$(PY) scripts/make_architecture.py
-	cd report && sed 's|!\[Architecture\](architecture.png)|![Architecture: grey frozen, green retargeted (fixed maps), amber trained (Stage C only), blue replaced hands.](architecture.png){width=100%}|' REPORT.md \
-	  | pandoc -f markdown -o REPORT.pdf --pdf-engine=pdflatex -H pdf_header.tex -V geometry:margin=1.6cm -V fontsize=10pt -V colorlinks=true --resource-path=.
+	cd report && pandoc REPORT.md -f markdown -o REPORT.pdf --pdf-engine=pdflatex -H pdf_header.tex -V geometry:margin=1.6cm -V fontsize=10pt -V colorlinks=true --resource-path=.

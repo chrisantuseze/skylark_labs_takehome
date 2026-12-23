@@ -17,7 +17,8 @@ for i in range(3):
     c = json.loads(f.read_text())
     x = np.array([r["steps"] for r in c]) / 1e6; y = np.array([r["success"] for r in c]) * 100
     k = 10; ys = np.convolve(y, np.ones(k) / k, mode="valid")          # 10-rollout moving average
-    ax.plot(x[k - 1:], ys, color=BLUE, lw=2, alpha=1.0 if i == 0 else 0.55, label="PPO residual (3 seeds)" if i == 0 else None)
+    ax.plot(x[k - 1:], ys, color=BLUE, lw=2 if i == 0 else 1.4, alpha=1.0 if i == 0 else 0.45,
+            label="seed 0 (released)" if i == 0 else ("seeds 1, 2 (same recipe)" if i == 1 else None))
 for yv, lab in ((17.5, "Stage B, no fine-tuning 17.5%"), (78, "Revo2 scripted teacher 78%")):
     ax.axhline(yv, color=INK2, lw=1, ls="--"); ax.text(10.0, yv + 1.5, lab, color=INK2, fontsize=9, ha="right")
 ax.set_xlabel("simulated env steps (millions, 50 Hz)", color=INK); ax.set_ylabel("success, training distribution (%)", color=INK)
