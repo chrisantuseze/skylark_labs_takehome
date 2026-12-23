@@ -129,7 +129,93 @@
    },
    "mean": 0.3413333333333334
   },
-  "**Stage C final: PPO residual on grasp-frame base**": {
+  "**Stage C final: single network (3 PPO seeds distilled), grasp-frame base**": {
+   "C1_nominal": {
+    "n": 150,
+    "success": 1.0,
+    "ci": [
+     0.9750288608542813,
+     1.0
+    ]
+   },
+   "C2_pose_shift": {
+    "n": 150,
+    "success": 0.9866666666666667,
+    "ci": [
+     0.9526921436197237,
+     0.9963359476117767
+    ]
+   },
+   "C3_physics_shift": {
+    "n": 150,
+    "success": 1.0,
+    "ci": [
+     0.9750288608542813,
+     1.0
+    ]
+   },
+   "C4_heldout_object": {
+    "n": 150,
+    "success": 1.0,
+    "ci": [
+     0.9750288608542813,
+     1.0
+    ]
+   },
+   "C5_heldout_pose": {
+    "n": 150,
+    "success": 0.98,
+    "ci": [
+     0.9428523341357584,
+     0.9931753722843516
+    ]
+   },
+   "mean": 0.9933333333333334
+  },
+  "Stage C, 3-seed ensemble (distillation teacher)": {
+   "C1_nominal": {
+    "n": 150,
+    "success": 1.0,
+    "ci": [
+     0.9750288608542813,
+     1.0
+    ]
+   },
+   "C2_pose_shift": {
+    "n": 150,
+    "success": 0.9933333333333333,
+    "ci": [
+     0.9632062470660242,
+     0.9988222289768665
+    ]
+   },
+   "C3_physics_shift": {
+    "n": 150,
+    "success": 1.0,
+    "ci": [
+     0.9750288608542813,
+     1.0
+    ]
+   },
+   "C4_heldout_object": {
+    "n": 150,
+    "success": 1.0,
+    "ci": [
+     0.9750288608542813,
+     1.0
+    ]
+   },
+   "C5_heldout_pose": {
+    "n": 150,
+    "success": 0.9666666666666667,
+    "ci": [
+     0.9243471574929044,
+     0.9856797793044249
+    ]
+   },
+   "mean": 0.992
+  },
+  "Stage C, PPO residual, 3 seeds pooled": {
    "C1_nominal": {
     "n": 450,
     "success": 1.0,
@@ -723,6 +809,13 @@
    "sim_steps": 10000640,
    "sim_episodes": 52456,
    "wall_s": 16169,
+   "real_or_teleop_samples": 0
+  },
+  {
+   "run": "distillation of the 3 seeds into one network (40 workers)",
+   "sim_steps": 862762,
+   "sim_episodes": 8000,
+   "wall_s": 814,
    "real_or_teleop_samples": 0
   }
  ]

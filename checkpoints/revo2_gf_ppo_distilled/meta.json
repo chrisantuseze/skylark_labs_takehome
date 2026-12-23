@@ -1,4 +1,5 @@
 {
+ "kind": "distilled_ensemble",
  "source": "checkpoints/dex3_source_v3.pt",
  "retarget": {
   "mode": "chain",
@@ -6,13 +7,6 @@
   "contact_aware": true,
   "grasp_frame": true
  },
- "steps": 10000000,
- "n_envs": 36,
- "seed": 0,
- "episodes": 72072,
- "wall_s": 7224.455539703369,
- "real_or_teleop_samples": 0,
- "train_config": "train (held-out object and pose excluded)",
  "residual": {
   "hand_scale": 0.5,
   "palm_scale": 0.3,
@@ -20,13 +14,21 @@
   "res_rate": 0.0,
   "drop_penalty": 5.0
  },
- "kind": "distilled_ensemble",
  "teachers": [
   "checkpoints/revo2_gf_ppo_s0",
   "checkpoints/revo2_gf_ppo_s1",
   "checkpoints/revo2_gf_ppo_s2"
  ],
  "init": "checkpoints/revo2_gf_ppo_s0",
+ "init_training": {
+  "steps": 10000000,
+  "n_envs": 36,
+  "seed": 0,
+  "episodes": 72072,
+  "wall_s": 7224.455539703369,
+  "train_config": "train (held-out object and pose excluded)",
+  "note": "PPO training of the initialisation checkpoint (seed 0), not of this model"
+ },
  "distill": {
   "rounds": 8,
   "episodes_per_round": 1000,
@@ -114,5 +116,7 @@
     "wall_s": 814.2
    }
   ]
- }
+ },
+ "distill_wall_s": 814.2,
+ "real_or_teleop_samples": 0
 }

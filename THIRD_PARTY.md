@@ -12,6 +12,28 @@ Every external repository, model, and dataset used, with version and license.
 | mujoco_menagerie | https://github.com/google-deepmind/mujoco_menagerie | `c78175e250ba36b0c131b8886bdce64eb77bb22a` | Per-model (unitree_g1: BSD-3-Clause, Unitree) | Reference G1 MJCF (contact/actuator tuning) | Reference only |
 | MuJoCo | https://github.com/google-deepmind/mujoco | see `environment.yml` | Apache-2.0 | Simulator | — |
 
+## Python packages (exact versions: `requirements.lock.txt`; licences read from the installed package metadata)
+
+| Package | Version | Licence | Role |
+|---|---|---|---|
+| mujoco | 4.2.0 | Apache-2.0 | simulator |
+| numpy | 2.2.6 | BSD-3-Clause | numerics |
+| scipy | 1.17.1 | BSD-3-Clause | rotations, optimisation in retargeting |
+| gymnasium | 1.2.3 | MIT | environment API |
+| torch | 2.6.0 | BSD-3-Clause | source policy (BC/DAgger), distillation |
+| stable-baselines3 | 2.7.1 | MIT | PPO residual |
+| imageio (+ ffmpeg) | 2.39.0 | BSD-2-Clause (ffmpeg: LGPL/GPL, conda-forge build, not redistributed) | video writing |
+| matplotlib | 3.11.2 | Matplotlib licence (PSF-based) | plots |
+| PyYAML | 6.0.5 | MIT | configs |
+| tqdm | 4.70.2 | MPL-2.0 AND MIT | progress bars |
+| pytest | 9.2.0 | MIT | tests |
+| mink, dex-retargeting, pandas, pyarrow, huggingface_hub | 1.5.0, 0.5.0, 3.1.2, 27.0.0, 2.8.0 | Apache-2.0, MIT, BSD-3-Clause, Apache-2.0, Apache-2.0 | installed by `environment.yml` but **not imported** by any code in this repository. They were candidates on Day 0; retargeting is our own (`policies/retarget.py`) |
+
+## What this repository redistributes
+- Our own code, configs, checkpoints, evaluation files and rendered videos.
+- **No third-party source files or meshes.** `third_party/` and the generated MJCF in `assets/build/` are git-ignored and rebuilt by `make assets` from the pinned commits above. The videos show renders of the BSD-3-Clause Unitree meshes.
+- `brainco_hand_service` has no licence file, so nothing from it is copied or redistributed; it is cited only as a reference for the real-robot control loop.
+
 ## Known issues found in upstream assets
 - `g1_29dof_mode_15_brainco_hand.urdf`: left-hand `*_tip_joint` revolutes have `limit lower="1" upper="1"` (right hand: `0,0`). Kinematics are mirror-symmetric when both are welded at 0, so we treat it as a typo and weld them.
 - Joint name inconsistency: left Revo2 links are suffixed `_Link`, right links `_link`, and right tip links have no suffix; the right thumb tip joint is `right_thumb_tip` (no `_joint`).

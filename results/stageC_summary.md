@@ -7,7 +7,9 @@ Success rate (%) per config: 150 episodes (50 trials × 3 evaluation seeds) per 
 | Stage A (Dex3 source) | 100.0 [98–100] | 97.3 [93–99] | 98.0 [94–99] | 100.0 [98–100] | 93.3 [88–96] | 97.7 |
 | Stage B before (chain_contact) | 0.0 [0–2] | 0.0 [0–2] | 0.0 [0–2] | 0.0 [0–2] | 0.0 [0–2] | 0.0 |
 | Stage B (grasp frame, final) | 24.0 [18–31] | 26.7 [20–34] | 28.0 [21–36] | 73.3 [66–80] | 18.7 [13–26] | 34.1 |
-| **Stage C final: PPO residual on grasp-frame base** | 100.0 [99–100] | 95.8 [93–97] | 100.0 [99–100] | 100.0 [99–100] | 72.9 [69–77] | 93.7 |
+| **Stage C final: single network (3 PPO seeds distilled), grasp-frame base** | 100.0 [98–100] | 98.7 [95–100] | 100.0 [98–100] | 100.0 [98–100] | 98.0 [94–99] | 99.3 |
+| Stage C, 3-seed ensemble (distillation teacher) | 100.0 [98–100] | 99.3 [96–100] | 100.0 [98–100] | 100.0 [98–100] | 96.7 [92–99] | 99.2 |
+| Stage C, PPO residual, 3 seeds pooled | 100.0 [99–100] | 95.8 [93–97] | 100.0 [99–100] | 100.0 [99–100] | 72.9 [69–77] | 93.7 |
 | Stage C, PPO residual seed 0 only | 100.0 [98–100] | 96.0 [92–98] | 100.0 [98–100] | 100.0 [98–100] | 89.3 [83–93] | 97.1 |
 | Comparison: teacher adapter +-0.25, grasp-frame base (3 seeds) | 82.2 [78–85] | 61.3 [57–66] | 56.0 [51–61] | 88.0 [85–91] | 15.6 [12–19] | 60.6 |
 | Comparison: teacher residual unbounded, grasp-frame base (1 seed) | 100.0 [98–100] | 72.7 [65–79] | 65.3 [57–72] | 93.3 [88–96] | 6.7 [4–12] | 67.6 |
@@ -30,3 +32,4 @@ Success rate (%) per config: 150 episodes (50 trials × 3 evaluation seeds) per 
 | PPO residual seed 0 (36 parallel envs) | 10,008,576 | 72,072 | 120 min (CPU) | 0 |
 | PPO residual seed 1 (13 parallel envs) | 10,000,640 | 67,934 | 270 min (CPU) | 0 |
 | PPO residual seed 2 (13 parallel envs) | 10,000,640 | 52,456 | 269 min (CPU) | 0 |
+| distillation of the 3 seeds into one network (40 workers) | 862,762 | 8,000 | 14 min (CPU) | 0 |
