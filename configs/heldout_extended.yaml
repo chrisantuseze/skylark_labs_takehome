@@ -1,0 +1,45 @@
+# Extended held-out test set (DEVIATIONS L24). Written Dec 22, 2026 BEFORE any policy was scored on these
+# configurations; never used for training or model selection (selection uses configs/validation.yaml).
+#
+# Rules fixed in advance, so the set is not chosen to flatter any stage:
+#   Objects: three new objects, each outside the training family on one axis (envs/handover.py OBJECTS):
+#            a new shape class, a thinner cross-section and a taller box. Nominal pose and noise as C4.
+#   Poses:   the object centre 3 cm beyond the midpoint of each face of the training box
+#            (x 0.27-0.37, y -0.15..-0.05), yaw over the full training range (+-30 deg), +-1 cm noise.
+#            Training objects only, so each pose result measures position alone.
+# Known overlap: the validation poses V1 (x 0.255) and V2 (y -0.165) lie between the training box and
+# the near / outer test poses, so selection on validation may favour those two directions.
+configs:
+  C6_heldout_ellipsoid:
+    objects: [ellipsoid]
+    obj_xy_noise: 0.02
+  C7_heldout_thin_rod:
+    objects: [thin_rod]
+    obj_xy_noise: 0.02
+  C8_heldout_tall_plank:
+    objects: [tall_plank]
+    obj_xy_noise: 0.02
+  C9_heldout_pose_near:
+    objects: [bar, plank, rod, thick_rod]
+    obj_xy: [0.24, -0.10]
+    obj_xy_noise: 0.01
+    obj_yaw_range: [-0.52, 0.52]
+  C10_heldout_pose_far:
+    objects: [bar, plank, rod, thick_rod]
+    obj_xy: [0.40, -0.10]
+    obj_xy_noise: 0.01
+    obj_yaw_range: [-0.52, 0.52]
+  C11_heldout_pose_outer:
+    objects: [bar, plank, rod, thick_rod]
+    obj_xy: [0.32, -0.18]
+    obj_xy_noise: 0.01
+    obj_yaw_range: [-0.52, 0.52]
+  C12_heldout_pose_inner:
+    objects: [bar, plank, rod, thick_rod]
+    obj_xy: [0.32, -0.02]
+    obj_xy_noise: 0.01
+    obj_yaw_range: [-0.52, 0.52]
+
+eval:
+  trials_per_config: 50
+  seeds: [0, 1, 2]

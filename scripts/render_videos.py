@@ -37,9 +37,8 @@ SETS = {
         ("Stage A: Dex3 source policy", "source", "dex3", SRC, {}),
         ("Stage B: retargeting only (grasp frame)", "retarget", "revo2", SRC,
          {"mode": "chain", "contact_aware": True, "grasp_frame": True}),
-        ("Stage C: + PPO residual (3-seed ensemble)", "residual", "revo2", SRC,
-         {"residual": ["checkpoints/revo2_gf_ppo_s0", "checkpoints/revo2_gf_ppo_s1", "checkpoints/revo2_gf_ppo_s2"],
-          "mode": "chain", "contact_aware": True, "grasp_frame": True}),
+        ("Stage C: + PPO residual (single model)", "residual", "revo2", SRC,
+         {"residual": "checkpoints/revo2_gf_ppo_distilled", "mode": "chain", "contact_aware": True, "grasp_frame": True}),
     ],
 }
 W, H, EVERY = 480, 360, 2          # 50 Hz control, every 2nd step -> 25 fps real time
@@ -63,6 +62,7 @@ def run(args):
     _load_stage_agents()
     import yaml
     M = yaml.safe_load((ROOT / "configs" / "eval_matrix.yaml").read_text())
+    M["configs"].update(yaml.safe_load((ROOT / "configs" / "heldout_extended.yaml").read_text())["configs"])
     env = HandoverEnv(hand, render_size=(H, W))
     agent = AGENTS[agent_name](hand=hand, ckpt=str(ROOT / ckpt), **kw)
     obs, info = env.reset(seed=seed, options={"config": M["configs"][cfg_name]})

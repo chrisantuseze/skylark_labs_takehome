@@ -1,5 +1,5 @@
 """Dex3 canonical held-object pose in the palm frame (source-side calibration: Stage A rollouts only)."""
-import sys, json; R="/home/scratch1/cheze/skylark_labs_project"; sys.path[:0]=[R, R+"/scripts"]
+import sys, json; R=str(__import__("pathlib").Path(__file__).resolve().parents[1]); sys.path[:0]=[R, R+"/scripts"]
 import numpy as np
 from envs.handover import HandoverEnv, PHASES
 from policies.mlp import MLPPolicy

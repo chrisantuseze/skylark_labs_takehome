@@ -67,9 +67,16 @@ OBJECTS = {
     "rod":       ("cylinder", (0.015, 0.12), 0.015),
     "thick_rod": ("cylinder", (0.020, 0.11), 0.020),
     "capsule":   ("capsule", (0.018, 0.10), 0.018),   # held-out
+    # Additional held-out objects (DEVIATIONS L24), added Dec 22 after the first test round. Each lies
+    # outside the training family on one axis: a new shape class (ellipsoid: curved, tapering
+    # cross-section), a thinner cross-section (rod radius 1.0 cm vs 1.3-2.3 cm in training) and a taller,
+    # thinner box (6 cm tall, 2 cm thick vs at most 4.4 x 2.8 cm in training).
+    "ellipsoid":  ("ellipsoid", (0.020, 0.12, 0.020), 0.020),
+    "thin_rod":   ("cylinder", (0.010, 0.12), 0.010),
+    "tall_plank": ("box", (0.010, 0.12, 0.030), 0.030),
 }
 TRAIN_OBJECTS = ("bar", "plank", "rod", "thick_rod")
-HELDOUT_OBJECTS = ("capsule",)
+HELDOUT_OBJECTS = ("capsule", "ellipsoid", "thin_rod", "tall_plank")
 ROT_LEAD_MAX = 0.35   # max angle between the commanded and the actual palm orientation (rad)
 GRASP_OFFSET = 0.07   # grasp points at +-7 cm along the long axis (right hand: -y end)
 
@@ -101,7 +108,7 @@ def obj_half_extents(name: str, size=None) -> tuple[float, float, float]:
     nominal geom size (per-episode size randomisation)."""
     kind, nominal, _ = OBJECTS[name]
     size = nominal if size is None else size
-    if kind == "box":
+    if kind in ("box", "ellipsoid"):
         return tuple(size[:3])
     r, h = size[0], size[1]
     return (r, h + (r if kind == "capsule" else 0.0), r)
@@ -303,15 +310,15 @@ class HandoverEnv(gym.Env):
         # object size randomisation (cross-section and length), collision bounds kept consistent
         kind = OBJECTS[self.obj][0]
         sc, ln = rng.uniform(*cfg.size_scale), rng.uniform(*cfg.length_scale)
-        if kind == "box":
+        if kind in ("box", "ellipsoid"):
             m.geom_size[g] *= [sc, ln, sc]
         else:
             m.geom_size[g, 0] *= sc; m.geom_size[g, 1] *= ln
         self.obj_extents = np.array(obj_half_extents(self.obj, m.geom_size[g]))
         # bounds in the geom frame (cylinders/capsules: axis = geom z)
-        ext_geom = self.obj_extents if kind == "box" else self.obj_extents[[0, 2, 1]]
+        ext_geom = self.obj_extents if kind in ("box", "ellipsoid") else self.obj_extents[[0, 2, 1]]
         m.geom_aabb[g] = [0, 0, 0, *ext_geom]
-        m.geom_rbound[g] = float(np.linalg.norm(ext_geom)) if kind == "box" else float(self.obj_extents[1] if kind == "capsule" else np.hypot(self.obj_extents[0], self.obj_extents[1]))
+        m.geom_rbound[g] = float(np.linalg.norm(ext_geom)) if kind == "box" else float(max(ext_geom)) if kind == "ellipsoid" else float(self.obj_extents[1] if kind == "capsule" else np.hypot(self.obj_extents[0], self.obj_extents[1]))
         # place active object on the support, park the rest
         half_h = self.obj_extents[2]
         xy = np.array(cfg.obj_xy) + rng.uniform(-cfg.obj_xy_noise, cfg.obj_xy_noise, 2)
@@ -567,7 +574,7 @@ class HandoverEnv(gym.Env):
         p = d.xpos[b]
         v = d.cvel[b]
         R = d.xmat[b].reshape(3, 3)
-        if OBJECTS[self.obj][0] in ("cylinder", "capsule"):
+        if OBJECTS[self.obj][0] in ("cylinder", "capsule", "ellipsoid"):
             upright = abs(R[2, 1]) < 0.26                    # long axis level within 15 deg (roll is a symmetry)
         else:
             upright = R[2, 2] > 0.9                          # box lies on its original face

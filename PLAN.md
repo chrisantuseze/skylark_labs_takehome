@@ -69,6 +69,11 @@
   - The PDF says learning *may* need a GPU; all learning here ran on CPU (allowed: "CPU components are acceptable"). Stated in the report.
 - **Dec 22: Day 5 ✅ DONE: full evaluation table and plots.** `results/RESULTS.md` (`scripts/make_results.py`) reports M1 per configuration with Wilson intervals, grasp/handover/task success, drops, unintended contacts, excess force, joint limits, fingertip and wrist error, completion time, latency (M4, re-measured for the final Stage B and C agents), cost (M5) and failure modes per stage (M6). Plots: `results/plots/success_by_stage.png`, `failure_modes.png`, `tracking_error.png`, `stageC_ppo_curve.png`.
 - **Dec 22 (night): optimisation and reviewer-proofing after Day 5.** Stage C is deployed as a 3-seed ensemble selected on a separate validation set (DEVIATIONS L21/L22): C5 goes from 72.9% to 96.7%, mean 99.2%, excess-force episodes from 8.0% to 0.7%. A challenger with hand-relative inputs and a force cost was rejected on validation (L23). Ablations: PPO from scratch with the same budget and source removed at test time both score 0%. Robustness sweep and stress tests are in `results/ROBUSTNESS.md`; answers to anticipated questions are in `docs/REVIEWER_QA.md`.
+- **Dec 23: a single deployed model and a broader held-out test.**
+  - The ensemble is distilled into one network (L25). Validation 100 / 100%; test 99.3% mean, C5 98.0%; inference 2.5 ms; 78% at +40 ms latency. Deployed: `checkpoints/revo2_gf_ppo_distilled`.
+  - Extended held-out set (L24): three new objects and four new poses, all stages reported. C 81.1% against A 85.6% and B 17.8%. C wins at the far and outer poses and loses on the thin rod and the near pose (FINDINGS §15).
+  - Hard-coded absolute paths removed from `measure_latency.py` and `calibrate_dex3_hold.py`.
+  - Videos re-rendered for C1–C12.
 
 ## 0. What the graders actually reward
 

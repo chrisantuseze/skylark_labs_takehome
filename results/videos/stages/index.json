@@ -13,7 +13,7 @@
     "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage C: + PPO residual (3-seed ensemble)",
+    "stage": "Stage C: + PPO residual (single model)",
     "outcome": "SUCCESS"
    }
   ]
@@ -32,7 +32,7 @@
     "outcome": "FAILED (stuck in reach)"
    },
    {
-    "stage": "Stage C: + PPO residual (3-seed ensemble)",
+    "stage": "Stage C: + PPO residual (single model)",
     "outcome": "SUCCESS"
    }
   ]
@@ -51,26 +51,7 @@
     "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage C: + PPO residual (3-seed ensemble)",
-    "outcome": "SUCCESS"
-   }
-  ]
- },
- {
-  "file": "C1_nominal_ep3.mp4",
-  "config": "C1_nominal",
-  "seed": 1000003,
-  "panels": [
-   {
-    "stage": "Stage A: Dex3 source policy",
-    "outcome": "SUCCESS"
-   },
-   {
-    "stage": "Stage B: retargeting only (grasp frame)",
-    "outcome": "FAILED (stuck in place)"
-   },
-   {
-    "stage": "Stage C: + PPO residual (3-seed ensemble)",
+    "stage": "Stage C: + PPO residual (single model)",
     "outcome": "SUCCESS"
    }
   ]
@@ -89,7 +70,7 @@
     "outcome": "DROPPED (release_R)"
    },
    {
-    "stage": "Stage C: + PPO residual (3-seed ensemble)",
+    "stage": "Stage C: + PPO residual (single model)",
     "outcome": "SUCCESS"
    }
   ]
@@ -108,7 +89,7 @@
     "outcome": "FAILED (stuck in place)"
    },
    {
-    "stage": "Stage C: + PPO residual (3-seed ensemble)",
+    "stage": "Stage C: + PPO residual (single model)",
     "outcome": "SUCCESS"
    }
   ]
@@ -127,26 +108,7 @@
     "outcome": "DROPPED (lift)"
    },
    {
-    "stage": "Stage C: + PPO residual (3-seed ensemble)",
-    "outcome": "SUCCESS"
-   }
-  ]
- },
- {
-  "file": "C2_pose_shift_ep3.mp4",
-  "config": "C2_pose_shift",
-  "seed": 1000003,
-  "panels": [
-   {
-    "stage": "Stage A: Dex3 source policy",
-    "outcome": "SUCCESS"
-   },
-   {
-    "stage": "Stage B: retargeting only (grasp frame)",
-    "outcome": "SUCCESS"
-   },
-   {
-    "stage": "Stage C: + PPO residual (3-seed ensemble)",
+    "stage": "Stage C: + PPO residual (single model)",
     "outcome": "SUCCESS"
    }
   ]
@@ -165,7 +127,7 @@
     "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage C: + PPO residual (3-seed ensemble)",
+    "stage": "Stage C: + PPO residual (single model)",
     "outcome": "SUCCESS"
    }
   ]
@@ -184,7 +146,7 @@
     "outcome": "FAILED (stuck in reach)"
    },
    {
-    "stage": "Stage C: + PPO residual (3-seed ensemble)",
+    "stage": "Stage C: + PPO residual (single model)",
     "outcome": "SUCCESS"
    }
   ]
@@ -203,26 +165,7 @@
     "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage C: + PPO residual (3-seed ensemble)",
-    "outcome": "SUCCESS"
-   }
-  ]
- },
- {
-  "file": "C3_physics_shift_ep3.mp4",
-  "config": "C3_physics_shift",
-  "seed": 1000003,
-  "panels": [
-   {
-    "stage": "Stage A: Dex3 source policy",
-    "outcome": "SUCCESS"
-   },
-   {
-    "stage": "Stage B: retargeting only (grasp frame)",
-    "outcome": "DROPPED (both_hold)"
-   },
-   {
-    "stage": "Stage C: + PPO residual (3-seed ensemble)",
+    "stage": "Stage C: + PPO residual (single model)",
     "outcome": "SUCCESS"
    }
   ]
@@ -241,7 +184,7 @@
     "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage C: + PPO residual (3-seed ensemble)",
+    "stage": "Stage C: + PPO residual (single model)",
     "outcome": "SUCCESS"
    }
   ]
@@ -260,7 +203,7 @@
     "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage C: + PPO residual (3-seed ensemble)",
+    "stage": "Stage C: + PPO residual (single model)",
     "outcome": "SUCCESS"
    }
   ]
@@ -279,26 +222,7 @@
     "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage C: + PPO residual (3-seed ensemble)",
-    "outcome": "SUCCESS"
-   }
-  ]
- },
- {
-  "file": "C4_heldout_object_ep3.mp4",
-  "config": "C4_heldout_object",
-  "seed": 1000003,
-  "panels": [
-   {
-    "stage": "Stage A: Dex3 source policy",
-    "outcome": "SUCCESS"
-   },
-   {
-    "stage": "Stage B: retargeting only (grasp frame)",
-    "outcome": "FAILED (stuck in place)"
-   },
-   {
-    "stage": "Stage C: + PPO residual (3-seed ensemble)",
+    "stage": "Stage C: + PPO residual (single model)",
     "outcome": "SUCCESS"
    }
   ]
@@ -317,7 +241,7 @@
     "outcome": "DROPPED (lift)"
    },
    {
-    "stage": "Stage C: + PPO residual (3-seed ensemble)",
+    "stage": "Stage C: + PPO residual (single model)",
     "outcome": "FAILED (stuck in place)"
    }
   ]
@@ -336,7 +260,7 @@
     "outcome": "FAILED (stuck in reach)"
    },
    {
-    "stage": "Stage C: + PPO residual (3-seed ensemble)",
+    "stage": "Stage C: + PPO residual (single model)",
     "outcome": "SUCCESS"
    }
   ]
@@ -355,15 +279,53 @@
     "outcome": "FAILED (stuck in grasp_R)"
    },
    {
-    "stage": "Stage C: + PPO residual (3-seed ensemble)",
+    "stage": "Stage C: + PPO residual (single model)",
     "outcome": "SUCCESS"
    }
   ]
  },
  {
-  "file": "C5_heldout_pose_ep3.mp4",
-  "config": "C5_heldout_pose",
-  "seed": 1000003,
+  "file": "C6_heldout_ellipsoid_ep0.mp4",
+  "config": "C6_heldout_ellipsoid",
+  "seed": 1000000,
+  "panels": [
+   {
+    "stage": "Stage A: Dex3 source policy",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage B: retargeting only (grasp frame)",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage C: + PPO residual (single model)",
+    "outcome": "SUCCESS"
+   }
+  ]
+ },
+ {
+  "file": "C6_heldout_ellipsoid_ep1.mp4",
+  "config": "C6_heldout_ellipsoid",
+  "seed": 1000001,
+  "panels": [
+   {
+    "stage": "Stage A: Dex3 source policy",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage B: retargeting only (grasp frame)",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage C: + PPO residual (single model)",
+    "outcome": "SUCCESS"
+   }
+  ]
+ },
+ {
+  "file": "C6_heldout_ellipsoid_ep2.mp4",
+  "config": "C6_heldout_ellipsoid",
+  "seed": 1000002,
   "panels": [
    {
     "stage": "Stage A: Dex3 source policy",
@@ -374,8 +336,350 @@
     "outcome": "DROPPED (lift)"
    },
    {
-    "stage": "Stage C: + PPO residual (3-seed ensemble)",
+    "stage": "Stage C: + PPO residual (single model)",
     "outcome": "SUCCESS"
+   }
+  ]
+ },
+ {
+  "file": "C7_heldout_thin_rod_ep0.mp4",
+  "config": "C7_heldout_thin_rod",
+  "seed": 1000000,
+  "panels": [
+   {
+    "stage": "Stage A: Dex3 source policy",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage B: retargeting only (grasp frame)",
+    "outcome": "FAILED (stuck in reach)"
+   },
+   {
+    "stage": "Stage C: + PPO residual (single model)",
+    "outcome": "DROPPED (both_hold)"
+   }
+  ]
+ },
+ {
+  "file": "C7_heldout_thin_rod_ep1.mp4",
+  "config": "C7_heldout_thin_rod",
+  "seed": 1000001,
+  "panels": [
+   {
+    "stage": "Stage A: Dex3 source policy",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage B: retargeting only (grasp frame)",
+    "outcome": "DROPPED (lift)"
+   },
+   {
+    "stage": "Stage C: + PPO residual (single model)",
+    "outcome": "SUCCESS"
+   }
+  ]
+ },
+ {
+  "file": "C7_heldout_thin_rod_ep2.mp4",
+  "config": "C7_heldout_thin_rod",
+  "seed": 1000002,
+  "panels": [
+   {
+    "stage": "Stage A: Dex3 source policy",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage B: retargeting only (grasp frame)",
+    "outcome": "DROPPED (lift)"
+   },
+   {
+    "stage": "Stage C: + PPO residual (single model)",
+    "outcome": "SUCCESS"
+   }
+  ]
+ },
+ {
+  "file": "C8_heldout_tall_plank_ep0.mp4",
+  "config": "C8_heldout_tall_plank",
+  "seed": 1000000,
+  "panels": [
+   {
+    "stage": "Stage A: Dex3 source policy",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage B: retargeting only (grasp frame)",
+    "outcome": "FAILED (stuck in place)"
+   },
+   {
+    "stage": "Stage C: + PPO residual (single model)",
+    "outcome": "SUCCESS"
+   }
+  ]
+ },
+ {
+  "file": "C8_heldout_tall_plank_ep1.mp4",
+  "config": "C8_heldout_tall_plank",
+  "seed": 1000001,
+  "panels": [
+   {
+    "stage": "Stage A: Dex3 source policy",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage B: retargeting only (grasp frame)",
+    "outcome": "FAILED (stuck in grasp_R)"
+   },
+   {
+    "stage": "Stage C: + PPO residual (single model)",
+    "outcome": "SUCCESS"
+   }
+  ]
+ },
+ {
+  "file": "C8_heldout_tall_plank_ep2.mp4",
+  "config": "C8_heldout_tall_plank",
+  "seed": 1000002,
+  "panels": [
+   {
+    "stage": "Stage A: Dex3 source policy",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage B: retargeting only (grasp frame)",
+    "outcome": "FAILED (stuck in reach)"
+   },
+   {
+    "stage": "Stage C: + PPO residual (single model)",
+    "outcome": "SUCCESS"
+   }
+  ]
+ },
+ {
+  "file": "C9_heldout_pose_near_ep0.mp4",
+  "config": "C9_heldout_pose_near",
+  "seed": 1000000,
+  "panels": [
+   {
+    "stage": "Stage A: Dex3 source policy",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage B: retargeting only (grasp frame)",
+    "outcome": "FAILED (stuck in reach)"
+   },
+   {
+    "stage": "Stage C: + PPO residual (single model)",
+    "outcome": "DROPPED (both_hold)"
+   }
+  ]
+ },
+ {
+  "file": "C9_heldout_pose_near_ep1.mp4",
+  "config": "C9_heldout_pose_near",
+  "seed": 1000001,
+  "panels": [
+   {
+    "stage": "Stage A: Dex3 source policy",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage B: retargeting only (grasp frame)",
+    "outcome": "FAILED (stuck in reach)"
+   },
+   {
+    "stage": "Stage C: + PPO residual (single model)",
+    "outcome": "SUCCESS"
+   }
+  ]
+ },
+ {
+  "file": "C9_heldout_pose_near_ep2.mp4",
+  "config": "C9_heldout_pose_near",
+  "seed": 1000002,
+  "panels": [
+   {
+    "stage": "Stage A: Dex3 source policy",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage B: retargeting only (grasp frame)",
+    "outcome": "FAILED (stuck in reach)"
+   },
+   {
+    "stage": "Stage C: + PPO residual (single model)",
+    "outcome": "SUCCESS"
+   }
+  ]
+ },
+ {
+  "file": "C10_heldout_pose_far_ep0.mp4",
+  "config": "C10_heldout_pose_far",
+  "seed": 1000000,
+  "panels": [
+   {
+    "stage": "Stage A: Dex3 source policy",
+    "outcome": "DROPPED (lift)"
+   },
+   {
+    "stage": "Stage B: retargeting only (grasp frame)",
+    "outcome": "DROPPED (lift)"
+   },
+   {
+    "stage": "Stage C: + PPO residual (single model)",
+    "outcome": "SUCCESS"
+   }
+  ]
+ },
+ {
+  "file": "C10_heldout_pose_far_ep1.mp4",
+  "config": "C10_heldout_pose_far",
+  "seed": 1000001,
+  "panels": [
+   {
+    "stage": "Stage A: Dex3 source policy",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage B: retargeting only (grasp frame)",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage C: + PPO residual (single model)",
+    "outcome": "SUCCESS"
+   }
+  ]
+ },
+ {
+  "file": "C10_heldout_pose_far_ep2.mp4",
+  "config": "C10_heldout_pose_far",
+  "seed": 1000002,
+  "panels": [
+   {
+    "stage": "Stage A: Dex3 source policy",
+    "outcome": "DROPPED (reach)"
+   },
+   {
+    "stage": "Stage B: retargeting only (grasp frame)",
+    "outcome": "FAILED (stuck in grasp_R)"
+   },
+   {
+    "stage": "Stage C: + PPO residual (single model)",
+    "outcome": "SUCCESS"
+   }
+  ]
+ },
+ {
+  "file": "C11_heldout_pose_outer_ep0.mp4",
+  "config": "C11_heldout_pose_outer",
+  "seed": 1000000,
+  "panels": [
+   {
+    "stage": "Stage A: Dex3 source policy",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage B: retargeting only (grasp frame)",
+    "outcome": "DROPPED (lift)"
+   },
+   {
+    "stage": "Stage C: + PPO residual (single model)",
+    "outcome": "SUCCESS"
+   }
+  ]
+ },
+ {
+  "file": "C11_heldout_pose_outer_ep1.mp4",
+  "config": "C11_heldout_pose_outer",
+  "seed": 1000001,
+  "panels": [
+   {
+    "stage": "Stage A: Dex3 source policy",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage B: retargeting only (grasp frame)",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage C: + PPO residual (single model)",
+    "outcome": "SUCCESS"
+   }
+  ]
+ },
+ {
+  "file": "C11_heldout_pose_outer_ep2.mp4",
+  "config": "C11_heldout_pose_outer",
+  "seed": 1000002,
+  "panels": [
+   {
+    "stage": "Stage A: Dex3 source policy",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage B: retargeting only (grasp frame)",
+    "outcome": "DROPPED (both_hold)"
+   },
+   {
+    "stage": "Stage C: + PPO residual (single model)",
+    "outcome": "SUCCESS"
+   }
+  ]
+ },
+ {
+  "file": "C12_heldout_pose_inner_ep0.mp4",
+  "config": "C12_heldout_pose_inner",
+  "seed": 1000000,
+  "panels": [
+   {
+    "stage": "Stage A: Dex3 source policy",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage B: retargeting only (grasp frame)",
+    "outcome": "DROPPED (lift)"
+   },
+   {
+    "stage": "Stage C: + PPO residual (single model)",
+    "outcome": "FAILED (stuck in place)"
+   }
+  ]
+ },
+ {
+  "file": "C12_heldout_pose_inner_ep1.mp4",
+  "config": "C12_heldout_pose_inner",
+  "seed": 1000001,
+  "panels": [
+   {
+    "stage": "Stage A: Dex3 source policy",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage B: retargeting only (grasp frame)",
+    "outcome": "FAILED (stuck in reach)"
+   },
+   {
+    "stage": "Stage C: + PPO residual (single model)",
+    "outcome": "SUCCESS"
+   }
+  ]
+ },
+ {
+  "file": "C12_heldout_pose_inner_ep2.mp4",
+  "config": "C12_heldout_pose_inner",
+  "seed": 1000002,
+  "panels": [
+   {
+    "stage": "Stage A: Dex3 source policy",
+    "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage B: retargeting only (grasp frame)",
+    "outcome": "FAILED (stuck in reach)"
+   },
+   {
+    "stage": "Stage C: + PPO residual (single model)",
+    "outcome": "DROPPED (both_hold)"
    }
   ]
  }
