@@ -493,6 +493,7 @@ class HandoverEnv(gym.Env):
         ev["hand_table_steps"] += ht
         ev["max_contact_force"] = max(ev["max_contact_force"], max_f)
         ev["excess_force_steps"] += max_f > 15.0
+        self.last_max_f = max_f
         m, d = self.model, self.data
         for s in SIDES:
             for j in self.arm_jid[s]:

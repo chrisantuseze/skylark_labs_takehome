@@ -31,12 +31,49 @@ RES_RATE = 0.0
 DROP_PENALTY = 5.0
 
 
+FORCE_FREE = 12.0   # N: contact force below this is free; the env counts > 15 N as excess
+WORLD_GROUPS = ("arm_q", "arm_qd", "palm_pos", "palm_rot")
+WORLD_KEYS = ("obj_pos", "obj_rot", "target", "handover")
+
+
+def _rot6(c):
+    c0, c1 = c[0:3], c[3:6]
+    return np.stack([c0, c1, np.cross(c0, c1)], axis=-1)
+
+
+def local_features(o_src, L):
+    """'local' residual input: the source observation with every world-frame quantity zeroed,
+    plus the object rotation, target and handover point expressed in each palm frame. The
+    correction can then depend on the hand-object relation but not on where the object is."""
+    o = o_src.copy()
+    ro = _rot6(o_src[L["obj_rot"]])
+    rel = []
+    for s in SIDES:
+        rp = _rot6(o_src[L[f"{s}_palm_rot"]]); pp = o_src[L[f"{s}_palm_pos"]]
+        rr = rp.T @ ro
+        rel += [rr[:, 0], rr[:, 1], rp.T @ (o_src[L["target"]] - pp), rp.T @ (o_src[L["handover"]] - pp)]
+        for g in WORLD_GROUPS:
+            o[L[f"{s}_{g}"]] = 0.0
+    for k in WORLD_KEYS:
+        o[L[k]] = 0.0
+    return np.concatenate([o] + rel)
+
+
+def residual_input(variant, obs, o_src, a_src, extra, L_src):
+    """Residual-policy input for each variant (shared by the training env and the agent)."""
+    if variant.get("no_source"):
+        return obs.astype(np.float32)
+    head = local_features(o_src, L_src) if variant.get("local") else o_src
+    return np.concatenate([head, a_src] + [obs[sl] for sl in extra]).astype(np.float32)
+
+
 class ResidualRevo2Env(gym.Env):
     metadata = {"render_modes": []}
 
     def __init__(self, source_ckpt: str, retarget_kw: dict | None = None, config: dict | None = None,
-                 res_cost: float = RES_COST):
-        self.res_cost = res_cost
+                 res_cost: float = RES_COST, no_source: bool = False, local: bool = False, force_cost: float = 0.0):
+        self.res_cost, self.force_cost = res_cost, force_cost
+        self.variant = dict(no_source=no_source, local=local)
         import torch
         from policies.mlp import MLPPolicy
         from policies.retarget import Retargeter
@@ -48,19 +85,24 @@ class ResidualRevo2Env(gym.Env):
         self.nh = self.env.n_hand
         L = self.env.obs_layout()
         self.extra = [L[f"{s}_{k}"] for s in SIDES for k in ("hand_q", "touch")]
-        n_obs = self.rt.src_dim + self.src.act_dim + sum(sl.stop - sl.start for sl in self.extra)
-        self.observation_space = gym.spaces.Box(-np.inf, np.inf, (n_obs,), np.float32)
+        self.L_src = _dex3_layout()
         self.action_space = gym.spaces.Box(-1.0, 1.0, (2 * (6 + self.nh),), np.float32)
         scale = np.concatenate([[PALM_SCALE] * 6 + [HAND_SCALE] * self.nh] * 2)
-        self.scale = scale.astype(np.float32)
+        self.scale = (np.ones_like(scale) if no_source else scale).astype(np.float32)
+        obs0, _ = self.env.reset(seed=0, options={"config": config} if config is not None else None)
+        self.rt.reset()
+        n_obs = len(self._residual_obs(obs0))
+        self.observation_space = gym.spaces.Box(-np.inf, np.inf, (n_obs,), np.float32)
         self._rng = np.random.default_rng()
 
     def _residual_obs(self, obs):
+        if self.variant["no_source"]:          # from-scratch baseline: no source policy at all
+            self._a_base = np.zeros(self.action_space.shape, np.float32)
+            return residual_input(self.variant, obs, None, None, self.extra, self.L_src)
         o_src = self.rt.obs_to_source(obs)
         a_src = self.src.act(o_src)
         self._a_base = self.rt.action_to_target(a_src)
-        ex = np.concatenate([obs[sl] for sl in self.extra])
-        return np.concatenate([o_src, a_src, ex]).astype(np.float32)
+        return residual_input(self.variant, obs, o_src, a_src, self.extra, self.L_src)
 
     def reset(self, *, seed=None, options=None):
         if seed is not None:
@@ -83,9 +125,21 @@ class ResidualRevo2Env(gym.Env):
         if info["events"]["drop"]:
             r -= DROP_PENALTY - 2.0
         r -= self.res_cost * float(np.sum(res ** 2)) / 6.0
+        if self.force_cost:
+            r -= self.force_cost * max(0.0, getattr(self.env, "last_max_f", 0.0) - FORCE_FREE) / 10.0
         r -= RES_RATE * float(np.sum((res - self._prev_res) ** 2))
         self._prev_res = res
         return self._residual_obs(obs), r, term, trunc, info
+
+
+_LAYOUT = {}
+
+
+def _dex3_layout():
+    """Observation layout of the source (Dex3) policy, which obs_to_source produces."""
+    if "dex3" not in _LAYOUT:
+        _LAYOUT["dex3"] = HandoverEnv("dex3").obs_layout()
+    return _LAYOUT["dex3"]
 
 
 class ResidualAgent:
@@ -100,17 +154,25 @@ class ResidualAgent:
         assert hand == "revo2"
         import pathlib, pickle
         self.src = MLPPolicy.load(ckpt)
-        rdir = pathlib.Path(residual)
+        # residual: one checkpoint directory, or a list of them (ensemble: the corrections are averaged)
+        dirs = [pathlib.Path(r) for r in (residual if isinstance(residual, (list, tuple)) else [residual])]
+        rdir = dirs[0]
         name = kw.get("which", "")
-        self.model = PPO.load(rdir / f"ppo{name}", device="cpu")
-        with open(rdir / f"vecnorm{name}.pkl", "rb") as f:
-            vn = pickle.load(f)
-        self.obs_mean, self.obs_var = vn.obs_rms.mean.astype(np.float32), vn.obs_rms.var.astype(np.float32)
-        self.clip_obs, self.eps = vn.clip_obs, vn.epsilon
+        self.members = []
+        for d in dirs:
+            with open(d / f"vecnorm{name}.pkl", "rb") as f:
+                vn = pickle.load(f)
+            self.members.append((PPO.load(d / f"ppo{name}", device="cpu"), vn.obs_rms.mean.astype(np.float32),
+                                 vn.obs_rms.var.astype(np.float32), vn.clip_obs, vn.epsilon))
+        self.zero_source = bool(kw.get("zero_source", False))   # ablation: drop the source action from the command
         self.kw = dict(mode=mode, rp=rp, depth_offset=depth_offset, contact_aware=contact_aware)
         if grasp_frame:
             self.kw["grasp_frame"] = True
         self.rt = None
+        meta = rdir / "meta.json"
+        m = __import__("json").loads(meta.read_text()) if meta.exists() else {}
+        self.variant = dict(no_source=bool(m.get("no_source")), local=bool(m.get("local")))
+        self.L_src = _dex3_layout()
 
     def reset(self, env):
         from policies.retarget import Retargeter
@@ -121,15 +183,26 @@ class ResidualAgent:
             self.extra = [L[f"{s}_{k}"] for s in SIDES for k in ("hand_q", "touch")]
             n = env.n_hand
             self.scale = np.concatenate([[PALM_SCALE] * 6 + [HAND_SCALE] * n] * 2).astype(np.float32)
+            if self.variant["no_source"]:
+                self.scale = np.ones_like(self.scale)
         self.rt.reset()
 
     def act(self, obs):
-        o_src = self.rt.obs_to_source(obs)
-        a_src = self.src.act(o_src)
-        base = self.rt.action_to_target(a_src)
-        ro = np.concatenate([o_src, a_src] + [obs[sl] for sl in self.extra]).astype(np.float32)
-        ro = np.clip((ro - self.obs_mean) / np.sqrt(self.obs_var + self.eps), -self.clip_obs, self.clip_obs)
-        res, _ = self.model.predict(ro.astype(np.float32), deterministic=True)
+        if self.variant["no_source"]:
+            o_src = a_src = None
+            base = np.zeros_like(self.scale)
+        else:
+            o_src = self.rt.obs_to_source(obs)
+            a_src = self.src.act(o_src)
+            base = self.rt.action_to_target(a_src)
+        ro = residual_input(self.variant, obs, o_src, a_src, self.extra, self.L_src)
+        rs = []
+        for model, mu, var, clip, eps in self.members:
+            x = np.clip((ro - mu) / np.sqrt(var + eps), -clip, clip)
+            rs.append(np.clip(model.predict(x.astype(np.float32), deterministic=True)[0], -1, 1))
+        res = np.mean(rs, axis=0)
+        if self.zero_source:
+            base = np.zeros_like(base)
         self.last_res = res
         self.last_base = base
         return np.clip(base + self.scale * np.clip(res, -1, 1), -1, 1)

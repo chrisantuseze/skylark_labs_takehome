@@ -24,7 +24,7 @@ def run(args):
     if "env" not in _W:
         _W["env"] = HandoverEnv("revo2")
         cls = ResidualAgent if akw.pop("ppo", False) else ResidualBCAgent
-        _W["ag"] = cls("revo2", str(ROOT / "checkpoints/dex3_source_v3.pt"), residual=str(ROOT / resdir), **akw)
+        _W["ag"] = cls("revo2", str(ROOT / "checkpoints/dex3_source_v3.pt"), residual=[str(ROOT / d) for d in resdir.split(",")] if "," in resdir else str(ROOT / resdir), **akw)
     env, ag = _W["env"], _W["ag"]
     obs, _ = env.reset(seed=seed, options={"config": cfg}); ag.reset(env)
     n = env.n_hand; palm = np.r_[0:6, 6 + n:12 + n]; hand = np.r_[6:6 + n, 12 + n:12 + 2 * n]

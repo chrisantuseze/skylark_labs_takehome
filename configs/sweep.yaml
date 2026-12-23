@@ -1,0 +1,208 @@
+# Generalisation sweep (diagnostic only, never used for selection): object yaw (deg) at the nominal position,
+# and object x (m) at near-zero yaw. Training range: yaw +-30 deg, x 0.27-0.37.
+configs:
+  yaw_-50:
+    objects:
+    - bar
+    - plank
+    - rod
+    - thick_rod
+    obj_xy_noise: 0.01
+    obj_yaw_range:
+    - -0.9162978572970231
+    - -0.8290313946973066
+  yaw_-40:
+    objects:
+    - bar
+    - plank
+    - rod
+    - thick_rod
+    obj_xy_noise: 0.01
+    obj_yaw_range:
+    - -0.7417649320975901
+    - -0.6544984694978736
+  yaw_-30:
+    objects:
+    - bar
+    - plank
+    - rod
+    - thick_rod
+    obj_xy_noise: 0.01
+    obj_yaw_range:
+    - -0.5672320068981571
+    - -0.4799655442984406
+  yaw_-20:
+    objects:
+    - bar
+    - plank
+    - rod
+    - thick_rod
+    obj_xy_noise: 0.01
+    obj_yaw_range:
+    - -0.39269908169872414
+    - -0.30543261909900765
+  yaw_-10:
+    objects:
+    - bar
+    - plank
+    - rod
+    - thick_rod
+    obj_xy_noise: 0.01
+    obj_yaw_range:
+    - -0.2181661564992912
+    - -0.1308996938995747
+  yaw_+0:
+    objects:
+    - bar
+    - plank
+    - rod
+    - thick_rod
+    obj_xy_noise: 0.01
+    obj_yaw_range:
+    - -0.04363323129985824
+    - 0.04363323129985824
+  yaw_+10:
+    objects:
+    - bar
+    - plank
+    - rod
+    - thick_rod
+    obj_xy_noise: 0.01
+    obj_yaw_range:
+    - 0.1308996938995747
+    - 0.2181661564992912
+  yaw_+20:
+    objects:
+    - bar
+    - plank
+    - rod
+    - thick_rod
+    obj_xy_noise: 0.01
+    obj_yaw_range:
+    - 0.30543261909900765
+    - 0.39269908169872414
+  yaw_+30:
+    objects:
+    - bar
+    - plank
+    - rod
+    - thick_rod
+    obj_xy_noise: 0.01
+    obj_yaw_range:
+    - 0.4799655442984406
+    - 0.5672320068981571
+  yaw_+40:
+    objects:
+    - bar
+    - plank
+    - rod
+    - thick_rod
+    obj_xy_noise: 0.01
+    obj_yaw_range:
+    - 0.6544984694978736
+    - 0.7417649320975901
+  yaw_+50:
+    objects:
+    - bar
+    - plank
+    - rod
+    - thick_rod
+    obj_xy_noise: 0.01
+    obj_yaw_range:
+    - 0.8290313946973066
+    - 0.9162978572970231
+  x_0.24:
+    objects:
+    - bar
+    - plank
+    - rod
+    - thick_rod
+    obj_xy:
+    - 0.24
+    - -0.1
+    obj_xy_noise: 0.005
+    obj_yaw_range:
+    - -0.1
+    - 0.1
+  x_0.27:
+    objects:
+    - bar
+    - plank
+    - rod
+    - thick_rod
+    obj_xy:
+    - 0.27
+    - -0.1
+    obj_xy_noise: 0.005
+    obj_yaw_range:
+    - -0.1
+    - 0.1
+  x_0.30:
+    objects:
+    - bar
+    - plank
+    - rod
+    - thick_rod
+    obj_xy:
+    - 0.3
+    - -0.1
+    obj_xy_noise: 0.005
+    obj_yaw_range:
+    - -0.1
+    - 0.1
+  x_0.33:
+    objects:
+    - bar
+    - plank
+    - rod
+    - thick_rod
+    obj_xy:
+    - 0.33
+    - -0.1
+    obj_xy_noise: 0.005
+    obj_yaw_range:
+    - -0.1
+    - 0.1
+  x_0.36:
+    objects:
+    - bar
+    - plank
+    - rod
+    - thick_rod
+    obj_xy:
+    - 0.36
+    - -0.1
+    obj_xy_noise: 0.005
+    obj_yaw_range:
+    - -0.1
+    - 0.1
+  x_0.39:
+    objects:
+    - bar
+    - plank
+    - rod
+    - thick_rod
+    obj_xy:
+    - 0.39
+    - -0.1
+    obj_xy_noise: 0.005
+    obj_yaw_range:
+    - -0.1
+    - 0.1
+  x_0.42:
+    objects:
+    - bar
+    - plank
+    - rod
+    - thick_rod
+    obj_xy:
+    - 0.42
+    - -0.1
+    obj_xy_noise: 0.005
+    obj_yaw_range:
+    - -0.1
+    - 0.1
+eval:
+  trials_per_config: 24
+  seeds:
+  - 20
