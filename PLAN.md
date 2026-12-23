@@ -74,6 +74,7 @@
   - Extended held-out set (L24): three new objects and four new poses, all stages reported. C 81.1% against A 85.6% and B 17.8%. C wins at the far and outer poses and loses on the thin rod and the near pose (FINDINGS §15).
   - Hard-coded absolute paths removed from `measure_latency.py` and `calibrate_dex3_hold.py`.
   - Videos re-rendered for C1–C12.
+- **Dec 23: Day 6 ✅ (except submission).** Pushed to the public GitHub repo. Report (`report/REPORT.md`, 5-page PDF), architecture diagram, sim-to-real plan, Makefile targets for every stage (QUICK mode), model card for the deployed Stage C, Python licence pass in `THIRD_PARTY.md`. Clean-clone test: 24 tests pass; quick A/B/C evaluation reproduces the committed episodes.
 
 ## 0. What the graders actually reward
 
@@ -234,17 +235,18 @@ Stage A uses the same loop with the Dex3 model and identity retargeting.
   - *Done differently:* each MP4 shows the stages side by side on the same evaluation seed (2 episodes per configuration, not hand-picked), so successes and failures appear as they occur. No separate montage.
 - [x] **Plots:** success by stage × config (grouped bars with CIs), failure-mode stacked bars, the training curve, tracking-error boxplots, and the fingertip workspace overlay.
 
-### Day 6: Sun Dec 27: write-up, reproducibility, submit
-- [ ] **Technical report** (`report/REPORT.md` → PDF, 4–6 pages): source checkpoint card (embodiment, obs/action spaces, 50 Hz, task distribution); spec table; correspondence table; a "retained / frozen / retargeted / replaced / fine-tuned" table; results table; failure analysis explaining why B fails and what C fixed; limitations and deviations.
-- [ ] **Architecture diagram** (draw.io/Excalidraw export of §2).
-- [ ] **Sim-to-real deployment plan** (`report/SIM2REAL.md`):
+### Day 6: Sun Dec 27: write-up, reproducibility, submit ✅ DONE (Dec 23) except submission
+- [x] **Technical report** (`report/REPORT.md` → `report/REPORT.pdf`, 5 pages; `make report`): source checkpoint card (embodiment, obs/action spaces, 50 Hz, task distribution); spec table; correspondence table; a "retained / frozen / retargeted / replaced / fine-tuned" table; results table; failure analysis explaining why B fails and what C fixed; limitations and deviations.
+- [x] **Architecture diagram**: `report/architecture.png`, drawn by `scripts/make_architecture.py` (reproducible, not a hand export).
+- [x] **Sim-to-real deployment plan** (`report/SIM2REAL.md`; risks ranked by the measured stress tests):
   - *Calibration:* hand zero offsets and coupling ratios, Revo2 mount-transform measurement, tactile thresholds, camera/mocap for object pose.
   - *Control rate:* 50 Hz policy, hand command bus (RS485/CAN FD via `brainco_hand_service` → DDS), arm via `unitree_sdk2` low-level at 500 Hz.
   - *Latency:* measure end-to-end, then add latency/actuator delay randomization in sim to match.
   - *Safety limits:* joint, velocity, and torque clamps, contact force cap via tactile, e-stop, workspace box, residual magnitude clamp.
   - *Staged validation:* (1) hand-only on the bench, replaying retargeted trajectories; (2) G1 arms in the air with no object; (3) single-hand grasp; (4) handover with a soft object; (5) full eval set. Each stage has go/no-go metrics.
-- [ ] **Reproducibility check:** run a fresh clone in a fresh conda env, `make eval-A eval-B eval-C` reproduces the table from released checkpoints. Pin all external repos (commit hashes) in `THIRD_PARTY.md` with licenses.
-- [ ] Complete the submission checklist from the PDF (§7). Submit.
+- [x] **Reproducibility check** (done with the existing env, not a new one; episodes identical to the committed files): run a fresh clone in a fresh conda env, `make eval-A eval-B eval-C` reproduces the table from released checkpoints. Pin all external repos (commit hashes) in `THIRD_PARTY.md` with licenses.
+- [x] Complete the submission checklist from the PDF (§7).
+- [ ] Submit (the candidate).
 - [ ] *(Bonus, only if 2+ hours remain)* Assignment 2 pipeline write-up, 2 pages, design only (§8).
 
 ---
@@ -301,13 +303,13 @@ skylark-g1-revo2/
 ---
 
 ## 7. Submission checklist (from PDF §03), mapped to this plan
-- [ ] Repo access works and the README names the assignment (Day 6)
-- [ ] Environment reproducible: `environment.yml` + Makefile + clean-clone test (Day 6)
-- [ ] Source checkpoint and all external repos versioned and licensed: `THIRD_PARTY.md` (Days 0–6)
-- [ ] Baseline / retarget-only / fine-tuned clearly separated: Stages A/B/C in table, plots, videos (Day 5)
-- [ ] Every test configuration has a labeled video and a quantitative row (Day 5)
-- [ ] Architecture, training configs, checkpoints, eval scripts, failure analysis included (Days 3–6)
-- [ ] Limitations and deviations stated explicitly (Day 6)
+- [x] Repo access works and the README names the assignment (public: github.com/chrisantuseze/skylark_labs_takehome)
+- [x] Environment reproducible: `environment.yml` + `requirements.lock.txt` + Makefile + clean-clone test
+- [x] Source checkpoint and all external repos versioned and licensed: `THIRD_PARTY.md`, model cards
+- [x] Baseline / retarget-only / fine-tuned clearly separated: Stages A/B/C in table, plots, videos
+- [x] Every test configuration (C1–C12) has labeled videos and a quantitative row
+- [x] Architecture, training configs, checkpoints, eval scripts, failure analysis included
+- [x] Limitations and deviations stated explicitly (`DEVIATIONS.md`, report §7)
 
 ---
 

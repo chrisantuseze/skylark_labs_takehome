@@ -20,7 +20,7 @@ C_SEEDS := checkpoints/revo2_gf_ppo_s0 checkpoints/revo2_gf_ppo_s1 checkpoints/r
 EVAL := $(PY) scripts/eval_policy.py --procs $(PROCS) $(TRIALS)
 
 .PHONY: setup third_party assets test spec render train-A train-C distill-C \
-        eval-A eval-B eval-C eval-ext validate results latency videos
+        eval-A eval-B eval-C eval-ext validate results latency videos report
 
 setup:        ## create conda env, then pin every Python package to the exact versions used (requirements.lock.txt)
 	conda env create -f environment.yml || conda env update -f environment.yml
@@ -37,9 +37,9 @@ render: assets
 	$(PY) scripts/render_hands.py
 
 ## ---- training (optional: every checkpoint below is released in checkpoints/) ----
-train-A:      ## Stage 0: Dex3 source policy (BC + DAgger from the scripted expert), about 1 h
+train-A:      ## Stage 0: Dex3 source policy (BC + DAgger from the scripted expert)
 	$(PY) scripts/train_source.py --mix takeover --mask arm_q,arm_qd --device cpu --out checkpoints/dex3_source_retrained.pt
-train-C:      ## Stage C: 3 PPO residual seeds on the frozen source + grasp-frame retargeting, about 2 h each
+train-C:      ## Stage C: 3 PPO residual seeds on the frozen source + grasp-frame retargeting, 2-4.5 h each on CPU
 	for s in 0 1 2; do $(PY) scripts/train_residual.py --mode chain --contact-aware --grasp-frame --steps 10000000 \
 	  --n-envs 36 --seed $$s --log-std -1.5 --out checkpoints/revo2_gf_ppo_s$$s; done
 distill-C:    ## Stage C: distil the 3 seeds into the single deployed network, about 15 min
@@ -71,3 +71,7 @@ latency:      ## M4: per-step inference time
 videos:       ## labeled A/B/C side-by-side videos, CPU rendering (keep LP_NUM_THREADS low on shared machines)
 	LP_NUM_THREADS=1 $(PY) scripts/render_videos.py --set stages --n 3 --procs 16 \
 	  --configs C1_nominal,C2_pose_shift,C3_physics_shift,C4_heldout_object,C5_heldout_pose,C6_heldout_ellipsoid,C7_heldout_thin_rod,C8_heldout_tall_plank,C9_heldout_pose_near,C10_heldout_pose_far,C11_heldout_pose_outer,C12_heldout_pose_inner
+report:       ## architecture diagram + report/REPORT.pdf (pandoc + pdflatex)
+	$(PY) scripts/make_architecture.py
+	cd report && sed 's|!\[Architecture\](architecture.png)|![Architecture: grey frozen, green retargeted (fixed maps), amber trained (Stage C only), blue replaced hands.](architecture.png){width=100%}|' REPORT.md \
+	  | pandoc -f markdown -o REPORT.pdf --pdf-engine=pdflatex -H pdf_header.tex -V geometry:margin=1.6cm -V fontsize=10pt -V colorlinks=true --resource-path=.

@@ -32,7 +32,9 @@ RUNS = {
     "Stage A (Dex3 source)": (["stageA.json"], None),
     "Stage B before (chain_contact)": (["stageB_chain_contact.json"], None),
     "Stage B (grasp frame, final)": (["stageB_grasp_frame.json"], None),
-    "**Stage C final: PPO residual on grasp-frame base**": (["stageC_ppo_s0.json", "stageC_ppo_s1.json", "stageC_ppo_s2.json"], None),
+    "**Stage C final: single network (3 PPO seeds distilled), grasp-frame base**": (["stageC_ppo_distilled.json"], None),
+    "Stage C, 3-seed ensemble (distillation teacher)": (["stageC_ppo_ens.json"], None),
+    "Stage C, PPO residual, 3 seeds pooled": (["stageC_ppo_s0.json", "stageC_ppo_s1.json", "stageC_ppo_s2.json"], None),
     "Stage C, PPO residual seed 0 only": (["stageC_ppo_s0.json"], None),
     "Comparison: teacher adapter +-0.25, grasp-frame base (3 seeds)": (["stageC_adapter_s0.json", "stageC_adapter_s1.json", "stageC_adapter_s2.json"], None),
     "Comparison: teacher residual unbounded, grasp-frame base (1 seed)": (["stageC_gf_residual_s0.json"], None),
@@ -68,6 +70,12 @@ for i in range(3):
         c = json.loads(f.read_text())[-1]
         cost.append(dict(run=f"PPO residual seed {i} ({m.get('n_envs')} parallel envs)", sim_steps=c["steps"],
                          sim_episodes=c["episodes"], wall_s=round(c["wall_s"]), real_or_teleop_samples=0))
+dm = meta("checkpoints/revo2_gf_ppo_distilled/meta.json")
+if dm.get("distill"):
+    h = dm["distill"]["history"]
+    cost.append(dict(run="distillation of the 3 seeds into one network (40 workers)", sim_steps=sum(x["steps_round"] for x in h),
+                     sim_episodes=dm["distill"]["rounds"] * dm["distill"]["episodes_per_round"], wall_s=round(h[-1]["wall_s"]),
+                     real_or_teleop_samples=dm["real_or_teleop_samples"]))
 md = ["# Stage C summary", "", "Success rate (%) per config: 150 episodes (50 trials × 3 evaluation seeds) per trained policy, pooled over training seeds where several; brackets: 95% Wilson interval over the pooled episodes.", ""] + lines
 md += ["", "## Adaptation cost (M5)", "", "| Run | simulated steps | simulated episodes | wall clock | real / teleop samples |", "|---|---|---|---|---|"]
 md += [f"| {c['run']} | {c['sim_steps']:,} | {c['sim_episodes']:,} | {c['wall_s'] / 60:.0f} min (CPU) | {c['real_or_teleop_samples']} |" for c in cost]
