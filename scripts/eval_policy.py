@@ -127,6 +127,51 @@ def _load_stage_agents():
 _W = {}
 
 
+class Perturbed:
+    """Evaluation-time stress test around any agent (sim-to-real checks; nothing is trained on it).
+    _latency: actions reach the robot this many 20 ms control steps late.
+    _obj_noise: Gaussian noise (m, per step) on the observed object position, as from a perception system;
+                the object-in-palm vectors get the same world offset rotated into each palm frame.
+    _obj_bias: a constant per-episode offset of that size (calibration error)."""
+
+    def __init__(self, agent, latency=0, obj_noise=0.0, obj_bias=0.0):
+        self.agent, self.latency, self.noise, self.bias = agent, int(latency), float(obj_noise), float(obj_bias)
+
+    def reset(self, env):
+        from envs.handover import SIDES
+        self.env = env
+        self.agent.reset(env)
+        self.queue = []
+        self.rng = np.random.default_rng(getattr(self, "seed", 0) + 7)   # independent of the env's RNG
+        self.L = env.obs_layout()
+        self.sides = SIDES
+        self.b = self.rng.normal(0, 1, 3) * (self.bias / np.sqrt(3))
+
+    def _rot(self, c):
+        c0, c1 = c[0:3], c[3:6]
+        return np.stack([c0, c1, np.cross(c0, c1)], axis=-1)
+
+    def act(self, obs):
+        if self.noise or self.bias:
+            obs = obs.copy()
+            d = self.b + self.rng.normal(0, self.noise, 3)
+            obs[self.L["obj_pos"]] += d
+            for s in self.sides:
+                R = self._rot(obs[self.L[f"{s}_palm_rot"]])
+                obs[self.L[f"{s}_obj_in_palm"]] += R.T @ d
+        a = self.agent.act(obs)
+        if self.latency == 0:
+            return a
+        self.queue.append(a)
+        if len(self.queue) <= self.latency:
+            return self.queue[0]          # nothing has arrived yet: the first command is held
+        self.last = self.queue.pop(0)
+        return self.last
+
+    def desired_tips(self, side):
+        return self.agent.desired_tips(side)
+
+
 def run_episode(args):
     agent_name, hand, ckpt, cfg, seed, agent_kw = args
     from envs.handover import PHASES, SIDES, HandoverEnv
@@ -134,9 +179,14 @@ def run_episode(args):
         _load_stage_agents()
         _W["env"] = HandoverEnv(hand)
         _W["fk"] = TipFK(_W["env"])
-        _W["agent"] = AGENTS[agent_name](hand=hand, ckpt=ckpt, **agent_kw)
+        kw = dict(agent_kw)
+        pert = {k[1:]: kw.pop(k) for k in ("_latency", "_obj_noise", "_obj_bias") if k in kw}
+        _W["agent"] = AGENTS[agent_name](hand=hand, ckpt=ckpt, **kw)
+        if pert:
+            _W["agent"] = Perturbed(_W["agent"], **pert)
     env, fk, agent = _W["env"], _W["fk"], _W["agent"]
     obs, info = env.reset(seed=seed, options={"config": cfg})
+    agent.seed = seed
     agent.reset(env)
     tip_err, wrist_err = [], []
     max_phase, done = 0, False
@@ -210,9 +260,10 @@ def main():
     ap.add_argument("--procs", type=int, default=56)
     ap.add_argument("--agent-kw", default="{}", help="JSON kwargs for the agent")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--matrix", default="configs/eval_matrix.yaml", help="config file (eval_matrix, validation, sweeps)")
     a = ap.parse_args()
     os.environ.setdefault("OMP_NUM_THREADS", "1")
-    M = yaml.safe_load((ROOT / "configs" / "eval_matrix.yaml").read_text())
+    M = yaml.safe_load((ROOT / a.matrix).read_text())
     names = list(M["configs"]) if a.configs == "all" else a.configs.split(",")
     trials = a.trials or M["eval"]["trials_per_config"]
     seeds = M["eval"]["seeds"]

@@ -1,0 +1,18 @@
+# Validation configurations for model selection (never the test matrix in eval_matrix.yaml).
+# Both lie outside the training distribution, in directions different from the held-out test pose C5
+# (C5: object moved forward to x 0.39 and yawed -35..-30 deg). Fixed before any model was scored on them.
+configs:
+  V1_inner_pose:                    # object pulled toward the body (x below the 0.27-0.37 training box), yawed the other way
+    objects: [bar, plank, rod, thick_rod]
+    obj_xy: [0.255, -0.10]
+    obj_xy_noise: 0.01
+    obj_yaw_range: [0.52, 0.61]     # +30..+35 deg
+  V2_lateral_pose:                  # object moved outward (y below the -0.15..-0.05 training box)
+    objects: [bar, plank, rod, thick_rod]
+    obj_xy: [0.32, -0.165]
+    obj_xy_noise: 0.01
+    obj_yaw_range: [-0.52, 0.52]
+
+eval:
+  trials_per_config: 50
+  seeds: [10, 11]                   # disjoint from the test seeds 0-2

@@ -37,8 +37,9 @@ SETS = {
         ("Stage A: Dex3 source policy", "source", "dex3", SRC, {}),
         ("Stage B: retargeting only (grasp frame)", "retarget", "revo2", SRC,
          {"mode": "chain", "contact_aware": True, "grasp_frame": True}),
-        ("Stage C: + RL-fine-tuned residual (PPO)", "residual", "revo2", SRC,
-         {"residual": "checkpoints/revo2_gf_ppo_s0", "mode": "chain", "contact_aware": True, "grasp_frame": True}),
+        ("Stage C: + PPO residual (3-seed ensemble)", "residual", "revo2", SRC,
+         {"residual": ["checkpoints/revo2_gf_ppo_s0", "checkpoints/revo2_gf_ppo_s1", "checkpoints/revo2_gf_ppo_s2"],
+          "mode": "chain", "contact_aware": True, "grasp_frame": True}),
     ],
 }
 W, H, EVERY = 480, 360, 2          # 50 Hz control, every 2nd step -> 25 fps real time
