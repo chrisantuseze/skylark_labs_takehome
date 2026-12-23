@@ -75,6 +75,11 @@
   - Hard-coded absolute paths removed from `measure_latency.py` and `calibrate_dex3_hold.py`.
   - Videos re-rendered for C1–C12.
 - **Dec 23: Day 6 ✅ (except submission).** Pushed to the public GitHub repo. Report (`report/REPORT.md`, 5-page PDF), architecture diagram, sim-to-real plan, Makefile targets for every stage (QUICK mode), model card for the deployed Stage C, Python licence pass in `THIRD_PARTY.md`. Clean-clone test: 24 tests pass; quick A/B/C evaluation reproduces the committed episodes.
+- **Dec 23: Stage C released as one PPO run (L26).**
+  - The ensemble and distillation are moved to a side experiment, kept with their checkpoints and videos (`results/videos/stages_ensemble/`, `stages_distilled/`).
+  - Headline: 3 training seeds pooled (C1–C5 93.7%, extended 78.1%). Released checkpoint: seed 0 (97.1%, 86.9%), with its own model card.
+  - The report now states exactly which layers are updated: 119,576-parameter residual actor trained; 612,378 source parameters frozen; critic used in training only.
+  - Seed-0 stress tests added; stage videos re-rendered with seed 0.
 
 ## 0. What the graders actually reward
 

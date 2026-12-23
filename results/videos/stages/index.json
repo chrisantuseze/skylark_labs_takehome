@@ -13,7 +13,7 @@
     "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage C: + PPO residual (single model)",
+    "stage": "Stage C: + PPO residual (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -32,7 +32,7 @@
     "outcome": "FAILED (stuck in reach)"
    },
    {
-    "stage": "Stage C: + PPO residual (single model)",
+    "stage": "Stage C: + PPO residual (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -51,7 +51,7 @@
     "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage C: + PPO residual (single model)",
+    "stage": "Stage C: + PPO residual (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -70,8 +70,8 @@
     "outcome": "DROPPED (release_R)"
    },
    {
-    "stage": "Stage C: + PPO residual (single model)",
-    "outcome": "SUCCESS"
+    "stage": "Stage C: + PPO residual (seed 0)",
+    "outcome": "DROPPED (release_R)"
    }
   ]
  },
@@ -89,7 +89,7 @@
     "outcome": "FAILED (stuck in place)"
    },
    {
-    "stage": "Stage C: + PPO residual (single model)",
+    "stage": "Stage C: + PPO residual (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -108,7 +108,7 @@
     "outcome": "DROPPED (lift)"
    },
    {
-    "stage": "Stage C: + PPO residual (single model)",
+    "stage": "Stage C: + PPO residual (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -127,7 +127,7 @@
     "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage C: + PPO residual (single model)",
+    "stage": "Stage C: + PPO residual (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -146,7 +146,7 @@
     "outcome": "FAILED (stuck in reach)"
    },
    {
-    "stage": "Stage C: + PPO residual (single model)",
+    "stage": "Stage C: + PPO residual (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -165,7 +165,7 @@
     "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage C: + PPO residual (single model)",
+    "stage": "Stage C: + PPO residual (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -184,7 +184,7 @@
     "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage C: + PPO residual (single model)",
+    "stage": "Stage C: + PPO residual (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -203,7 +203,7 @@
     "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage C: + PPO residual (single model)",
+    "stage": "Stage C: + PPO residual (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -222,7 +222,7 @@
     "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage C: + PPO residual (single model)",
+    "stage": "Stage C: + PPO residual (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -241,8 +241,8 @@
     "outcome": "DROPPED (lift)"
    },
    {
-    "stage": "Stage C: + PPO residual (single model)",
-    "outcome": "FAILED (stuck in place)"
+    "stage": "Stage C: + PPO residual (seed 0)",
+    "outcome": "SUCCESS"
    }
   ]
  },
@@ -260,7 +260,7 @@
     "outcome": "FAILED (stuck in reach)"
    },
    {
-    "stage": "Stage C: + PPO residual (single model)",
+    "stage": "Stage C: + PPO residual (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -279,7 +279,7 @@
     "outcome": "FAILED (stuck in grasp_R)"
    },
    {
-    "stage": "Stage C: + PPO residual (single model)",
+    "stage": "Stage C: + PPO residual (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -298,7 +298,7 @@
     "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage C: + PPO residual (single model)",
+    "stage": "Stage C: + PPO residual (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -317,7 +317,7 @@
     "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage C: + PPO residual (single model)",
+    "stage": "Stage C: + PPO residual (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -336,7 +336,7 @@
     "outcome": "DROPPED (lift)"
    },
    {
-    "stage": "Stage C: + PPO residual (single model)",
+    "stage": "Stage C: + PPO residual (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -355,8 +355,8 @@
     "outcome": "FAILED (stuck in reach)"
    },
    {
-    "stage": "Stage C: + PPO residual (single model)",
-    "outcome": "DROPPED (both_hold)"
+    "stage": "Stage C: + PPO residual (seed 0)",
+    "outcome": "SUCCESS"
    }
   ]
  },
@@ -374,7 +374,7 @@
     "outcome": "DROPPED (lift)"
    },
    {
-    "stage": "Stage C: + PPO residual (single model)",
+    "stage": "Stage C: + PPO residual (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -393,7 +393,7 @@
     "outcome": "DROPPED (lift)"
    },
    {
-    "stage": "Stage C: + PPO residual (single model)",
+    "stage": "Stage C: + PPO residual (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -412,7 +412,7 @@
     "outcome": "FAILED (stuck in place)"
    },
    {
-    "stage": "Stage C: + PPO residual (single model)",
+    "stage": "Stage C: + PPO residual (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -431,7 +431,7 @@
     "outcome": "FAILED (stuck in grasp_R)"
    },
    {
-    "stage": "Stage C: + PPO residual (single model)",
+    "stage": "Stage C: + PPO residual (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -450,7 +450,7 @@
     "outcome": "FAILED (stuck in reach)"
    },
    {
-    "stage": "Stage C: + PPO residual (single model)",
+    "stage": "Stage C: + PPO residual (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -469,8 +469,8 @@
     "outcome": "FAILED (stuck in reach)"
    },
    {
-    "stage": "Stage C: + PPO residual (single model)",
-    "outcome": "DROPPED (both_hold)"
+    "stage": "Stage C: + PPO residual (seed 0)",
+    "outcome": "SUCCESS"
    }
   ]
  },
@@ -488,7 +488,7 @@
     "outcome": "FAILED (stuck in reach)"
    },
    {
-    "stage": "Stage C: + PPO residual (single model)",
+    "stage": "Stage C: + PPO residual (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -507,7 +507,7 @@
     "outcome": "FAILED (stuck in reach)"
    },
    {
-    "stage": "Stage C: + PPO residual (single model)",
+    "stage": "Stage C: + PPO residual (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -526,8 +526,8 @@
     "outcome": "DROPPED (lift)"
    },
    {
-    "stage": "Stage C: + PPO residual (single model)",
-    "outcome": "SUCCESS"
+    "stage": "Stage C: + PPO residual (seed 0)",
+    "outcome": "DROPPED (lift)"
    }
   ]
  },
@@ -545,7 +545,7 @@
     "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage C: + PPO residual (single model)",
+    "stage": "Stage C: + PPO residual (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -564,8 +564,8 @@
     "outcome": "FAILED (stuck in grasp_R)"
    },
    {
-    "stage": "Stage C: + PPO residual (single model)",
-    "outcome": "SUCCESS"
+    "stage": "Stage C: + PPO residual (seed 0)",
+    "outcome": "DROPPED (lift)"
    }
   ]
  },
@@ -583,7 +583,7 @@
     "outcome": "DROPPED (lift)"
    },
    {
-    "stage": "Stage C: + PPO residual (single model)",
+    "stage": "Stage C: + PPO residual (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -602,7 +602,7 @@
     "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage C: + PPO residual (single model)",
+    "stage": "Stage C: + PPO residual (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -621,8 +621,8 @@
     "outcome": "DROPPED (both_hold)"
    },
    {
-    "stage": "Stage C: + PPO residual (single model)",
-    "outcome": "SUCCESS"
+    "stage": "Stage C: + PPO residual (seed 0)",
+    "outcome": "DROPPED (lift)"
    }
   ]
  },
@@ -640,8 +640,8 @@
     "outcome": "DROPPED (lift)"
    },
    {
-    "stage": "Stage C: + PPO residual (single model)",
-    "outcome": "FAILED (stuck in place)"
+    "stage": "Stage C: + PPO residual (seed 0)",
+    "outcome": "DROPPED (lift)"
    }
   ]
  },
@@ -659,7 +659,7 @@
     "outcome": "FAILED (stuck in reach)"
    },
    {
-    "stage": "Stage C: + PPO residual (single model)",
+    "stage": "Stage C: + PPO residual (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -678,8 +678,8 @@
     "outcome": "FAILED (stuck in reach)"
    },
    {
-    "stage": "Stage C: + PPO residual (single model)",
-    "outcome": "DROPPED (both_hold)"
+    "stage": "Stage C: + PPO residual (seed 0)",
+    "outcome": "SUCCESS"
    }
   ]
  }

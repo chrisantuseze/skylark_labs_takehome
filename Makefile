@@ -15,11 +15,11 @@ TRIALS := $(if $(QUICK),--trials 5,)
 OUT := $(if $(QUICK),results/eval_quick,results/eval)
 SRC := checkpoints/dex3_source_v3.pt
 RKW := "mode": "chain", "contact_aware": true, "grasp_frame": true
-C_FINAL := checkpoints/revo2_gf_ppo_distilled
+C_FINAL := checkpoints/revo2_gf_ppo_s0
 C_SEEDS := checkpoints/revo2_gf_ppo_s0 checkpoints/revo2_gf_ppo_s1 checkpoints/revo2_gf_ppo_s2
 EVAL := $(PY) scripts/eval_policy.py --procs $(PROCS) $(TRIALS)
 
-.PHONY: setup third_party assets test spec render train-A train-C distill-C \
+.PHONY: setup third_party assets test spec render train-A train-C train-C-seeds distill-C eval-C-seeds \
         eval-A eval-B eval-C eval-ext validate results latency videos report
 
 setup:        ## create conda env, then pin every Python package to the exact versions used (requirements.lock.txt)
@@ -39,28 +39,33 @@ render: assets
 ## ---- training (optional: every checkpoint below is released in checkpoints/) ----
 train-A:      ## Stage 0: Dex3 source policy (BC + DAgger from the scripted expert)
 	$(PY) scripts/train_source.py --mix takeover --mask arm_q,arm_qd --device cpu --out checkpoints/dex3_source_retrained.pt
-train-C:      ## Stage C: 3 PPO residual seeds on the frozen source + grasp-frame retargeting, 2-4.5 h each on CPU
+train-C:      ## Stage C: ONE PPO residual run on the frozen source + grasp-frame retargeting (seed 0, about 2 h on 36 CPU envs)
+	$(PY) scripts/train_residual.py --mode chain --contact-aware --grasp-frame --steps 10000000 --n-envs 36 --seed 0 --log-std -1.5 --out $(C_FINAL)
+train-C-seeds: ## the same recipe for seeds 0, 1, 2 (the pooled method result)
 	for s in 0 1 2; do $(PY) scripts/train_residual.py --mode chain --contact-aware --grasp-frame --steps 10000000 \
 	  --n-envs 36 --seed $$s --log-std -1.5 --out checkpoints/revo2_gf_ppo_s$$s; done
-distill-C:    ## Stage C: distil the 3 seeds into the single deployed network, about 15 min
-	$(PY) scripts/distill_residual.py --teachers $(C_SEEDS) --out $(C_FINAL) --rounds 8 --episodes 1000 --epochs 30 --procs $(PROCS)
+distill-C:    ## side experiment, not the released Stage C: distil the 3 seeds into one network, about 15 min
+	$(PY) scripts/distill_residual.py --teachers $(C_SEEDS) --out checkpoints/revo2_gf_ppo_distilled --rounds 8 --episodes 1000 --epochs 30 --procs $(PROCS)
 
 ## ---- evaluation: C1-C5 test matrix (configs/eval_matrix.yaml) ----
 eval-A:       ## Stage A: Dex3 source on Dex3 hands
 	$(EVAL) --agent source --hand dex3 --ckpt $(SRC) --label stageA --out $(OUT)/stageA.json
 eval-B:       ## Stage B: frozen source + grasp-frame retargeting on Revo2, no training
 	$(EVAL) --agent retarget --hand revo2 --ckpt $(SRC) --label stageB_grasp_frame --agent-kw '{$(RKW)}' --out $(OUT)/stageB_grasp_frame.json
-eval-C:       ## Stage C: Stage B + the single distilled residual network
-	$(EVAL) --agent residual --hand revo2 --ckpt $(SRC) --label stageC_ppo_distilled \
-	  --agent-kw '{"residual": "$(C_FINAL)", $(RKW)}' --out $(OUT)/stageC_ppo_distilled.json
+eval-C:       ## Stage C: Stage B + the released residual network (seed 0)
+	$(EVAL) --agent residual --hand revo2 --ckpt $(SRC) --label stageC_ppo_s0 \
+	  --agent-kw '{"residual": "$(C_FINAL)", $(RKW)}' --out $(OUT)/stageC_ppo_s0.json
+eval-C-seeds: ## Stage C seeds 1 and 2 (with eval-C: the pooled 3-seed result)
+	for s in 1 2; do $(EVAL) --agent residual --hand revo2 --ckpt $(SRC) --label stageC_ppo_s$$s \
+	  --agent-kw '{"residual": "checkpoints/revo2_gf_ppo_s'$$s'", $(RKW)}' --out $(OUT)/stageC_ppo_s$$s.json; done
 eval-ext:     ## A, B, C on the extended held-out set C6-C12 (configs/heldout_extended.yaml)
 	$(EVAL) --matrix configs/heldout_extended.yaml --agent source --hand dex3 --ckpt $(SRC) --label ext_stageA --out results/heldout_ext/stageA.json
 	$(EVAL) --matrix configs/heldout_extended.yaml --agent retarget --hand revo2 --ckpt $(SRC) --label ext_stageB --agent-kw '{$(RKW)}' --out results/heldout_ext/stageB_grasp_frame.json
 	$(EVAL) --matrix configs/heldout_extended.yaml --agent residual --hand revo2 --ckpt $(SRC) --label ext_stageC \
-	  --agent-kw '{"residual": "$(C_FINAL)", $(RKW)}' --out results/heldout_ext/stageC_ppo_distilled.json
+	  --agent-kw '{"residual": "$(C_FINAL)", $(RKW)}' --out results/heldout_ext/stageC_ppo_s0.json
 validate:     ## model selection set (configs/validation.yaml), never the test matrix
-	$(EVAL) --matrix configs/validation.yaml --agent residual --hand revo2 --ckpt $(SRC) --label val_stageC_distilled \
-	  --agent-kw '{"residual": "$(C_FINAL)", $(RKW)}' --out results/validation/stageC_ppo_distilled.json
+	$(EVAL) --matrix configs/validation.yaml --agent residual --hand revo2 --ckpt $(SRC) --label val_stageC_s0 \
+	  --agent-kw '{"residual": "$(C_FINAL)", $(RKW)}' --out results/validation/stageC_ppo_s0.json
 
 ## ---- reporting ----
 results:      ## tables and plots from the saved evaluation files

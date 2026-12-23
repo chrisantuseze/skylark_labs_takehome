@@ -37,6 +37,15 @@ SETS = {
         ("Stage A: Dex3 source policy", "source", "dex3", SRC, {}),
         ("Stage B: retargeting only (grasp frame)", "retarget", "revo2", SRC,
          {"mode": "chain", "contact_aware": True, "grasp_frame": True}),
+        ("Stage C: + PPO residual (seed 0)", "residual", "revo2", SRC,
+         {"residual": "checkpoints/revo2_gf_ppo_s0", "mode": "chain", "contact_aware": True, "grasp_frame": True}),
+    ],
+    # side experiment (not the deployed system): the 3-seed ensemble distilled into one network.
+    # Rendered output kept in results/videos/stages_distilled/; the ensemble's in results/videos/stages_ensemble/.
+    "stages_distilled": [
+        ("Stage A: Dex3 source policy", "source", "dex3", SRC, {}),
+        ("Stage B: retargeting only (grasp frame)", "retarget", "revo2", SRC,
+         {"mode": "chain", "contact_aware": True, "grasp_frame": True}),
         ("Stage C: + PPO residual (single model)", "residual", "revo2", SRC,
          {"residual": "checkpoints/revo2_gf_ppo_distilled", "mode": "chain", "contact_aware": True, "grasp_frame": True}),
     ],

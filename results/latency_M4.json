@@ -1,44 +1,44 @@
 {
  "stageA_source": {
-  "policy_ms_median": 0.5051919724792242,
-  "policy_ms_p99": 0.5721551808528603,
-  "sim_step_ms_median": 2.679605153389275,
+  "policy_ms_median": 0.5085289012640715,
+  "policy_ms_p99": 0.592798502184451,
+  "sim_step_ms_median": 2.6915394701063633,
   "control_period_ms": 20.0
  },
  "stageB_chain_contact": {
-  "policy_ms_median": 1.947382465004921,
-  "policy_ms_p99": 2.1355736395344147,
-  "sim_step_ms_median": 2.792779472656548,
+  "policy_ms_median": 1.9374979892745614,
+  "policy_ms_p99": 2.0080987247638404,
+  "sim_step_ms_median": 2.7914814418181777,
   "control_period_ms": 20.0
  },
  "stageB_grasp_frame (final Stage B)": {
-  "policy_ms_median": 1.9570565782487392,
-  "policy_ms_p99": 2.2472523013129857,
-  "sim_step_ms_median": 2.820504014380276,
+  "policy_ms_median": 1.9482594216242433,
+  "policy_ms_p99": 2.053055097348988,
+  "sim_step_ms_median": 2.793980995193124,
   "control_period_ms": 20.0
  },
- "stageC_ppo_distilled (final Stage C, single model)": {
-  "policy_ms_median": 2.4711439618840814,
-  "policy_ms_p99": 2.621706575155258,
-  "sim_step_ms_median": 3.182057524099946,
+ "stageC_ppo_distilled (side experiment)": {
+  "policy_ms_median": 2.9329865938052535,
+  "policy_ms_p99": 3.210043783765286,
+  "sim_step_ms_median": 3.372950479388237,
   "control_period_ms": 20.0
  },
- "stageC_ppo_residual seed 0 (comparison)": {
-  "policy_ms_median": 2.4710219586268067,
-  "policy_ms_p99": 2.681170844007285,
-  "sim_step_ms_median": 3.2144859433174133,
+ "stageC_ppo_residual seed 0 (final Stage C, released)": {
+  "policy_ms_median": 2.8992779552936554,
+  "policy_ms_p99": 3.1562378956004977,
+  "sim_step_ms_median": 3.4411244560033083,
   "control_period_ms": 20.0
  },
- "stageC_ppo_ensemble of 3 (comparison)": {
-  "policy_ms_median": 3.5584280267357826,
-  "policy_ms_p99": 4.1956311324611315,
-  "sim_step_ms_median": 3.2780480105429888,
+ "stageC_ppo_ensemble of 3 (side experiment)": {
+  "policy_ms_median": 4.023215617053211,
+  "policy_ms_p99": 4.487365493550897,
+  "sim_step_ms_median": 3.501835511997342,
   "control_period_ms": 20.0
  },
  "stageC_residual_dagger (comparison)": {
-  "policy_ms_median": 2.519045607186854,
-  "policy_ms_p99": 2.7005552570335576,
-  "sim_step_ms_median": 3.4228393342345953,
+  "policy_ms_median": 2.9836645117029548,
+  "policy_ms_p99": 3.1013722717762,
+  "sim_step_ms_median": 3.6987754283472896,
   "control_period_ms": 20.0
  }
 }
