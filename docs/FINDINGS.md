@@ -244,7 +244,7 @@ Stress tests: +40 ms latency 78% (ensemble 68%), 1 cm perception bias 95%. The s
 
 ## 16. Back to a single PPO run (released Stage C)
 
-- **Why.** The brief asks for simplicity and reproducibility, and for an exact statement of what is updated. The ensemble (§13) adds a combination step, and distillation (§14) adds a second training stage. Both serve one goal: lowering seed variance on a held-out configuration.
+- **Why.** The assignment asks for simplicity and reproducibility, and for an exact statement of what is updated. The ensemble (§13) adds a combination step, and distillation (§14) adds a second training stage. Both serve one goal: lowering seed variance on a held-out configuration.
 - **What the side experiment showed.**
   - Averaging helps where the seeds make *uncorrelated* mistakes: C5 72.9 → 96.7–98.0%, and excess-force episodes 8.0 → 0.5–0.7%.
   - It hurts where they use *incompatible* strategies. On the thin rod, seed 0 scores 100% but seeds 1 and 2 only 67% and 41%, and the averaged grip holds 29–39%.

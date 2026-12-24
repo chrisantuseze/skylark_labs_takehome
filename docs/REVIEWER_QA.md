@@ -109,7 +109,7 @@ The assignment says training from scratch does not satisfy the central requireme
 - Make targets for every stage: see the README.
 
 ## 15. "Why one PPO run, when an ensemble scored higher?"
-- The brief asks for simplicity, reproducibility and an exact statement of what is updated. One run is one command, one network and one set of weights to audit.
+- The assignment asks for simplicity, reproducibility and an exact statement of what is updated. One run is one command, one network and one set of weights to audit.
 - The ensemble and its distillation raise C5 from 72.9% (pooled) to 96.7–98.0%. But they lose the thin rod (29–39% vs 100% for seed 0), because averaging incompatible grips weakens the grip.
 - Neither is clearly better across all 12 configurations. Both are kept and reported as a side experiment (`docs/FINDINGS.md` §13–16, DEVIATIONS L22, L25, L26), with their checkpoints and videos.
 
@@ -117,3 +117,11 @@ The assignment says training from scratch does not satisfy the central requireme
 - **Weights:** the source is byte-identical. The only new weights are the 119,576-parameter residual actor.
 - **Actions:** the correction is 40% of the executed action (palm 0.87, fingers 0.27). It is zero-initialised and bounded (palm ±0.3, fingers ±0.5 of the command range), so Stage C starts exactly at Stage B.
 - **Behaviour:** the same phase sequence, with the source's fixed waits removed (5.9 → 1.7 s). It is 0% without the source action and 0% when trained without the source.
+
+## 17. "Why is the source a plain MLP and not a diffusion or transformer policy?"
+- **The input is a state vector, not images.** The 137-D observation (joints, palm poses, touch, object pose and size, phase) needs no image encoder or attention over tokens. A 3 × 512 MLP with LayerNorm (612 k parameters, `policies/mlp.py`) is the usual choice for state-based behaviour cloning and RL.
+- **The demonstrations are unimodal.** They come from one deterministic scripted expert, so each state has one correct action. Diffusion and flow-matching heads earn their cost when demonstrations are multimodal, as human teleoperation is. Here a regression head loses nothing.
+- **DAgger handles compounding error.** Action chunking is the other main reason to use those heads. With an expert that can label any state, DAgger fixes compounding error directly, without chunking.
+- **It keeps item 1.5 exact.** One network with three hidden layers is easy to freeze, checksum and describe. Stage B wraps it without changing a weight, and Stage C adds a separate 120 k-parameter residual on top.
+- **It is fast.** Inference takes about 0.5 ms on one CPU core, which leaves the 20 ms control period for IK, retargeting and the residual.
+- **Limitation.** With a source trained on human teleoperation, we would use an action-chunking flow or diffusion head, as GR00T does. The Assignment 2 pipeline uses that kind of head.

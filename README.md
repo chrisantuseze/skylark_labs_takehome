@@ -4,9 +4,13 @@
 (bimanual object handover) from Unitree Dex3-1 hands to BrainCo Revo2 Touch hands on a fixed-base
 Unitree G1_29DoF, in MuJoCo.
 
-**Read first:** [`report/REPORT.md`](report/REPORT.md) (also as [PDF](report/REPORT.pdf), 5 pages) ·
+**Read first:** [`report/REPORT.md`](report/REPORT.md) (also as [PDF](report/REPORT.pdf), 7 pages) ·
 [architecture](report/architecture.png) · [sim-to-real plan](report/SIM2REAL.md) ·
 [all results](results/RESULTS.md) · [anticipated reviewer questions](docs/REVIEWER_QA.md)
+
+**Assignment 2 (bonus):** a technical pipeline, no code, for bimanual bottle insertion on the G1 with Revo2
+Touch hands using GR00T N1.7 and GEAR-SONIC: [`docs/ASSIGNMENT2.md`](docs/ASSIGNMENT2.md)
+([PDF](docs/ASSIGNMENT2.pdf); `make assignment2`).
 
 ![Architecture](report/architecture.png)
 
@@ -65,6 +69,7 @@ A fresh clone reproduces the committed evaluation episodes (report §8).
 | `configs/` | test matrix, extended held-out set, validation set, correspondence, grasp postures |
 | `results/` | evaluation JSONs, tables, plots, videos |
 | `docs/FINDINGS.md` | discoveries and fixes, with evidence |
-| `DEVIATIONS.md` | every deviation from the brief and every decision rule (D1–D4, L1–L26) |
+| `docs/ASSIGNMENT2.md` | Assignment 2 pipeline document and its diagram (`scripts/make_a2_architecture.py`) |
+| `DEVIATIONS.md` | every deviation from the assignment and every decision rule (D1–D4, L1–L26) |
 | `THIRD_PARTY.md` | upstream repos (pinned commits), Python packages, licences |
 | `PLAN.md` | execution plan and progress log |
