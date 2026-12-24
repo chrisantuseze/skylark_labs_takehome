@@ -101,7 +101,7 @@ This isolates the value of the synthetic data and of tactile sensing. If the fro
 
    So the teacher sees the bottle pose in the palm frame, and DAgger labels are only added for the phases where the student's success is lowest (M6).
 
-   The teacher must be memoryless: its label has to be a function of the current state only. A scripted controller with stage timers, retry counters or stored references gives wrong labels in the states the student reaches on its own, and DAgger then makes the student worse. Assignment 1 hit this and fixed it with a memoryless expert. A PPO policy is memoryless by construction, which is one reason the teacher here is learned rather than scripted.
+   The teacher must be memoryless: its label has to be a function of the current state only. A scripted controller with stage timers, retry counters or stored references gives wrong labels in the states the student reaches on its own, and DAgger then makes the student worse. Assignment 1 hit this: a memoryless rewrite of the scripted expert lost too much performance, and what worked was intervention-style DAgger, where the expert takes over from the student and only the expert's own steps are labelled. A PPO policy is memoryless by construction, which is one reason the teacher here is learned rather than scripted; intervention-style labelling remains the fallback.
 4. **Domain randomisation:**
    - bottle size, mass and friction;
    - holder pose (±10 × 15 cm), holder clearance (5–8 mm in training) and table height (±3 cm);
