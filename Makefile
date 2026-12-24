@@ -19,7 +19,7 @@ C_FINAL := checkpoints/revo2_gf_ppo_s0
 C_SEEDS := checkpoints/revo2_gf_ppo_s0 checkpoints/revo2_gf_ppo_s1 checkpoints/revo2_gf_ppo_s2
 EVAL := $(PY) scripts/eval_policy.py --procs $(PROCS) $(TRIALS)
 
-.PHONY: setup third_party assets test spec render train-A train-C train-C-seeds distill-C eval-C-seeds \
+.PHONY: assignment2 setup third_party assets test spec render train-A train-C train-C-seeds distill-C eval-C-seeds \
         eval-A eval-B eval-C eval-ext validate results latency videos report
 
 setup:        ## create conda env, then pin every Python package to the exact versions used (requirements.lock.txt)
@@ -71,6 +71,9 @@ validate:     ## model selection set (configs/validation.yaml), never the test m
 results:      ## tables and plots from the saved evaluation files
 	$(PY) scripts/make_results.py
 	$(PY) scripts/plot_robustness.py
+	$(PY) scripts/summarize_stageC.py
+	$(PY) scripts/plot_stageC_ppo.py
+	$(PY) scripts/make_model_card.py checkpoints/dex3_source_v3.pt results/eval/stageA.json
 latency:      ## M4: per-step inference time
 	$(PY) scripts/measure_latency.py
 videos:       ## labeled A/B/C side-by-side videos, CPU rendering (keep LP_NUM_THREADS low on shared machines)
@@ -79,3 +82,7 @@ videos:       ## labeled A/B/C side-by-side videos, CPU rendering (keep LP_NUM_T
 report:       ## architecture diagram + report/REPORT.pdf (pandoc + pdflatex)
 	$(PY) scripts/make_architecture.py
 	cd report && pandoc REPORT.md -f markdown -o REPORT.pdf --pdf-engine=pdflatex -H pdf_header.tex -V geometry:margin=1.6cm -V fontsize=10pt -V colorlinks=true --resource-path=.
+
+assignment2:  ## Assignment 2 diagram + docs/ASSIGNMENT2.pdf (pipeline document, no code)
+	$(PY) scripts/make_a2_architecture.py
+	cd docs && pandoc ASSIGNMENT2.md -f markdown -o ASSIGNMENT2.pdf --pdf-engine=pdflatex -H ../report/pdf_header.tex -V geometry:margin=1.4cm -V fontsize=10pt -V colorlinks=true --resource-path=.

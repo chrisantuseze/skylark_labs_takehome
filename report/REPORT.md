@@ -29,6 +29,11 @@ a real two-hand handover. The policy runs at 50 Hz; physics runs at 500 Hz.
 
 **Source policy.** No public Dex3 bimanual handover checkpoint exists, so the source was trained in this
 repository and frozen before any Revo2 work. From then on it is treated as a released, versioned model.
+It is a plain MLP because the input is a low-dimensional state vector and the demonstrations come from one
+deterministic expert, so a regression head loses nothing. DAgger handles compounding error, which removes the
+usual reason for action chunking. A single small network is also easy to freeze and to describe exactly (item
+1.5), and it runs in about 0.5 ms per step on one CPU core. A source trained on human teleoperation would call
+for a flow or diffusion chunk head instead.
 
 | | `dex3_source_v3` |
 |-------|---------------------------|
@@ -236,9 +241,9 @@ the bench measurements and only the residual is retrained.
 - **Near poses** are weak for every Revo2 policy tested, including the scripted controller.
 - **Privileged object state.** The policies read the true object pose; hardware needs a perception system.
 - **Hand model.** The Revo2 PD gains are chosen, not identified, and the touch model is idealised.
-- **Fixed base, CPU-only training.** Both are allowed by the brief; balance is not tested.
+- **Fixed base, CPU-only training.** Both are allowed by the assignment; balance is not tested.
 
-Deviations from the brief and every design decision, including rejected candidates, are listed in
+Deviations from the assignment and every design decision, including rejected candidates, are listed in
 `DEVIATIONS.md`.
 
 ## 9. Reproducing the results

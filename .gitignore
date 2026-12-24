@@ -1,5 +1,6 @@
 # confidential assignment brief - do not publish
 *.pdf
+!docs/ASSIGNMENT2.pdf
 third_party/
 checkpoints/*.pt
 results/videos/*.mp4
@@ -16,3 +17,7 @@ checkpoints/*_work/
 !checkpoints/experiments/dex3_source_v2.pt
 !checkpoints/dex3_source_v3.pt
 results/eval_quick/
+
+# Assignment 2 sim implementation and demos (local only)
+assignment2/
+what_to_read.txt

@@ -241,7 +241,7 @@ Stage A uses the same loop with the Dex3 model and identity retargeting.
 - [x] **Plots:** success by stage × config (grouped bars with CIs), failure-mode stacked bars, the training curve, tracking-error boxplots, and the fingertip workspace overlay.
 
 ### Day 6: Sun Dec 27: write-up, reproducibility, submit ✅ DONE (Dec 23) except submission
-- [x] **Technical report** (`report/REPORT.md` → `report/REPORT.pdf`, 5 pages; `make report`): source checkpoint card (embodiment, obs/action spaces, 50 Hz, task distribution); spec table; correspondence table; a "retained / frozen / retargeted / replaced / fine-tuned" table; results table; failure analysis explaining why B fails and what C fixed; limitations and deviations.
+- [x] **Technical report** (`report/REPORT.md` → `report/REPORT.pdf`, 7 pages; `make report`): source checkpoint card (embodiment, obs/action spaces, 50 Hz, task distribution); spec table; correspondence table; a "retained / frozen / retargeted / replaced / fine-tuned" table; results table; failure analysis explaining why B fails and what C fixed; limitations and deviations.
 - [x] **Architecture diagram**: `report/architecture.png`, drawn by `scripts/make_architecture.py` (reproducible, not a hand export).
 - [x] **Sim-to-real deployment plan** (`report/SIM2REAL.md`; risks ranked by the measured stress tests):
   - *Calibration:* hand zero offsets and coupling ratios, Revo2 mount-transform measurement, tactile thresholds, camera/mocap for object pose.
@@ -318,8 +318,11 @@ skylark-g1-revo2/
 
 ---
 
-## 8. Assignment 2 (bonus) outline, if time permits
-New task: e.g. bimanual box lift-and-place while standing, or a tactile-guided drawer open. Pipeline: SONIC whole-body controller (frozen, lower body/balance) + GR00T N1.6/1.7 VLA fine-tuned on a new `G1_REVO2` embodiment (new state/action projectors trained, VLM frozen, DiT action head with LoRA). Synthetic data via GR00T-Mimic/MimicGen-style augmentation from about 20 teleop seeds (xr_teleoperate, `brainco` end-effector), plus Isaac Lab domain randomization (Cosmos for visual augmentation). Minimum real data: about 50–100 teleop episodes for co-training. Sim-to-real: actuator-network/latency randomization, tactile thresholds, the staged rollout from §3 Day 6.
+## 8. Assignment 2 (bonus) ✅ DONE (Dec 24)
+Written up in `docs/ASSIGNMENT2.md` (PDF alongside, `make assignment2`): bimanual bottle insertion on the G1 with
+Revo2 Touch hands, GR00T N1.7-3B (VLM frozen; G1 + SONIC embodiment encoders reused with the hands remapped, and
+the DiT head, fine-tuned) over frozen GEAR-SONIC, Mimic-style synthetic data from 20 sim teleop seeds, about 70 real
+demos, and a six-stage hardware validation plan.
 
 ---
 
