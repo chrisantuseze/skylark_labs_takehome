@@ -1,0 +1,7 @@
+{
+ "mode": "chain",
+ "contact_aware": true,
+ "grasp_frame": true,
+ "palm_offset": [0.0, 0.02, 0.0],
+ "hold_frame": "configs/dex3_hold_frame_dit.json"
+}

@@ -10,10 +10,35 @@ import sys
 
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch, Patch
+from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Patch
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from make_architecture import EDGE, FROZEN, INK, INK2, RETARGET, SIGNAL, SIM, TRAINED, EVAL, box, path  # noqa: E402
+# Drawing helpers, copied from the Assignment 1 diagram script so the two figures stay independent.
+INK, INK2 = "#191919", "#4a4a4a"
+FROZEN, RETARGET, TRAINED, SIM, SIGNAL, EVAL = "#e6e6e6", "#c9eee2", "#fde3a7", "#d3e5fa", "#ffffff", "#f3eefc"
+EDGE = {FROZEN: "#7a7a7a", RETARGET: "#00a07c", TRAINED: "#d68f00", SIM: "#257de0", SIGNAL: "#9a9a9a",
+        EVAL: "#7a5bc4"}
+TITLE, BODY, LABEL = 9.8, 8.4, 8.2
+
+
+def box(ax, x, y, w, h, title, body="", fc=FROZEN, lw=1.1, tag=None):
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.02,rounding_size=0.15",
+                                fc=fc, ec=EDGE[fc], lw=lw))
+    ax.text(x + w / 2, y + h - 0.28, title, ha="center", va="top", fontsize=TITLE, color=INK, weight="bold")
+    if body:
+        ax.text(x + w / 2, y + h - 0.85, body, ha="center", va="top", fontsize=BODY, color=INK2, linespacing=1.3)
+    if tag:
+        ax.text(x + w - 0.15, y + 0.12, tag, ha="right", va="bottom", fontsize=7.8, color=EDGE[fc], style="italic")
+
+
+def path(ax, pts, color=INK2, ls="-", label=None, lpos=None, lha="center", lva="bottom"):
+    for p, q in zip(pts[:-2], pts[1:-1]):
+        ax.plot([p[0], q[0]], [p[1], q[1]], color=color, lw=1.3, ls=ls, solid_capstyle="round")
+    ax.add_patch(FancyArrowPatch(pts[-2], pts[-1], arrowstyle="-|>", mutation_scale=12,
+                                 color=color, lw=1.3, linestyle=ls, shrinkA=0, shrinkB=1))
+    if label:
+        ax.text(*lpos, label, ha=lha, va=lva, fontsize=LABEL, color=color)
+
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 NEW = RETARGET          # green: new for the Revo2 hands, written by hand

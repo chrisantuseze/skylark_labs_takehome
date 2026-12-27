@@ -1,0 +1,11848 @@
+{
+ "history": [
+  {
+   "update": 1,
+   "steps": 7680,
+   "wall_s": 114.9,
+   "success": null,
+   "episodes": 0,
+   "kl": 0.0936,
+   "epochs": 1
+  },
+  {
+   "update": 2,
+   "steps": 15360,
+   "wall_s": 124.6,
+   "success": 0.0,
+   "episodes": 20,
+   "kl": 0.0219,
+   "epochs": 1
+  },
+  {
+   "update": 3,
+   "steps": 23040,
+   "wall_s": 134.9,
+   "success": 0.0,
+   "episodes": 23,
+   "kl": 0.035,
+   "epochs": 1
+  },
+  {
+   "update": 4,
+   "steps": 30720,
+   "wall_s": 145.3,
+   "success": 0.0,
+   "episodes": 42,
+   "kl": 0.0347,
+   "epochs": 1
+  },
+  {
+   "update": 5,
+   "steps": 38400,
+   "wall_s": 155.9,
+   "success": 0.0,
+   "episodes": 60,
+   "kl": 0.0255,
+   "epochs": 2
+  },
+  {
+   "update": 6,
+   "steps": 46080,
+   "wall_s": 166.2,
+   "success": 0.0,
+   "episodes": 65,
+   "kl": 0.0212,
+   "epochs": 1
+  },
+  {
+   "update": 7,
+   "steps": 53760,
+   "wall_s": 176.7,
+   "success": 0.0,
+   "episodes": 81,
+   "kl": 0.0213,
+   "epochs": 2
+  },
+  {
+   "update": 8,
+   "steps": 61440,
+   "wall_s": 187.4,
+   "success": 0.0,
+   "episodes": 100,
+   "kl": 0.0236,
+   "epochs": 2
+  },
+  {
+   "update": 9,
+   "steps": 69120,
+   "wall_s": 198.1,
+   "success": 0.0,
+   "episodes": 105,
+   "kl": 0.0257,
+   "epochs": 2
+  },
+  {
+   "update": 10,
+   "steps": 76800,
+   "wall_s": 209.4,
+   "success": 0.0,
+   "episodes": 121,
+   "kl": 0.0461,
+   "epochs": 2
+  },
+  {
+   "update": 11,
+   "steps": 84480,
+   "wall_s": 219.8,
+   "success": 0.0,
+   "episodes": 141,
+   "kl": 0.0266,
+   "epochs": 2
+  },
+  {
+   "update": 12,
+   "steps": 92160,
+   "wall_s": 229.8,
+   "success": 0.0,
+   "episodes": 147,
+   "kl": 0.0229,
+   "epochs": 1
+  },
+  {
+   "update": 13,
+   "steps": 99840,
+   "wall_s": 240.4,
+   "success": 0.0,
+   "episodes": 161,
+   "kl": 0.0281,
+   "epochs": 2
+  },
+  {
+   "update": 14,
+   "steps": 107520,
+   "wall_s": 250.9,
+   "success": 0.0,
+   "episodes": 172,
+   "kl": 0.0286,
+   "epochs": 2
+  },
+  {
+   "update": 15,
+   "steps": 115200,
+   "wall_s": 261.7,
+   "success": 0.0,
+   "episodes": 188,
+   "kl": 0.0327,
+   "epochs": 2
+  },
+  {
+   "update": 16,
+   "steps": 122880,
+   "wall_s": 272.2,
+   "success": 0.0,
+   "episodes": 202,
+   "kl": 0.026,
+   "epochs": 2
+  },
+  {
+   "update": 17,
+   "steps": 130560,
+   "wall_s": 282.6,
+   "success": 0.0,
+   "episodes": 213,
+   "kl": 0.0337,
+   "epochs": 2
+  },
+  {
+   "update": 18,
+   "steps": 138240,
+   "wall_s": 293.7,
+   "success": 0.0,
+   "episodes": 227,
+   "kl": 0.0277,
+   "epochs": 2
+  },
+  {
+   "update": 19,
+   "steps": 145920,
+   "wall_s": 304.5,
+   "success": 0.0,
+   "episodes": 242,
+   "kl": 0.0315,
+   "epochs": 2
+  },
+  {
+   "update": 20,
+   "steps": 153600,
+   "wall_s": 315.5,
+   "success": 0.0,
+   "episodes": 252,
+   "kl": 0.0303,
+   "epochs": 2
+  },
+  {
+   "update": 21,
+   "steps": 161280,
+   "wall_s": 325.7,
+   "success": 0.0,
+   "episodes": 267,
+   "kl": 0.0205,
+   "epochs": 1
+  },
+  {
+   "update": 22,
+   "steps": 168960,
+   "wall_s": 336.1,
+   "success": 0.0,
+   "episodes": 282,
+   "kl": 0.0271,
+   "epochs": 2
+  },
+  {
+   "update": 23,
+   "steps": 176640,
+   "wall_s": 346.7,
+   "success": 0.0,
+   "episodes": 291,
+   "kl": 0.0331,
+   "epochs": 2
+  },
+  {
+   "update": 24,
+   "steps": 184320,
+   "wall_s": 357.9,
+   "success": 0.0,
+   "episodes": 306,
+   "kl": 0.0311,
+   "epochs": 2
+  },
+  {
+   "update": 25,
+   "steps": 192000,
+   "wall_s": 368.8,
+   "success": 0.0,
+   "episodes": 321,
+   "kl": 0.0243,
+   "epochs": 2
+  },
+  {
+   "update": 26,
+   "steps": 199680,
+   "wall_s": 379.3,
+   "success": 0.0,
+   "episodes": 331,
+   "kl": 0.027,
+   "epochs": 2
+  },
+  {
+   "update": 27,
+   "steps": 207360,
+   "wall_s": 390.0,
+   "success": 0.0,
+   "episodes": 346,
+   "kl": 0.0297,
+   "epochs": 2
+  },
+  {
+   "update": 28,
+   "steps": 215040,
+   "wall_s": 400.9,
+   "success": 0.0,
+   "episodes": 358,
+   "kl": 0.0234,
+   "epochs": 2
+  },
+  {
+   "update": 29,
+   "steps": 222720,
+   "wall_s": 411.7,
+   "success": 0.0,
+   "episodes": 370,
+   "kl": 0.0287,
+   "epochs": 2
+  },
+  {
+   "update": 30,
+   "steps": 230400,
+   "wall_s": 421.8,
+   "success": 0.0,
+   "episodes": 387,
+   "kl": 0.0234,
+   "epochs": 1
+  },
+  {
+   "update": 31,
+   "steps": 238080,
+   "wall_s": 432.2,
+   "success": 0.0,
+   "episodes": 397,
+   "kl": 0.0238,
+   "epochs": 2
+  },
+  {
+   "update": 32,
+   "steps": 245760,
+   "wall_s": 443.2,
+   "success": 0.0,
+   "episodes": 410,
+   "kl": 0.0219,
+   "epochs": 2
+  },
+  {
+   "update": 33,
+   "steps": 253440,
+   "wall_s": 454.0,
+   "success": 0.0,
+   "episodes": 426,
+   "kl": 0.0226,
+   "epochs": 2
+  },
+  {
+   "update": 34,
+   "steps": 261120,
+   "wall_s": 464.5,
+   "success": 0.0,
+   "episodes": 437,
+   "kl": 0.0234,
+   "epochs": 2
+  },
+  {
+   "update": 35,
+   "steps": 268800,
+   "wall_s": 475.0,
+   "success": 0.0,
+   "episodes": 450,
+   "kl": 0.0215,
+   "epochs": 2
+  },
+  {
+   "update": 36,
+   "steps": 276480,
+   "wall_s": 486.6,
+   "success": 0.0,
+   "episodes": 466,
+   "kl": 0.0224,
+   "epochs": 2
+  },
+  {
+   "update": 37,
+   "steps": 284160,
+   "wall_s": 497.2,
+   "success": 0.0,
+   "episodes": 476,
+   "kl": 0.0233,
+   "epochs": 2
+  },
+  {
+   "update": 38,
+   "steps": 291840,
+   "wall_s": 508.0,
+   "success": 0.0,
+   "episodes": 488,
+   "kl": 0.0436,
+   "epochs": 2
+  },
+  {
+   "update": 39,
+   "steps": 299520,
+   "wall_s": 518.5,
+   "success": 0.0,
+   "episodes": 500,
+   "kl": 0.023,
+   "epochs": 2
+  },
+  {
+   "update": 40,
+   "steps": 307200,
+   "wall_s": 529.0,
+   "success": 0.0,
+   "episodes": 514,
+   "kl": 0.0226,
+   "epochs": 2
+  },
+  {
+   "update": 41,
+   "steps": 314880,
+   "wall_s": 539.5,
+   "success": 0.0,
+   "episodes": 528,
+   "kl": 0.0272,
+   "epochs": 2
+  },
+  {
+   "update": 42,
+   "steps": 322560,
+   "wall_s": 550.6,
+   "success": 0.0,
+   "episodes": 538,
+   "kl": 0.0259,
+   "epochs": 2
+  },
+  {
+   "update": 43,
+   "steps": 330240,
+   "wall_s": 561.4,
+   "success": 0.0,
+   "episodes": 555,
+   "kl": 0.0247,
+   "epochs": 2
+  },
+  {
+   "update": 44,
+   "steps": 337920,
+   "wall_s": 571.8,
+   "success": 0.0,
+   "episodes": 568,
+   "kl": 0.0211,
+   "epochs": 2
+  },
+  {
+   "update": 45,
+   "steps": 345600,
+   "wall_s": 582.9,
+   "success": 0.0,
+   "episodes": 579,
+   "kl": 0.0213,
+   "epochs": 2
+  },
+  {
+   "update": 46,
+   "steps": 353280,
+   "wall_s": 595.0,
+   "success": 0.0,
+   "episodes": 597,
+   "kl": 0.0293,
+   "epochs": 2
+  },
+  {
+   "update": 47,
+   "steps": 360960,
+   "wall_s": 605.7,
+   "success": 0.0,
+   "episodes": 610,
+   "kl": 0.0238,
+   "epochs": 2
+  },
+  {
+   "update": 48,
+   "steps": 368640,
+   "wall_s": 616.6,
+   "success": 0.0,
+   "episodes": 619,
+   "kl": 0.0264,
+   "epochs": 2
+  },
+  {
+   "update": 49,
+   "steps": 376320,
+   "wall_s": 627.6,
+   "success": 0.0,
+   "episodes": 634,
+   "kl": 0.025,
+   "epochs": 2
+  },
+  {
+   "update": 50,
+   "steps": 384000,
+   "wall_s": 638.3,
+   "success": 0.0,
+   "episodes": 648,
+   "kl": 0.0241,
+   "epochs": 2,
+   "val": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "update": 51,
+   "steps": 391680,
+   "wall_s": 759.3,
+   "success": 0.0,
+   "episodes": 661,
+   "kl": 0.0322,
+   "epochs": 2
+  },
+  {
+   "update": 52,
+   "steps": 399360,
+   "wall_s": 770.4,
+   "success": 0.0,
+   "episodes": 674,
+   "kl": 0.0265,
+   "epochs": 2
+  },
+  {
+   "update": 53,
+   "steps": 407040,
+   "wall_s": 781.6,
+   "success": 0.0,
+   "episodes": 686,
+   "kl": 0.0423,
+   "epochs": 2
+  },
+  {
+   "update": 54,
+   "steps": 414720,
+   "wall_s": 792.4,
+   "success": 0.0,
+   "episodes": 701,
+   "kl": 0.0306,
+   "epochs": 2
+  },
+  {
+   "update": 55,
+   "steps": 422400,
+   "wall_s": 803.8,
+   "success": 0.0,
+   "episodes": 715,
+   "kl": 0.025,
+   "epochs": 2
+  },
+  {
+   "update": 56,
+   "steps": 430080,
+   "wall_s": 815.1,
+   "success": 0.0,
+   "episodes": 727,
+   "kl": 0.0214,
+   "epochs": 2
+  },
+  {
+   "update": 57,
+   "steps": 437760,
+   "wall_s": 825.7,
+   "success": 0.0,
+   "episodes": 740,
+   "kl": 0.023,
+   "epochs": 2
+  },
+  {
+   "update": 58,
+   "steps": 445440,
+   "wall_s": 836.1,
+   "success": 0.0,
+   "episodes": 754,
+   "kl": 0.0216,
+   "epochs": 2
+  },
+  {
+   "update": 59,
+   "steps": 453120,
+   "wall_s": 847.2,
+   "success": 0.0,
+   "episodes": 767,
+   "kl": 0.0273,
+   "epochs": 2
+  },
+  {
+   "update": 60,
+   "steps": 460800,
+   "wall_s": 857.7,
+   "success": 0.0,
+   "episodes": 778,
+   "kl": 0.0208,
+   "epochs": 2
+  },
+  {
+   "update": 61,
+   "steps": 468480,
+   "wall_s": 868.2,
+   "success": 0.0,
+   "episodes": 794,
+   "kl": 0.0224,
+   "epochs": 2
+  },
+  {
+   "update": 62,
+   "steps": 476160,
+   "wall_s": 878.9,
+   "success": 0.0,
+   "episodes": 805,
+   "kl": 0.028,
+   "epochs": 2
+  },
+  {
+   "update": 63,
+   "steps": 483840,
+   "wall_s": 890.1,
+   "success": 0.0,
+   "episodes": 815,
+   "kl": 0.022,
+   "epochs": 2
+  },
+  {
+   "update": 64,
+   "steps": 491520,
+   "wall_s": 900.9,
+   "success": 0.0,
+   "episodes": 830,
+   "kl": 0.0263,
+   "epochs": 2
+  },
+  {
+   "update": 65,
+   "steps": 499200,
+   "wall_s": 911.2,
+   "success": 0.0,
+   "episodes": 845,
+   "kl": 0.023,
+   "epochs": 2
+  },
+  {
+   "update": 66,
+   "steps": 506880,
+   "wall_s": 921.8,
+   "success": 0.0,
+   "episodes": 855,
+   "kl": 0.0253,
+   "epochs": 2
+  },
+  {
+   "update": 67,
+   "steps": 514560,
+   "wall_s": 932.2,
+   "success": 0.0,
+   "episodes": 869,
+   "kl": 0.0565,
+   "epochs": 2
+  },
+  {
+   "update": 68,
+   "steps": 522240,
+   "wall_s": 943.3,
+   "success": 0.0,
+   "episodes": 884,
+   "kl": 0.0452,
+   "epochs": 2
+  },
+  {
+   "update": 69,
+   "steps": 529920,
+   "wall_s": 954.0,
+   "success": 0.0,
+   "episodes": 896,
+   "kl": 0.0215,
+   "epochs": 2
+  },
+  {
+   "update": 70,
+   "steps": 537600,
+   "wall_s": 965.0,
+   "success": 0.0,
+   "episodes": 909,
+   "kl": 0.0268,
+   "epochs": 2
+  },
+  {
+   "update": 71,
+   "steps": 545280,
+   "wall_s": 975.8,
+   "success": 0.0,
+   "episodes": 923,
+   "kl": 0.0264,
+   "epochs": 2
+  },
+  {
+   "update": 72,
+   "steps": 552960,
+   "wall_s": 987.5,
+   "success": 0.0,
+   "episodes": 935,
+   "kl": 0.0272,
+   "epochs": 2
+  },
+  {
+   "update": 73,
+   "steps": 560640,
+   "wall_s": 998.3,
+   "success": 0.0,
+   "episodes": 947,
+   "kl": 0.0228,
+   "epochs": 2
+  },
+  {
+   "update": 74,
+   "steps": 568320,
+   "wall_s": 1008.8,
+   "success": 0.0,
+   "episodes": 962,
+   "kl": 0.0272,
+   "epochs": 2
+  },
+  {
+   "update": 75,
+   "steps": 576000,
+   "wall_s": 1018.7,
+   "success": 0.0,
+   "episodes": 973,
+   "kl": 0.035,
+   "epochs": 1
+  },
+  {
+   "update": 76,
+   "steps": 583680,
+   "wall_s": 1029.1,
+   "success": 0.0,
+   "episodes": 987,
+   "kl": 0.0335,
+   "epochs": 2
+  },
+  {
+   "update": 77,
+   "steps": 591360,
+   "wall_s": 1039.6,
+   "success": 0.0,
+   "episodes": 999,
+   "kl": 0.0221,
+   "epochs": 2
+  },
+  {
+   "update": 78,
+   "steps": 599040,
+   "wall_s": 1050.3,
+   "success": 0.0,
+   "episodes": 1010,
+   "kl": 0.0364,
+   "epochs": 2
+  },
+  {
+   "update": 79,
+   "steps": 606720,
+   "wall_s": 1060.9,
+   "success": 0.0,
+   "episodes": 1029,
+   "kl": 0.0208,
+   "epochs": 2
+  },
+  {
+   "update": 80,
+   "steps": 614400,
+   "wall_s": 1071.4,
+   "success": 0.0,
+   "episodes": 1038,
+   "kl": 0.0244,
+   "epochs": 2
+  },
+  {
+   "update": 81,
+   "steps": 622080,
+   "wall_s": 1081.9,
+   "success": 0.0,
+   "episodes": 1051,
+   "kl": 0.0294,
+   "epochs": 2
+  },
+  {
+   "update": 82,
+   "steps": 629760,
+   "wall_s": 1092.0,
+   "success": 0.0,
+   "episodes": 1067,
+   "kl": 0.0206,
+   "epochs": 2
+  },
+  {
+   "update": 83,
+   "steps": 637440,
+   "wall_s": 1103.3,
+   "success": 0.0,
+   "episodes": 1076,
+   "kl": 0.0289,
+   "epochs": 2
+  },
+  {
+   "update": 84,
+   "steps": 645120,
+   "wall_s": 1114.3,
+   "success": 0.0,
+   "episodes": 1091,
+   "kl": 0.0243,
+   "epochs": 2
+  },
+  {
+   "update": 85,
+   "steps": 652800,
+   "wall_s": 1125.5,
+   "success": 0.0,
+   "episodes": 1103,
+   "kl": 0.0245,
+   "epochs": 2
+  },
+  {
+   "update": 86,
+   "steps": 660480,
+   "wall_s": 1136.1,
+   "success": 0.0,
+   "episodes": 1118,
+   "kl": 0.031,
+   "epochs": 2
+  },
+  {
+   "update": 87,
+   "steps": 668160,
+   "wall_s": 1147.7,
+   "success": 0.0,
+   "episodes": 1131,
+   "kl": 0.0261,
+   "epochs": 2
+  },
+  {
+   "update": 88,
+   "steps": 675840,
+   "wall_s": 1158.3,
+   "success": 0.0,
+   "episodes": 1144,
+   "kl": 0.0312,
+   "epochs": 2
+  },
+  {
+   "update": 89,
+   "steps": 683520,
+   "wall_s": 1168.8,
+   "success": 0.0,
+   "episodes": 1156,
+   "kl": 0.0259,
+   "epochs": 2
+  },
+  {
+   "update": 90,
+   "steps": 691200,
+   "wall_s": 1179.1,
+   "success": 0.0,
+   "episodes": 1171,
+   "kl": 0.0323,
+   "epochs": 2
+  },
+  {
+   "update": 91,
+   "steps": 698880,
+   "wall_s": 1189.6,
+   "success": 0.0,
+   "episodes": 1184,
+   "kl": 0.0312,
+   "epochs": 2
+  },
+  {
+   "update": 92,
+   "steps": 706560,
+   "wall_s": 1200.5,
+   "success": 0.0,
+   "episodes": 1195,
+   "kl": 0.0282,
+   "epochs": 2
+  },
+  {
+   "update": 93,
+   "steps": 714240,
+   "wall_s": 1211.5,
+   "success": 0.0,
+   "episodes": 1212,
+   "kl": 0.0349,
+   "epochs": 2
+  },
+  {
+   "update": 94,
+   "steps": 721920,
+   "wall_s": 1222.1,
+   "success": 0.0,
+   "episodes": 1223,
+   "kl": 0.0209,
+   "epochs": 2
+  },
+  {
+   "update": 95,
+   "steps": 729600,
+   "wall_s": 1233.3,
+   "success": 0.0,
+   "episodes": 1235,
+   "kl": 0.0226,
+   "epochs": 2
+  },
+  {
+   "update": 96,
+   "steps": 737280,
+   "wall_s": 1244.0,
+   "success": 0.0,
+   "episodes": 1250,
+   "kl": 0.0328,
+   "epochs": 2
+  },
+  {
+   "update": 97,
+   "steps": 744960,
+   "wall_s": 1254.2,
+   "success": 0.0,
+   "episodes": 1261,
+   "kl": 0.0283,
+   "epochs": 2
+  },
+  {
+   "update": 98,
+   "steps": 752640,
+   "wall_s": 1264.3,
+   "success": 0.0,
+   "episodes": 1276,
+   "kl": 0.0289,
+   "epochs": 2
+  },
+  {
+   "update": 99,
+   "steps": 760320,
+   "wall_s": 1274.8,
+   "success": 0.0,
+   "episodes": 1289,
+   "kl": 0.021,
+   "epochs": 2
+  },
+  {
+   "update": 100,
+   "steps": 768000,
+   "wall_s": 1286.1,
+   "success": 0.0,
+   "episodes": 1300,
+   "kl": 0.0384,
+   "epochs": 2,
+   "val": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "update": 101,
+   "steps": 775680,
+   "wall_s": 1402.2,
+   "success": 0.0,
+   "episodes": 1313,
+   "kl": 0.0271,
+   "epochs": 2
+  },
+  {
+   "update": 102,
+   "steps": 783360,
+   "wall_s": 1413.2,
+   "success": 0.0,
+   "episodes": 1327,
+   "kl": 0.0235,
+   "epochs": 2
+  },
+  {
+   "update": 103,
+   "steps": 791040,
+   "wall_s": 1423.9,
+   "success": 0.0,
+   "episodes": 1338,
+   "kl": 0.0243,
+   "epochs": 2
+  },
+  {
+   "update": 104,
+   "steps": 798720,
+   "wall_s": 1434.0,
+   "success": 0.0,
+   "episodes": 1354,
+   "kl": 0.0272,
+   "epochs": 1
+  },
+  {
+   "update": 105,
+   "steps": 806400,
+   "wall_s": 1444.5,
+   "success": 0.0,
+   "episodes": 1366,
+   "kl": 0.0308,
+   "epochs": 2
+  },
+  {
+   "update": 106,
+   "steps": 814080,
+   "wall_s": 1455.6,
+   "success": 0.0,
+   "episodes": 1376,
+   "kl": 0.0223,
+   "epochs": 2
+  },
+  {
+   "update": 107,
+   "steps": 821760,
+   "wall_s": 1466.2,
+   "success": 0.0,
+   "episodes": 1392,
+   "kl": 0.0306,
+   "epochs": 2
+  },
+  {
+   "update": 108,
+   "steps": 829440,
+   "wall_s": 1476.5,
+   "success": 0.0,
+   "episodes": 1404,
+   "kl": 0.0272,
+   "epochs": 2
+  },
+  {
+   "update": 109,
+   "steps": 837120,
+   "wall_s": 1487.3,
+   "success": 0.0,
+   "episodes": 1417,
+   "kl": 0.0215,
+   "epochs": 2
+  },
+  {
+   "update": 110,
+   "steps": 844800,
+   "wall_s": 1498.0,
+   "success": 0.0,
+   "episodes": 1432,
+   "kl": 0.0274,
+   "epochs": 2
+  },
+  {
+   "update": 111,
+   "steps": 852480,
+   "wall_s": 1508.7,
+   "success": 0.0,
+   "episodes": 1444,
+   "kl": 0.0205,
+   "epochs": 2
+  },
+  {
+   "update": 112,
+   "steps": 860160,
+   "wall_s": 1519.2,
+   "success": 0.0,
+   "episodes": 1457,
+   "kl": 0.0265,
+   "epochs": 2
+  },
+  {
+   "update": 113,
+   "steps": 867840,
+   "wall_s": 1529.7,
+   "success": 0.0,
+   "episodes": 1471,
+   "kl": 0.0268,
+   "epochs": 2
+  },
+  {
+   "update": 114,
+   "steps": 875520,
+   "wall_s": 1540.2,
+   "success": 0.0,
+   "episodes": 1482,
+   "kl": 0.0235,
+   "epochs": 2
+  },
+  {
+   "update": 115,
+   "steps": 883200,
+   "wall_s": 1551.1,
+   "success": 0.0,
+   "episodes": 1496,
+   "kl": 0.0287,
+   "epochs": 2
+  },
+  {
+   "update": 116,
+   "steps": 890880,
+   "wall_s": 1562.3,
+   "success": 0.0,
+   "episodes": 1511,
+   "kl": 0.0229,
+   "epochs": 2
+  },
+  {
+   "update": 117,
+   "steps": 898560,
+   "wall_s": 1573.2,
+   "success": 0.0,
+   "episodes": 1521,
+   "kl": 0.03,
+   "epochs": 2
+  },
+  {
+   "update": 118,
+   "steps": 906240,
+   "wall_s": 1584.0,
+   "success": 0.0,
+   "episodes": 1534,
+   "kl": 0.0215,
+   "epochs": 2
+  },
+  {
+   "update": 119,
+   "steps": 913920,
+   "wall_s": 1594.6,
+   "success": 0.0,
+   "episodes": 1549,
+   "kl": 0.0315,
+   "epochs": 2
+  },
+  {
+   "update": 120,
+   "steps": 921600,
+   "wall_s": 1605.8,
+   "success": 0.0,
+   "episodes": 1561,
+   "kl": 0.0289,
+   "epochs": 2
+  },
+  {
+   "update": 121,
+   "steps": 929280,
+   "wall_s": 1617.1,
+   "success": 0.0,
+   "episodes": 1575,
+   "kl": 0.0206,
+   "epochs": 2
+  },
+  {
+   "update": 122,
+   "steps": 936960,
+   "wall_s": 1627.6,
+   "success": 0.0,
+   "episodes": 1588,
+   "kl": 0.023,
+   "epochs": 2
+  },
+  {
+   "update": 123,
+   "steps": 944640,
+   "wall_s": 1638.3,
+   "success": 0.0,
+   "episodes": 1601,
+   "kl": 0.0229,
+   "epochs": 2
+  },
+  {
+   "update": 124,
+   "steps": 952320,
+   "wall_s": 1649.1,
+   "success": 0.0,
+   "episodes": 1614,
+   "kl": 0.0214,
+   "epochs": 2
+  },
+  {
+   "update": 125,
+   "steps": 960000,
+   "wall_s": 1660.3,
+   "success": 0.0,
+   "episodes": 1628,
+   "kl": 0.0223,
+   "epochs": 2
+  },
+  {
+   "update": 126,
+   "steps": 967680,
+   "wall_s": 1671.2,
+   "success": 0.0,
+   "episodes": 1639,
+   "kl": 0.025,
+   "epochs": 2
+  },
+  {
+   "update": 127,
+   "steps": 975360,
+   "wall_s": 1682.2,
+   "success": 0.0,
+   "episodes": 1655,
+   "kl": 0.0203,
+   "epochs": 2
+  },
+  {
+   "update": 128,
+   "steps": 983040,
+   "wall_s": 1692.5,
+   "success": 0.0,
+   "episodes": 1666,
+   "kl": 0.0228,
+   "epochs": 1
+  },
+  {
+   "update": 129,
+   "steps": 990720,
+   "wall_s": 1703.9,
+   "success": 0.0,
+   "episodes": 1680,
+   "kl": 0.0283,
+   "epochs": 2
+  },
+  {
+   "update": 130,
+   "steps": 998400,
+   "wall_s": 1714.4,
+   "success": 0.0,
+   "episodes": 1694,
+   "kl": 0.0238,
+   "epochs": 1
+  },
+  {
+   "update": 131,
+   "steps": 1006080,
+   "wall_s": 1724.9,
+   "success": 0.0,
+   "episodes": 1706,
+   "kl": 0.0237,
+   "epochs": 2
+  },
+  {
+   "update": 132,
+   "steps": 1013760,
+   "wall_s": 1736.0,
+   "success": 0.0,
+   "episodes": 1719,
+   "kl": 0.043,
+   "epochs": 2
+  },
+  {
+   "update": 133,
+   "steps": 1021440,
+   "wall_s": 1746.7,
+   "success": 0.0,
+   "episodes": 1735,
+   "kl": 0.0254,
+   "epochs": 2
+  },
+  {
+   "update": 134,
+   "steps": 1029120,
+   "wall_s": 1757.5,
+   "success": 0.0,
+   "episodes": 1747,
+   "kl": 0.0202,
+   "epochs": 2
+  },
+  {
+   "update": 135,
+   "steps": 1036800,
+   "wall_s": 1768.2,
+   "success": 0.0,
+   "episodes": 1759,
+   "kl": 0.0285,
+   "epochs": 2
+  },
+  {
+   "update": 136,
+   "steps": 1044480,
+   "wall_s": 1779.0,
+   "success": 0.0,
+   "episodes": 1771,
+   "kl": 0.0314,
+   "epochs": 2
+  },
+  {
+   "update": 137,
+   "steps": 1052160,
+   "wall_s": 1789.5,
+   "success": 0.0,
+   "episodes": 1786,
+   "kl": 0.0232,
+   "epochs": 2
+  },
+  {
+   "update": 138,
+   "steps": 1059840,
+   "wall_s": 1800.1,
+   "success": 0.0,
+   "episodes": 1798,
+   "kl": 0.0235,
+   "epochs": 2
+  },
+  {
+   "update": 139,
+   "steps": 1067520,
+   "wall_s": 1810.7,
+   "success": 0.0,
+   "episodes": 1812,
+   "kl": 0.0235,
+   "epochs": 2
+  },
+  {
+   "update": 140,
+   "steps": 1075200,
+   "wall_s": 1821.7,
+   "success": 0.0,
+   "episodes": 1826,
+   "kl": 0.0299,
+   "epochs": 2
+  },
+  {
+   "update": 141,
+   "steps": 1082880,
+   "wall_s": 1832.4,
+   "success": 0.0,
+   "episodes": 1839,
+   "kl": 0.0219,
+   "epochs": 2
+  },
+  {
+   "update": 142,
+   "steps": 1090560,
+   "wall_s": 1843.1,
+   "success": 0.0,
+   "episodes": 1853,
+   "kl": 0.0265,
+   "epochs": 2
+  },
+  {
+   "update": 143,
+   "steps": 1098240,
+   "wall_s": 1853.1,
+   "success": 0.0,
+   "episodes": 1863,
+   "kl": 0.0207,
+   "epochs": 1
+  },
+  {
+   "update": 144,
+   "steps": 1105920,
+   "wall_s": 1863.4,
+   "success": 0.0,
+   "episodes": 1880,
+   "kl": 0.0299,
+   "epochs": 2
+  },
+  {
+   "update": 145,
+   "steps": 1113600,
+   "wall_s": 1873.9,
+   "success": 0.0,
+   "episodes": 1892,
+   "kl": 0.032,
+   "epochs": 2
+  },
+  {
+   "update": 146,
+   "steps": 1121280,
+   "wall_s": 1884.9,
+   "success": 0.0,
+   "episodes": 1903,
+   "kl": 0.0288,
+   "epochs": 2
+  },
+  {
+   "update": 147,
+   "steps": 1128960,
+   "wall_s": 1895.7,
+   "success": 0.0,
+   "episodes": 1917,
+   "kl": 0.0241,
+   "epochs": 2
+  },
+  {
+   "update": 148,
+   "steps": 1136640,
+   "wall_s": 1907.3,
+   "success": 0.0,
+   "episodes": 1931,
+   "kl": 0.0279,
+   "epochs": 2
+  },
+  {
+   "update": 149,
+   "steps": 1144320,
+   "wall_s": 1917.8,
+   "success": 0.0,
+   "episodes": 1943,
+   "kl": 0.0253,
+   "epochs": 2
+  },
+  {
+   "update": 150,
+   "steps": 1152000,
+   "wall_s": 1927.9,
+   "success": 0.0,
+   "episodes": 1957,
+   "kl": 0.0395,
+   "epochs": 2,
+   "val": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "update": 151,
+   "steps": 1159680,
+   "wall_s": 2051.4,
+   "success": 0.0,
+   "episodes": 1968,
+   "kl": 0.0213,
+   "epochs": 2
+  },
+  {
+   "update": 152,
+   "steps": 1167360,
+   "wall_s": 2061.6,
+   "success": 0.0,
+   "episodes": 1984,
+   "kl": 0.0259,
+   "epochs": 2
+  },
+  {
+   "update": 153,
+   "steps": 1175040,
+   "wall_s": 2072.1,
+   "success": 0.0,
+   "episodes": 1996,
+   "kl": 0.0253,
+   "epochs": 2
+  },
+  {
+   "update": 154,
+   "steps": 1182720,
+   "wall_s": 2082.5,
+   "success": 0.0,
+   "episodes": 2008,
+   "kl": 0.0219,
+   "epochs": 2
+  },
+  {
+   "update": 155,
+   "steps": 1190400,
+   "wall_s": 2092.8,
+   "success": 0.0,
+   "episodes": 2024,
+   "kl": 0.033,
+   "epochs": 2
+  },
+  {
+   "update": 156,
+   "steps": 1198080,
+   "wall_s": 2102.8,
+   "success": 0.0,
+   "episodes": 2035,
+   "kl": 0.0264,
+   "epochs": 2
+  },
+  {
+   "update": 157,
+   "steps": 1205760,
+   "wall_s": 2112.9,
+   "success": 0.0,
+   "episodes": 2050,
+   "kl": 0.0221,
+   "epochs": 1
+  },
+  {
+   "update": 158,
+   "steps": 1213440,
+   "wall_s": 2123.7,
+   "success": 0.0,
+   "episodes": 2064,
+   "kl": 0.0237,
+   "epochs": 2
+  },
+  {
+   "update": 159,
+   "steps": 1221120,
+   "wall_s": 2134.4,
+   "success": 0.0,
+   "episodes": 2076,
+   "kl": 0.0313,
+   "epochs": 2
+  },
+  {
+   "update": 160,
+   "steps": 1228800,
+   "wall_s": 2145.0,
+   "success": 0.0,
+   "episodes": 2088,
+   "kl": 0.0227,
+   "epochs": 2
+  },
+  {
+   "update": 161,
+   "steps": 1236480,
+   "wall_s": 2155.9,
+   "success": 0.0,
+   "episodes": 2101,
+   "kl": 0.0297,
+   "epochs": 2
+  },
+  {
+   "update": 162,
+   "steps": 1244160,
+   "wall_s": 2166.2,
+   "success": 0.0,
+   "episodes": 2114,
+   "kl": 0.0228,
+   "epochs": 2
+  },
+  {
+   "update": 163,
+   "steps": 1251840,
+   "wall_s": 2176.3,
+   "success": 0.0,
+   "episodes": 2128,
+   "kl": 0.0222,
+   "epochs": 1
+  },
+  {
+   "update": 164,
+   "steps": 1259520,
+   "wall_s": 2186.9,
+   "success": 0.0,
+   "episodes": 2141,
+   "kl": 0.0243,
+   "epochs": 2
+  },
+  {
+   "update": 165,
+   "steps": 1267200,
+   "wall_s": 2197.4,
+   "success": 0.0,
+   "episodes": 2153,
+   "kl": 0.0247,
+   "epochs": 2
+  },
+  {
+   "update": 166,
+   "steps": 1274880,
+   "wall_s": 2208.3,
+   "success": 0.0,
+   "episodes": 2169,
+   "kl": 0.0221,
+   "epochs": 2
+  },
+  {
+   "update": 167,
+   "steps": 1282560,
+   "wall_s": 2218.9,
+   "success": 0.0,
+   "episodes": 2181,
+   "kl": 0.0255,
+   "epochs": 2
+  },
+  {
+   "update": 168,
+   "steps": 1290240,
+   "wall_s": 2229.2,
+   "success": 0.0,
+   "episodes": 2192,
+   "kl": 0.0226,
+   "epochs": 2
+  },
+  {
+   "update": 169,
+   "steps": 1297920,
+   "wall_s": 2240.0,
+   "success": 0.0,
+   "episodes": 2207,
+   "kl": 0.0281,
+   "epochs": 2
+  },
+  {
+   "update": 170,
+   "steps": 1305600,
+   "wall_s": 2250.4,
+   "success": 0.0,
+   "episodes": 2220,
+   "kl": 0.0262,
+   "epochs": 2
+  },
+  {
+   "update": 171,
+   "steps": 1313280,
+   "wall_s": 2260.8,
+   "success": 0.0,
+   "episodes": 2231,
+   "kl": 0.0327,
+   "epochs": 2
+  },
+  {
+   "update": 172,
+   "steps": 1320960,
+   "wall_s": 2271.0,
+   "success": 0.0,
+   "episodes": 2244,
+   "kl": 0.0265,
+   "epochs": 2
+  },
+  {
+   "update": 173,
+   "steps": 1328640,
+   "wall_s": 2281.6,
+   "success": 0.0,
+   "episodes": 2257,
+   "kl": 0.035,
+   "epochs": 2
+  },
+  {
+   "update": 174,
+   "steps": 1336320,
+   "wall_s": 2291.7,
+   "success": 0.0,
+   "episodes": 2270,
+   "kl": 0.0291,
+   "epochs": 2
+  },
+  {
+   "update": 175,
+   "steps": 1344000,
+   "wall_s": 2301.5,
+   "success": 0.0,
+   "episodes": 2284,
+   "kl": 0.0211,
+   "epochs": 1
+  },
+  {
+   "update": 176,
+   "steps": 1351680,
+   "wall_s": 2311.3,
+   "success": 0.0,
+   "episodes": 2295,
+   "kl": 0.022,
+   "epochs": 1
+  },
+  {
+   "update": 177,
+   "steps": 1359360,
+   "wall_s": 2321.9,
+   "success": 0.0,
+   "episodes": 2310,
+   "kl": 0.0281,
+   "epochs": 2
+  },
+  {
+   "update": 178,
+   "steps": 1367040,
+   "wall_s": 2332.7,
+   "success": 0.0,
+   "episodes": 2323,
+   "kl": 0.0263,
+   "epochs": 2
+  },
+  {
+   "update": 179,
+   "steps": 1374720,
+   "wall_s": 2342.5,
+   "success": 0.0,
+   "episodes": 2335,
+   "kl": 0.0218,
+   "epochs": 1
+  },
+  {
+   "update": 180,
+   "steps": 1382400,
+   "wall_s": 2352.9,
+   "success": 0.0,
+   "episodes": 2348,
+   "kl": 0.0263,
+   "epochs": 2
+  },
+  {
+   "update": 181,
+   "steps": 1390080,
+   "wall_s": 2363.3,
+   "success": 0.0,
+   "episodes": 2363,
+   "kl": 0.0303,
+   "epochs": 2
+  },
+  {
+   "update": 182,
+   "steps": 1397760,
+   "wall_s": 2374.0,
+   "success": 0.0,
+   "episodes": 2378,
+   "kl": 0.0296,
+   "epochs": 2
+  },
+  {
+   "update": 183,
+   "steps": 1405440,
+   "wall_s": 2384.3,
+   "success": 0.0,
+   "episodes": 2389,
+   "kl": 0.0275,
+   "epochs": 2
+  },
+  {
+   "update": 184,
+   "steps": 1413120,
+   "wall_s": 2395.1,
+   "success": 0.0,
+   "episodes": 2402,
+   "kl": 0.0209,
+   "epochs": 2
+  },
+  {
+   "update": 185,
+   "steps": 1420800,
+   "wall_s": 2406.2,
+   "success": 0.0,
+   "episodes": 2417,
+   "kl": 0.0232,
+   "epochs": 2
+  },
+  {
+   "update": 186,
+   "steps": 1428480,
+   "wall_s": 2416.4,
+   "success": 0.0,
+   "episodes": 2427,
+   "kl": 0.0262,
+   "epochs": 1
+  },
+  {
+   "update": 187,
+   "steps": 1436160,
+   "wall_s": 2427.0,
+   "success": 0.0,
+   "episodes": 2442,
+   "kl": 0.0249,
+   "epochs": 2
+  },
+  {
+   "update": 188,
+   "steps": 1443840,
+   "wall_s": 2437.6,
+   "success": 0.0,
+   "episodes": 2454,
+   "kl": 0.0269,
+   "epochs": 2
+  },
+  {
+   "update": 189,
+   "steps": 1451520,
+   "wall_s": 2448.1,
+   "success": 0.0,
+   "episodes": 2467,
+   "kl": 0.0295,
+   "epochs": 2
+  },
+  {
+   "update": 190,
+   "steps": 1459200,
+   "wall_s": 2459.0,
+   "success": 0.0,
+   "episodes": 2481,
+   "kl": 0.0246,
+   "epochs": 2
+  },
+  {
+   "update": 191,
+   "steps": 1466880,
+   "wall_s": 2470.1,
+   "success": 0.0,
+   "episodes": 2494,
+   "kl": 0.0243,
+   "epochs": 2
+  },
+  {
+   "update": 192,
+   "steps": 1474560,
+   "wall_s": 2481.4,
+   "success": 0.0,
+   "episodes": 2507,
+   "kl": 0.0266,
+   "epochs": 2
+  },
+  {
+   "update": 193,
+   "steps": 1482240,
+   "wall_s": 2492.2,
+   "success": 0.0,
+   "episodes": 2521,
+   "kl": 0.024,
+   "epochs": 2
+  },
+  {
+   "update": 194,
+   "steps": 1489920,
+   "wall_s": 2503.6,
+   "success": 0.0,
+   "episodes": 2534,
+   "kl": 0.0352,
+   "epochs": 2
+  },
+  {
+   "update": 195,
+   "steps": 1497600,
+   "wall_s": 2513.6,
+   "success": 0.0,
+   "episodes": 2547,
+   "kl": 0.0201,
+   "epochs": 1
+  },
+  {
+   "update": 196,
+   "steps": 1505280,
+   "wall_s": 2524.0,
+   "success": 0.0,
+   "episodes": 2563,
+   "kl": 0.0297,
+   "epochs": 2
+  },
+  {
+   "update": 197,
+   "steps": 1512960,
+   "wall_s": 2535.2,
+   "success": 0.0,
+   "episodes": 2574,
+   "kl": 0.0376,
+   "epochs": 2
+  },
+  {
+   "update": 198,
+   "steps": 1520640,
+   "wall_s": 2545.8,
+   "success": 0.0,
+   "episodes": 2589,
+   "kl": 0.022,
+   "epochs": 2
+  },
+  {
+   "update": 199,
+   "steps": 1528320,
+   "wall_s": 2557.0,
+   "success": 0.0,
+   "episodes": 2601,
+   "kl": 0.0318,
+   "epochs": 2
+  },
+  {
+   "update": 200,
+   "steps": 1536000,
+   "wall_s": 2567.7,
+   "success": 0.0,
+   "episodes": 2615,
+   "kl": 0.0271,
+   "epochs": 2,
+   "val": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "update": 201,
+   "steps": 1543680,
+   "wall_s": 2689.5,
+   "success": 0.0,
+   "episodes": 2628,
+   "kl": 0.0265,
+   "epochs": 2
+  },
+  {
+   "update": 202,
+   "steps": 1551360,
+   "wall_s": 2700.7,
+   "success": 0.0,
+   "episodes": 2639,
+   "kl": 0.0349,
+   "epochs": 2
+  },
+  {
+   "update": 203,
+   "steps": 1559040,
+   "wall_s": 2711.7,
+   "success": 0.0,
+   "episodes": 2654,
+   "kl": 0.0226,
+   "epochs": 2
+  },
+  {
+   "update": 204,
+   "steps": 1566720,
+   "wall_s": 2722.0,
+   "success": 0.0,
+   "episodes": 2669,
+   "kl": 0.0206,
+   "epochs": 2
+  },
+  {
+   "update": 205,
+   "steps": 1574400,
+   "wall_s": 2732.9,
+   "success": 0.0,
+   "episodes": 2680,
+   "kl": 0.0253,
+   "epochs": 2
+  },
+  {
+   "update": 206,
+   "steps": 1582080,
+   "wall_s": 2744.4,
+   "success": 0.0,
+   "episodes": 2695,
+   "kl": 0.0234,
+   "epochs": 2
+  },
+  {
+   "update": 207,
+   "steps": 1589760,
+   "wall_s": 2755.3,
+   "success": 0.0,
+   "episodes": 2710,
+   "kl": 0.0211,
+   "epochs": 2
+  },
+  {
+   "update": 208,
+   "steps": 1597440,
+   "wall_s": 2766.1,
+   "success": 0.0,
+   "episodes": 2720,
+   "kl": 0.0233,
+   "epochs": 2
+  },
+  {
+   "update": 209,
+   "steps": 1605120,
+   "wall_s": 2776.9,
+   "success": 0.0,
+   "episodes": 2734,
+   "kl": 0.0244,
+   "epochs": 1
+  },
+  {
+   "update": 210,
+   "steps": 1612800,
+   "wall_s": 2787.0,
+   "success": 0.0,
+   "episodes": 2748,
+   "kl": 0.029,
+   "epochs": 2
+  },
+  {
+   "update": 211,
+   "steps": 1620480,
+   "wall_s": 2797.5,
+   "success": 0.0,
+   "episodes": 2761,
+   "kl": 0.027,
+   "epochs": 2
+  },
+  {
+   "update": 212,
+   "steps": 1628160,
+   "wall_s": 2808.1,
+   "success": 0.0,
+   "episodes": 2774,
+   "kl": 0.0261,
+   "epochs": 2
+  },
+  {
+   "update": 213,
+   "steps": 1635840,
+   "wall_s": 2818.4,
+   "success": 0.0,
+   "episodes": 2788,
+   "kl": 0.0315,
+   "epochs": 2
+  },
+  {
+   "update": 214,
+   "steps": 1643520,
+   "wall_s": 2829.0,
+   "success": 0.0,
+   "episodes": 2801,
+   "kl": 0.0258,
+   "epochs": 2
+  },
+  {
+   "update": 215,
+   "steps": 1651200,
+   "wall_s": 2839.9,
+   "success": 0.0,
+   "episodes": 2813,
+   "kl": 0.0226,
+   "epochs": 2
+  },
+  {
+   "update": 216,
+   "steps": 1658880,
+   "wall_s": 2851.1,
+   "success": 0.0,
+   "episodes": 2826,
+   "kl": 0.0275,
+   "epochs": 2
+  },
+  {
+   "update": 217,
+   "steps": 1666560,
+   "wall_s": 2861.5,
+   "success": 0.0,
+   "episodes": 2840,
+   "kl": 0.02,
+   "epochs": 2
+  },
+  {
+   "update": 218,
+   "steps": 1674240,
+   "wall_s": 2872.2,
+   "success": 0.0,
+   "episodes": 2854,
+   "kl": 0.024,
+   "epochs": 2
+  },
+  {
+   "update": 219,
+   "steps": 1681920,
+   "wall_s": 2882.8,
+   "success": 0.0,
+   "episodes": 2864,
+   "kl": 0.0217,
+   "epochs": 2
+  },
+  {
+   "update": 220,
+   "steps": 1689600,
+   "wall_s": 2893.1,
+   "success": 0.0,
+   "episodes": 2882,
+   "kl": 0.0257,
+   "epochs": 2
+  },
+  {
+   "update": 221,
+   "steps": 1697280,
+   "wall_s": 2903.8,
+   "success": 0.0,
+   "episodes": 2893,
+   "kl": 0.0287,
+   "epochs": 2
+  },
+  {
+   "update": 222,
+   "steps": 1704960,
+   "wall_s": 2914.4,
+   "success": 0.0,
+   "episodes": 2905,
+   "kl": 0.0228,
+   "epochs": 1
+  },
+  {
+   "update": 223,
+   "steps": 1712640,
+   "wall_s": 2925.2,
+   "success": 0.0,
+   "episodes": 2921,
+   "kl": 0.0211,
+   "epochs": 2
+  },
+  {
+   "update": 224,
+   "steps": 1720320,
+   "wall_s": 2935.7,
+   "success": 0.0,
+   "episodes": 2930,
+   "kl": 0.0244,
+   "epochs": 2
+  },
+  {
+   "update": 225,
+   "steps": 1728000,
+   "wall_s": 2946.2,
+   "success": 0.0,
+   "episodes": 2944,
+   "kl": 0.0204,
+   "epochs": 1
+  },
+  {
+   "update": 226,
+   "steps": 1735680,
+   "wall_s": 2957.2,
+   "success": 0.0,
+   "episodes": 2959,
+   "kl": 0.0235,
+   "epochs": 2
+  },
+  {
+   "update": 227,
+   "steps": 1743360,
+   "wall_s": 2968.0,
+   "success": 0.0,
+   "episodes": 2968,
+   "kl": 0.0239,
+   "epochs": 2
+  },
+  {
+   "update": 228,
+   "steps": 1751040,
+   "wall_s": 2978.8,
+   "success": 0.0,
+   "episodes": 2983,
+   "kl": 0.0233,
+   "epochs": 2
+  },
+  {
+   "update": 229,
+   "steps": 1758720,
+   "wall_s": 2988.8,
+   "success": 0.0,
+   "episodes": 2998,
+   "kl": 0.0241,
+   "epochs": 1
+  },
+  {
+   "update": 230,
+   "steps": 1766400,
+   "wall_s": 2999.0,
+   "success": 0.0,
+   "episodes": 3009,
+   "kl": 0.0323,
+   "epochs": 2
+  },
+  {
+   "update": 231,
+   "steps": 1774080,
+   "wall_s": 3009.3,
+   "success": 0.0,
+   "episodes": 3023,
+   "kl": 0.0235,
+   "epochs": 2
+  },
+  {
+   "update": 232,
+   "steps": 1781760,
+   "wall_s": 3019.8,
+   "success": 0.0,
+   "episodes": 3039,
+   "kl": 0.0228,
+   "epochs": 2
+  },
+  {
+   "update": 233,
+   "steps": 1789440,
+   "wall_s": 3030.5,
+   "success": 0.0,
+   "episodes": 3046,
+   "kl": 0.0238,
+   "epochs": 2
+  },
+  {
+   "update": 234,
+   "steps": 1797120,
+   "wall_s": 3040.9,
+   "success": 0.0,
+   "episodes": 3063,
+   "kl": 0.033,
+   "epochs": 2
+  },
+  {
+   "update": 235,
+   "steps": 1804800,
+   "wall_s": 3051.8,
+   "success": 0.0,
+   "episodes": 3075,
+   "kl": 0.0251,
+   "epochs": 2
+  },
+  {
+   "update": 236,
+   "steps": 1812480,
+   "wall_s": 3063.1,
+   "success": 0.0,
+   "episodes": 3085,
+   "kl": 0.0234,
+   "epochs": 2
+  },
+  {
+   "update": 237,
+   "steps": 1820160,
+   "wall_s": 3073.7,
+   "success": 0.0,
+   "episodes": 3103,
+   "kl": 0.0294,
+   "epochs": 2
+  },
+  {
+   "update": 238,
+   "steps": 1827840,
+   "wall_s": 3084.0,
+   "success": 0.0,
+   "episodes": 3115,
+   "kl": 0.0207,
+   "epochs": 1
+  },
+  {
+   "update": 239,
+   "steps": 1835520,
+   "wall_s": 3095.2,
+   "success": 0.0,
+   "episodes": 3126,
+   "kl": 0.0272,
+   "epochs": 2
+  },
+  {
+   "update": 240,
+   "steps": 1843200,
+   "wall_s": 3105.9,
+   "success": 0.0,
+   "episodes": 3141,
+   "kl": 0.0346,
+   "epochs": 2
+  },
+  {
+   "update": 241,
+   "steps": 1850880,
+   "wall_s": 3116.8,
+   "success": 0.0,
+   "episodes": 3155,
+   "kl": 0.0241,
+   "epochs": 2
+  },
+  {
+   "update": 242,
+   "steps": 1858560,
+   "wall_s": 3127.1,
+   "success": 0.0,
+   "episodes": 3167,
+   "kl": 0.0227,
+   "epochs": 1
+  },
+  {
+   "update": 243,
+   "steps": 1866240,
+   "wall_s": 3137.6,
+   "success": 0.0,
+   "episodes": 3183,
+   "kl": 0.0204,
+   "epochs": 1
+  },
+  {
+   "update": 244,
+   "steps": 1873920,
+   "wall_s": 3148.1,
+   "success": 0.0,
+   "episodes": 3193,
+   "kl": 0.0255,
+   "epochs": 2
+  },
+  {
+   "update": 245,
+   "steps": 1881600,
+   "wall_s": 3158.2,
+   "success": 0.0,
+   "episodes": 3204,
+   "kl": 0.0202,
+   "epochs": 1
+  },
+  {
+   "update": 246,
+   "steps": 1889280,
+   "wall_s": 3169.3,
+   "success": 0.0,
+   "episodes": 3222,
+   "kl": 0.0321,
+   "epochs": 2
+  },
+  {
+   "update": 247,
+   "steps": 1896960,
+   "wall_s": 3180.1,
+   "success": 0.0,
+   "episodes": 3232,
+   "kl": 0.0227,
+   "epochs": 2
+  },
+  {
+   "update": 248,
+   "steps": 1904640,
+   "wall_s": 3191.2,
+   "success": 0.0,
+   "episodes": 3245,
+   "kl": 0.0205,
+   "epochs": 2
+  },
+  {
+   "update": 249,
+   "steps": 1912320,
+   "wall_s": 3201.6,
+   "success": 0.0,
+   "episodes": 3258,
+   "kl": 0.0206,
+   "epochs": 1
+  },
+  {
+   "update": 250,
+   "steps": 1920000,
+   "wall_s": 3212.5,
+   "success": 0.0,
+   "episodes": 3271,
+   "kl": 0.0221,
+   "epochs": 2,
+   "val": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "update": 251,
+   "steps": 1927680,
+   "wall_s": 3335.1,
+   "success": 0.0,
+   "episodes": 3285,
+   "kl": 0.0277,
+   "epochs": 2
+  },
+  {
+   "update": 252,
+   "steps": 1935360,
+   "wall_s": 3346.3,
+   "success": 0.0,
+   "episodes": 3301,
+   "kl": 0.0207,
+   "epochs": 2
+  },
+  {
+   "update": 253,
+   "steps": 1943040,
+   "wall_s": 3357.3,
+   "success": 0.0,
+   "episodes": 3310,
+   "kl": 0.0232,
+   "epochs": 2
+  },
+  {
+   "update": 254,
+   "steps": 1950720,
+   "wall_s": 3367.9,
+   "success": 0.0,
+   "episodes": 3325,
+   "kl": 0.0246,
+   "epochs": 2
+  },
+  {
+   "update": 255,
+   "steps": 1958400,
+   "wall_s": 3379.0,
+   "success": 0.0,
+   "episodes": 3340,
+   "kl": 0.0332,
+   "epochs": 2
+  },
+  {
+   "update": 256,
+   "steps": 1966080,
+   "wall_s": 3389.5,
+   "success": 0.0,
+   "episodes": 3347,
+   "kl": 0.0212,
+   "epochs": 2
+  },
+  {
+   "update": 257,
+   "steps": 1973760,
+   "wall_s": 3400.7,
+   "success": 0.0,
+   "episodes": 3364,
+   "kl": 0.0483,
+   "epochs": 2
+  },
+  {
+   "update": 258,
+   "steps": 1981440,
+   "wall_s": 3410.6,
+   "success": 0.0,
+   "episodes": 3377,
+   "kl": 0.0305,
+   "epochs": 1
+  },
+  {
+   "update": 259,
+   "steps": 1989120,
+   "wall_s": 3422.0,
+   "success": 0.0,
+   "episodes": 3385,
+   "kl": 0.0218,
+   "epochs": 2
+  },
+  {
+   "update": 260,
+   "steps": 1996800,
+   "wall_s": 3432.7,
+   "success": 0.0,
+   "episodes": 3403,
+   "kl": 0.023,
+   "epochs": 2
+  },
+  {
+   "update": 261,
+   "steps": 2004480,
+   "wall_s": 3443.6,
+   "success": 0.0,
+   "episodes": 3415,
+   "kl": 0.0217,
+   "epochs": 2
+  },
+  {
+   "update": 262,
+   "steps": 2012160,
+   "wall_s": 3455.3,
+   "success": 0.0,
+   "episodes": 3425,
+   "kl": 0.0346,
+   "epochs": 2
+  },
+  {
+   "update": 263,
+   "steps": 2019840,
+   "wall_s": 3466.5,
+   "success": 0.0,
+   "episodes": 3443,
+   "kl": 0.0281,
+   "epochs": 2
+  },
+  {
+   "update": 264,
+   "steps": 2027520,
+   "wall_s": 3477.3,
+   "success": 0.0,
+   "episodes": 3454,
+   "kl": 0.0257,
+   "epochs": 2
+  },
+  {
+   "update": 265,
+   "steps": 2035200,
+   "wall_s": 3487.9,
+   "success": 0.0,
+   "episodes": 3465,
+   "kl": 0.0243,
+   "epochs": 2
+  },
+  {
+   "update": 266,
+   "steps": 2042880,
+   "wall_s": 3499.1,
+   "success": 0.0,
+   "episodes": 3484,
+   "kl": 0.0215,
+   "epochs": 2
+  },
+  {
+   "update": 267,
+   "steps": 2050560,
+   "wall_s": 3509.9,
+   "success": 0.0,
+   "episodes": 3491,
+   "kl": 0.027,
+   "epochs": 2
+  },
+  {
+   "update": 268,
+   "steps": 2058240,
+   "wall_s": 3521.0,
+   "success": 0.0,
+   "episodes": 3506,
+   "kl": 0.0244,
+   "epochs": 2
+  },
+  {
+   "update": 269,
+   "steps": 2065920,
+   "wall_s": 3531.4,
+   "success": 0.0,
+   "episodes": 3523,
+   "kl": 0.0386,
+   "epochs": 1
+  },
+  {
+   "update": 270,
+   "steps": 2073600,
+   "wall_s": 3541.5,
+   "success": 0.0,
+   "episodes": 3528,
+   "kl": 0.0227,
+   "epochs": 1
+  },
+  {
+   "update": 271,
+   "steps": 2081280,
+   "wall_s": 3551.8,
+   "success": 0.0,
+   "episodes": 3547,
+   "kl": 0.0202,
+   "epochs": 1
+  },
+  {
+   "update": 272,
+   "steps": 2088960,
+   "wall_s": 3562.6,
+   "success": 0.0,
+   "episodes": 3562,
+   "kl": 0.0291,
+   "epochs": 2
+  },
+  {
+   "update": 273,
+   "steps": 2096640,
+   "wall_s": 3572.9,
+   "success": 0.0,
+   "episodes": 3568,
+   "kl": 0.0241,
+   "epochs": 2
+  },
+  {
+   "update": 274,
+   "steps": 2104320,
+   "wall_s": 3583.7,
+   "success": 0.0,
+   "episodes": 3585,
+   "kl": 0.0384,
+   "epochs": 2
+  },
+  {
+   "update": 275,
+   "steps": 2112000,
+   "wall_s": 3594.2,
+   "success": 0.0,
+   "episodes": 3600,
+   "kl": 0.0241,
+   "epochs": 2
+  },
+  {
+   "update": 276,
+   "steps": 2119680,
+   "wall_s": 3604.8,
+   "success": 0.0,
+   "episodes": 3607,
+   "kl": 0.0249,
+   "epochs": 2
+  },
+  {
+   "update": 277,
+   "steps": 2127360,
+   "wall_s": 3615.7,
+   "success": 0.0,
+   "episodes": 3626,
+   "kl": 0.0216,
+   "epochs": 2
+  },
+  {
+   "update": 278,
+   "steps": 2135040,
+   "wall_s": 3626.5,
+   "success": 0.0,
+   "episodes": 3638,
+   "kl": 0.024,
+   "epochs": 2
+  },
+  {
+   "update": 279,
+   "steps": 2142720,
+   "wall_s": 3637.0,
+   "success": 0.0,
+   "episodes": 3650,
+   "kl": 0.0214,
+   "epochs": 1
+  },
+  {
+   "update": 280,
+   "steps": 2150400,
+   "wall_s": 3648.2,
+   "success": 0.0,
+   "episodes": 3665,
+   "kl": 0.0284,
+   "epochs": 2
+  },
+  {
+   "update": 281,
+   "steps": 2158080,
+   "wall_s": 3659.4,
+   "success": 0.0,
+   "episodes": 3676,
+   "kl": 0.0364,
+   "epochs": 2
+  },
+  {
+   "update": 282,
+   "steps": 2165760,
+   "wall_s": 3670.0,
+   "success": 0.0,
+   "episodes": 3690,
+   "kl": 0.026,
+   "epochs": 2
+  },
+  {
+   "update": 283,
+   "steps": 2173440,
+   "wall_s": 3680.4,
+   "success": 0.0,
+   "episodes": 3703,
+   "kl": 0.0339,
+   "epochs": 2
+  },
+  {
+   "update": 284,
+   "steps": 2181120,
+   "wall_s": 3691.0,
+   "success": 0.0,
+   "episodes": 3714,
+   "kl": 0.0257,
+   "epochs": 2
+  },
+  {
+   "update": 285,
+   "steps": 2188800,
+   "wall_s": 3701.4,
+   "success": 0.0,
+   "episodes": 3730,
+   "kl": 0.0241,
+   "epochs": 2
+  },
+  {
+   "update": 286,
+   "steps": 2196480,
+   "wall_s": 3712.2,
+   "success": 0.0,
+   "episodes": 3745,
+   "kl": 0.0216,
+   "epochs": 2
+  },
+  {
+   "update": 287,
+   "steps": 2204160,
+   "wall_s": 3722.7,
+   "success": 0.0,
+   "episodes": 3755,
+   "kl": 0.03,
+   "epochs": 2
+  },
+  {
+   "update": 288,
+   "steps": 2211840,
+   "wall_s": 3733.5,
+   "success": 0.0,
+   "episodes": 3769,
+   "kl": 0.0203,
+   "epochs": 2
+  },
+  {
+   "update": 289,
+   "steps": 2219520,
+   "wall_s": 3744.1,
+   "success": 0.0,
+   "episodes": 3784,
+   "kl": 0.0312,
+   "epochs": 2
+  },
+  {
+   "update": 290,
+   "steps": 2227200,
+   "wall_s": 3754.8,
+   "success": 0.0,
+   "episodes": 3796,
+   "kl": 0.0272,
+   "epochs": 2
+  },
+  {
+   "update": 291,
+   "steps": 2234880,
+   "wall_s": 3765.6,
+   "success": 0.0,
+   "episodes": 3810,
+   "kl": 0.0214,
+   "epochs": 2
+  },
+  {
+   "update": 292,
+   "steps": 2242560,
+   "wall_s": 3775.8,
+   "success": 0.0,
+   "episodes": 3823,
+   "kl": 0.0225,
+   "epochs": 1
+  },
+  {
+   "update": 293,
+   "steps": 2250240,
+   "wall_s": 3786.2,
+   "success": 0.0,
+   "episodes": 3837,
+   "kl": 0.0273,
+   "epochs": 2
+  },
+  {
+   "update": 294,
+   "steps": 2257920,
+   "wall_s": 3796.6,
+   "success": 0.0,
+   "episodes": 3850,
+   "kl": 0.0244,
+   "epochs": 2
+  },
+  {
+   "update": 295,
+   "steps": 2265600,
+   "wall_s": 3807.7,
+   "success": 0.0,
+   "episodes": 3866,
+   "kl": 0.0286,
+   "epochs": 2
+  },
+  {
+   "update": 296,
+   "steps": 2273280,
+   "wall_s": 3818.8,
+   "success": 0.0,
+   "episodes": 3876,
+   "kl": 0.0252,
+   "epochs": 2
+  },
+  {
+   "update": 297,
+   "steps": 2280960,
+   "wall_s": 3830.2,
+   "success": 0.0,
+   "episodes": 3890,
+   "kl": 0.0251,
+   "epochs": 2
+  },
+  {
+   "update": 298,
+   "steps": 2288640,
+   "wall_s": 3841.0,
+   "success": 0.0,
+   "episodes": 3899,
+   "kl": 0.0206,
+   "epochs": 2
+  },
+  {
+   "update": 299,
+   "steps": 2296320,
+   "wall_s": 3852.0,
+   "success": 0.0,
+   "episodes": 3914,
+   "kl": 0.0274,
+   "epochs": 2
+  },
+  {
+   "update": 300,
+   "steps": 2304000,
+   "wall_s": 3862.6,
+   "success": 0.0,
+   "episodes": 3929,
+   "kl": 0.0275,
+   "epochs": 2,
+   "val": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "update": 301,
+   "steps": 2311680,
+   "wall_s": 3984.8,
+   "success": 0.0,
+   "episodes": 3939,
+   "kl": 0.0326,
+   "epochs": 2
+  },
+  {
+   "update": 302,
+   "steps": 2319360,
+   "wall_s": 3995.4,
+   "success": 0.0,
+   "episodes": 3952,
+   "kl": 0.029,
+   "epochs": 2
+  },
+  {
+   "update": 303,
+   "steps": 2327040,
+   "wall_s": 4007.8,
+   "success": 0.0,
+   "episodes": 3969,
+   "kl": 0.0305,
+   "epochs": 2
+  },
+  {
+   "update": 304,
+   "steps": 2334720,
+   "wall_s": 4019.4,
+   "success": 0.0,
+   "episodes": 3979,
+   "kl": 0.0206,
+   "epochs": 2
+  },
+  {
+   "update": 305,
+   "steps": 2342400,
+   "wall_s": 4029.9,
+   "success": 0.0,
+   "episodes": 3991,
+   "kl": 0.0203,
+   "epochs": 2
+  },
+  {
+   "update": 306,
+   "steps": 2350080,
+   "wall_s": 4040.5,
+   "success": 0.0,
+   "episodes": 4009,
+   "kl": 0.0228,
+   "epochs": 2
+  },
+  {
+   "update": 307,
+   "steps": 2357760,
+   "wall_s": 4052.0,
+   "success": 0.0,
+   "episodes": 4020,
+   "kl": 0.0399,
+   "epochs": 2
+  },
+  {
+   "update": 308,
+   "steps": 2365440,
+   "wall_s": 4062.6,
+   "success": 0.0,
+   "episodes": 4034,
+   "kl": 0.0285,
+   "epochs": 2
+  },
+  {
+   "update": 309,
+   "steps": 2373120,
+   "wall_s": 4073.2,
+   "success": 0.0,
+   "episodes": 4048,
+   "kl": 0.0274,
+   "epochs": 2
+  },
+  {
+   "update": 310,
+   "steps": 2380800,
+   "wall_s": 4083.8,
+   "success": 0.0,
+   "episodes": 4059,
+   "kl": 0.0233,
+   "epochs": 2
+  },
+  {
+   "update": 311,
+   "steps": 2388480,
+   "wall_s": 4094.2,
+   "success": 0.0,
+   "episodes": 4073,
+   "kl": 0.0388,
+   "epochs": 2
+  },
+  {
+   "update": 312,
+   "steps": 2396160,
+   "wall_s": 4105.2,
+   "success": 0.0,
+   "episodes": 4083,
+   "kl": 0.0229,
+   "epochs": 2
+  },
+  {
+   "update": 313,
+   "steps": 2403840,
+   "wall_s": 4116.9,
+   "success": 0.0,
+   "episodes": 4097,
+   "kl": 0.021,
+   "epochs": 2
+  },
+  {
+   "update": 314,
+   "steps": 2411520,
+   "wall_s": 4127.9,
+   "success": 0.0,
+   "episodes": 4112,
+   "kl": 0.0216,
+   "epochs": 1
+  },
+  {
+   "update": 315,
+   "steps": 2419200,
+   "wall_s": 4140.2,
+   "success": 0.0,
+   "episodes": 4125,
+   "kl": 0.028,
+   "epochs": 2
+  },
+  {
+   "update": 316,
+   "steps": 2426880,
+   "wall_s": 4152.1,
+   "success": 0.0,
+   "episodes": 4139,
+   "kl": 0.0281,
+   "epochs": 2
+  },
+  {
+   "update": 317,
+   "steps": 2434560,
+   "wall_s": 4162.5,
+   "success": 0.0,
+   "episodes": 4156,
+   "kl": 0.0209,
+   "epochs": 2
+  },
+  {
+   "update": 318,
+   "steps": 2442240,
+   "wall_s": 4174.0,
+   "success": 0.0,
+   "episodes": 4165,
+   "kl": 0.0254,
+   "epochs": 2
+  },
+  {
+   "update": 319,
+   "steps": 2449920,
+   "wall_s": 4185.3,
+   "success": 0.0,
+   "episodes": 4181,
+   "kl": 0.0332,
+   "epochs": 2
+  },
+  {
+   "update": 320,
+   "steps": 2457600,
+   "wall_s": 4196.8,
+   "success": 0.0,
+   "episodes": 4196,
+   "kl": 0.0357,
+   "epochs": 2
+  },
+  {
+   "update": 321,
+   "steps": 2465280,
+   "wall_s": 4207.5,
+   "success": 0.0,
+   "episodes": 4205,
+   "kl": 0.0284,
+   "epochs": 2
+  },
+  {
+   "update": 322,
+   "steps": 2472960,
+   "wall_s": 4218.7,
+   "success": 0.0,
+   "episodes": 4221,
+   "kl": 0.0289,
+   "epochs": 2
+  },
+  {
+   "update": 323,
+   "steps": 2480640,
+   "wall_s": 4229.7,
+   "success": 0.0,
+   "episodes": 4230,
+   "kl": 0.023,
+   "epochs": 2
+  },
+  {
+   "update": 324,
+   "steps": 2488320,
+   "wall_s": 4240.5,
+   "success": 0.0,
+   "episodes": 4243,
+   "kl": 0.0233,
+   "epochs": 2
+  },
+  {
+   "update": 325,
+   "steps": 2496000,
+   "wall_s": 4251.4,
+   "success": 0.0,
+   "episodes": 4261,
+   "kl": 0.0326,
+   "epochs": 2
+  },
+  {
+   "update": 326,
+   "steps": 2503680,
+   "wall_s": 4262.4,
+   "success": 0.0,
+   "episodes": 4269,
+   "kl": 0.0298,
+   "epochs": 2
+  },
+  {
+   "update": 327,
+   "steps": 2511360,
+   "wall_s": 4273.2,
+   "success": 0.0,
+   "episodes": 4287,
+   "kl": 0.0226,
+   "epochs": 2
+  },
+  {
+   "update": 328,
+   "steps": 2519040,
+   "wall_s": 4284.2,
+   "success": 0.0,
+   "episodes": 4301,
+   "kl": 0.0228,
+   "epochs": 2
+  },
+  {
+   "update": 329,
+   "steps": 2526720,
+   "wall_s": 4295.6,
+   "success": 0.0,
+   "episodes": 4311,
+   "kl": 0.0342,
+   "epochs": 2
+  },
+  {
+   "update": 330,
+   "steps": 2534400,
+   "wall_s": 4306.3,
+   "success": 0.0,
+   "episodes": 4325,
+   "kl": 0.0246,
+   "epochs": 2
+  },
+  {
+   "update": 331,
+   "steps": 2542080,
+   "wall_s": 4316.7,
+   "success": 0.0,
+   "episodes": 4338,
+   "kl": 0.0251,
+   "epochs": 2
+  },
+  {
+   "update": 332,
+   "steps": 2549760,
+   "wall_s": 4328.2,
+   "success": 0.0,
+   "episodes": 4351,
+   "kl": 0.0328,
+   "epochs": 2
+  },
+  {
+   "update": 333,
+   "steps": 2557440,
+   "wall_s": 4339.1,
+   "success": 0.0,
+   "episodes": 4368,
+   "kl": 0.0263,
+   "epochs": 2
+  },
+  {
+   "update": 334,
+   "steps": 2565120,
+   "wall_s": 4350.5,
+   "success": 0.0,
+   "episodes": 4377,
+   "kl": 0.0305,
+   "epochs": 2
+  },
+  {
+   "update": 335,
+   "steps": 2572800,
+   "wall_s": 4361.3,
+   "success": 0.0,
+   "episodes": 4391,
+   "kl": 0.0281,
+   "epochs": 2
+  },
+  {
+   "update": 336,
+   "steps": 2580480,
+   "wall_s": 4372.1,
+   "success": 0.0,
+   "episodes": 4407,
+   "kl": 0.0207,
+   "epochs": 2
+  },
+  {
+   "update": 337,
+   "steps": 2588160,
+   "wall_s": 4382.2,
+   "success": 0.0,
+   "episodes": 4414,
+   "kl": 0.0204,
+   "epochs": 1
+  },
+  {
+   "update": 338,
+   "steps": 2595840,
+   "wall_s": 4393.2,
+   "success": 0.0,
+   "episodes": 4432,
+   "kl": 0.0218,
+   "epochs": 2
+  },
+  {
+   "update": 339,
+   "steps": 2603520,
+   "wall_s": 4404.3,
+   "success": 0.0,
+   "episodes": 4447,
+   "kl": 0.0243,
+   "epochs": 2
+  },
+  {
+   "update": 340,
+   "steps": 2611200,
+   "wall_s": 4415.5,
+   "success": 0.0,
+   "episodes": 4456,
+   "kl": 0.0276,
+   "epochs": 2
+  },
+  {
+   "update": 341,
+   "steps": 2618880,
+   "wall_s": 4426.0,
+   "success": 0.0,
+   "episodes": 4472,
+   "kl": 0.0264,
+   "epochs": 2
+  },
+  {
+   "update": 342,
+   "steps": 2626560,
+   "wall_s": 4436.2,
+   "success": 0.0,
+   "episodes": 4484,
+   "kl": 0.0366,
+   "epochs": 2
+  },
+  {
+   "update": 343,
+   "steps": 2634240,
+   "wall_s": 4447.2,
+   "success": 0.0,
+   "episodes": 4498,
+   "kl": 0.0264,
+   "epochs": 2
+  },
+  {
+   "update": 344,
+   "steps": 2641920,
+   "wall_s": 4458.1,
+   "success": 0.0,
+   "episodes": 4512,
+   "kl": 0.0298,
+   "epochs": 2
+  },
+  {
+   "update": 345,
+   "steps": 2649600,
+   "wall_s": 4469.0,
+   "success": 0.0,
+   "episodes": 4527,
+   "kl": 0.0272,
+   "epochs": 2
+  },
+  {
+   "update": 346,
+   "steps": 2657280,
+   "wall_s": 4480.3,
+   "success": 0.0,
+   "episodes": 4537,
+   "kl": 0.0448,
+   "epochs": 2
+  },
+  {
+   "update": 347,
+   "steps": 2664960,
+   "wall_s": 4491.0,
+   "success": 0.0,
+   "episodes": 4555,
+   "kl": 0.0352,
+   "epochs": 2
+  },
+  {
+   "update": 348,
+   "steps": 2672640,
+   "wall_s": 4502.0,
+   "success": 0.0,
+   "episodes": 4565,
+   "kl": 0.0262,
+   "epochs": 2
+  },
+  {
+   "update": 349,
+   "steps": 2680320,
+   "wall_s": 4512.2,
+   "success": 0.0,
+   "episodes": 4578,
+   "kl": 0.025,
+   "epochs": 2
+  },
+  {
+   "update": 350,
+   "steps": 2688000,
+   "wall_s": 4523.0,
+   "success": 0.0,
+   "episodes": 4598,
+   "kl": 0.0264,
+   "epochs": 2,
+   "val": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "update": 351,
+   "steps": 2695680,
+   "wall_s": 4642.0,
+   "success": 0.0,
+   "episodes": 4608,
+   "kl": 0.0286,
+   "epochs": 2
+  },
+  {
+   "update": 352,
+   "steps": 2703360,
+   "wall_s": 4652.6,
+   "success": 0.0,
+   "episodes": 4619,
+   "kl": 0.0302,
+   "epochs": 2
+  },
+  {
+   "update": 353,
+   "steps": 2711040,
+   "wall_s": 4664.0,
+   "success": 0.0,
+   "episodes": 4638,
+   "kl": 0.0314,
+   "epochs": 2
+  },
+  {
+   "update": 354,
+   "steps": 2718720,
+   "wall_s": 4674.4,
+   "success": 0.0,
+   "episodes": 4647,
+   "kl": 0.0204,
+   "epochs": 2
+  },
+  {
+   "update": 355,
+   "steps": 2726400,
+   "wall_s": 4684.8,
+   "success": 0.0,
+   "episodes": 4661,
+   "kl": 0.0308,
+   "epochs": 2
+  },
+  {
+   "update": 356,
+   "steps": 2734080,
+   "wall_s": 4695.3,
+   "success": 0.0,
+   "episodes": 4674,
+   "kl": 0.0275,
+   "epochs": 2
+  },
+  {
+   "update": 357,
+   "steps": 2741760,
+   "wall_s": 4705.7,
+   "success": 0.0,
+   "episodes": 4686,
+   "kl": 0.0242,
+   "epochs": 2
+  },
+  {
+   "update": 358,
+   "steps": 2749440,
+   "wall_s": 4716.3,
+   "success": 0.0,
+   "episodes": 4701,
+   "kl": 0.0261,
+   "epochs": 2
+  },
+  {
+   "update": 359,
+   "steps": 2757120,
+   "wall_s": 4727.2,
+   "success": 0.0,
+   "episodes": 4714,
+   "kl": 0.025,
+   "epochs": 2
+  },
+  {
+   "update": 360,
+   "steps": 2764800,
+   "wall_s": 4738.3,
+   "success": 0.0,
+   "episodes": 4726,
+   "kl": 0.0233,
+   "epochs": 2
+  },
+  {
+   "update": 361,
+   "steps": 2772480,
+   "wall_s": 4748.9,
+   "success": 0.0,
+   "episodes": 4739,
+   "kl": 0.0224,
+   "epochs": 2
+  },
+  {
+   "update": 362,
+   "steps": 2780160,
+   "wall_s": 4759.8,
+   "success": 0.0,
+   "episodes": 4754,
+   "kl": 0.0381,
+   "epochs": 2
+  },
+  {
+   "update": 363,
+   "steps": 2787840,
+   "wall_s": 4770.5,
+   "success": 0.0,
+   "episodes": 4766,
+   "kl": 0.0245,
+   "epochs": 2
+  },
+  {
+   "update": 364,
+   "steps": 2795520,
+   "wall_s": 4781.6,
+   "success": 0.0,
+   "episodes": 4779,
+   "kl": 0.0235,
+   "epochs": 2
+  },
+  {
+   "update": 365,
+   "steps": 2803200,
+   "wall_s": 4792.4,
+   "success": 0.0,
+   "episodes": 4793,
+   "kl": 0.0221,
+   "epochs": 2
+  },
+  {
+   "update": 366,
+   "steps": 2810880,
+   "wall_s": 4802.7,
+   "success": 0.0,
+   "episodes": 4803,
+   "kl": 0.0223,
+   "epochs": 2
+  },
+  {
+   "update": 367,
+   "steps": 2818560,
+   "wall_s": 4813.4,
+   "success": 0.0,
+   "episodes": 4818,
+   "kl": 0.0283,
+   "epochs": 2
+  },
+  {
+   "update": 368,
+   "steps": 2826240,
+   "wall_s": 4824.4,
+   "success": 0.0,
+   "episodes": 4832,
+   "kl": 0.046,
+   "epochs": 2
+  },
+  {
+   "update": 369,
+   "steps": 2833920,
+   "wall_s": 4835.0,
+   "success": 0.0,
+   "episodes": 4843,
+   "kl": 0.0261,
+   "epochs": 2
+  },
+  {
+   "update": 370,
+   "steps": 2841600,
+   "wall_s": 4846.1,
+   "success": 0.0,
+   "episodes": 4857,
+   "kl": 0.0259,
+   "epochs": 2
+  },
+  {
+   "update": 371,
+   "steps": 2849280,
+   "wall_s": 4857.1,
+   "success": 0.0,
+   "episodes": 4872,
+   "kl": 0.0261,
+   "epochs": 2
+  },
+  {
+   "update": 372,
+   "steps": 2856960,
+   "wall_s": 4868.0,
+   "success": 0.0,
+   "episodes": 4883,
+   "kl": 0.0257,
+   "epochs": 2
+  },
+  {
+   "update": 373,
+   "steps": 2864640,
+   "wall_s": 4879.0,
+   "success": 0.0,
+   "episodes": 4897,
+   "kl": 0.0217,
+   "epochs": 2
+  },
+  {
+   "update": 374,
+   "steps": 2872320,
+   "wall_s": 4890.1,
+   "success": 0.0,
+   "episodes": 4909,
+   "kl": 0.0268,
+   "epochs": 2
+  },
+  {
+   "update": 375,
+   "steps": 2880000,
+   "wall_s": 4901.4,
+   "success": 0.0,
+   "episodes": 4923,
+   "kl": 0.0244,
+   "epochs": 2
+  },
+  {
+   "update": 376,
+   "steps": 2887680,
+   "wall_s": 4913.0,
+   "success": 0.0,
+   "episodes": 4938,
+   "kl": 0.0276,
+   "epochs": 2
+  },
+  {
+   "update": 377,
+   "steps": 2895360,
+   "wall_s": 4924.7,
+   "success": 0.0,
+   "episodes": 4946,
+   "kl": 0.0248,
+   "epochs": 2
+  },
+  {
+   "update": 378,
+   "steps": 2903040,
+   "wall_s": 4935.8,
+   "success": 0.0,
+   "episodes": 4962,
+   "kl": 0.0236,
+   "epochs": 2
+  },
+  {
+   "update": 379,
+   "steps": 2910720,
+   "wall_s": 4946.9,
+   "success": 0.0,
+   "episodes": 4978,
+   "kl": 0.0207,
+   "epochs": 2
+  },
+  {
+   "update": 380,
+   "steps": 2918400,
+   "wall_s": 4958.2,
+   "success": 0.0,
+   "episodes": 4985,
+   "kl": 0.0302,
+   "epochs": 2
+  },
+  {
+   "update": 381,
+   "steps": 2926080,
+   "wall_s": 4969.0,
+   "success": 0.0,
+   "episodes": 5001,
+   "kl": 0.021,
+   "epochs": 2
+  },
+  {
+   "update": 382,
+   "steps": 2933760,
+   "wall_s": 4980.0,
+   "success": 0.0,
+   "episodes": 5018,
+   "kl": 0.0299,
+   "epochs": 2
+  },
+  {
+   "update": 383,
+   "steps": 2941440,
+   "wall_s": 4990.7,
+   "success": 0.0,
+   "episodes": 5026,
+   "kl": 0.0218,
+   "epochs": 2
+  },
+  {
+   "update": 384,
+   "steps": 2949120,
+   "wall_s": 5001.2,
+   "success": 0.0,
+   "episodes": 5040,
+   "kl": 0.0265,
+   "epochs": 2
+  },
+  {
+   "update": 385,
+   "steps": 2956800,
+   "wall_s": 5012.1,
+   "success": 0.0,
+   "episodes": 5055,
+   "kl": 0.0347,
+   "epochs": 2
+  },
+  {
+   "update": 386,
+   "steps": 2964480,
+   "wall_s": 5023.0,
+   "success": 0.0,
+   "episodes": 5066,
+   "kl": 0.0339,
+   "epochs": 2
+  },
+  {
+   "update": 387,
+   "steps": 2972160,
+   "wall_s": 5033.5,
+   "success": 0.0,
+   "episodes": 5082,
+   "kl": 0.0224,
+   "epochs": 2
+  },
+  {
+   "update": 388,
+   "steps": 2979840,
+   "wall_s": 5044.4,
+   "success": 0.0,
+   "episodes": 5097,
+   "kl": 0.0257,
+   "epochs": 2
+  },
+  {
+   "update": 389,
+   "steps": 2987520,
+   "wall_s": 5055.5,
+   "success": 0.0,
+   "episodes": 5106,
+   "kl": 0.0235,
+   "epochs": 2
+  },
+  {
+   "update": 390,
+   "steps": 2995200,
+   "wall_s": 5067.3,
+   "success": 0.0,
+   "episodes": 5120,
+   "kl": 0.0261,
+   "epochs": 2
+  },
+  {
+   "update": 391,
+   "steps": 3002880,
+   "wall_s": 5078.1,
+   "success": 0.0,
+   "episodes": 5131,
+   "kl": 0.0202,
+   "epochs": 2
+  },
+  {
+   "update": 392,
+   "steps": 3010560,
+   "wall_s": 5088.0,
+   "success": 0.0,
+   "episodes": 5144,
+   "kl": 0.0234,
+   "epochs": 1
+  },
+  {
+   "update": 393,
+   "steps": 3018240,
+   "wall_s": 5099.3,
+   "success": 0.0,
+   "episodes": 5160,
+   "kl": 0.0321,
+   "epochs": 2
+  },
+  {
+   "update": 394,
+   "steps": 3025920,
+   "wall_s": 5109.7,
+   "success": 0.0,
+   "episodes": 5172,
+   "kl": 0.0205,
+   "epochs": 2
+  },
+  {
+   "update": 395,
+   "steps": 3033600,
+   "wall_s": 5120.1,
+   "success": 0.0,
+   "episodes": 5184,
+   "kl": 0.0238,
+   "epochs": 2
+  },
+  {
+   "update": 396,
+   "steps": 3041280,
+   "wall_s": 5131.3,
+   "success": 0.0,
+   "episodes": 5200,
+   "kl": 0.0207,
+   "epochs": 2
+  },
+  {
+   "update": 397,
+   "steps": 3048960,
+   "wall_s": 5141.9,
+   "success": 0.0,
+   "episodes": 5212,
+   "kl": 0.0292,
+   "epochs": 2
+  },
+  {
+   "update": 398,
+   "steps": 3056640,
+   "wall_s": 5152.6,
+   "success": 0.0,
+   "episodes": 5223,
+   "kl": 0.027,
+   "epochs": 2
+  },
+  {
+   "update": 399,
+   "steps": 3064320,
+   "wall_s": 5163.4,
+   "success": 0.0,
+   "episodes": 5238,
+   "kl": 0.0204,
+   "epochs": 2
+  },
+  {
+   "update": 400,
+   "steps": 3072000,
+   "wall_s": 5174.1,
+   "success": 0.0,
+   "episodes": 5254,
+   "kl": 0.0286,
+   "epochs": 2,
+   "val": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "update": 401,
+   "steps": 3079680,
+   "wall_s": 5292.3,
+   "success": 0.0,
+   "episodes": 5261,
+   "kl": 0.0247,
+   "epochs": 2
+  },
+  {
+   "update": 402,
+   "steps": 3087360,
+   "wall_s": 5303.4,
+   "success": 0.0,
+   "episodes": 5278,
+   "kl": 0.0238,
+   "epochs": 2
+  },
+  {
+   "update": 403,
+   "steps": 3095040,
+   "wall_s": 5314.0,
+   "success": 0.0,
+   "episodes": 5292,
+   "kl": 0.0274,
+   "epochs": 2
+  },
+  {
+   "update": 404,
+   "steps": 3102720,
+   "wall_s": 5325.0,
+   "success": 0.0,
+   "episodes": 5302,
+   "kl": 0.0255,
+   "epochs": 2
+  },
+  {
+   "update": 405,
+   "steps": 3110400,
+   "wall_s": 5335.5,
+   "success": 0.0,
+   "episodes": 5317,
+   "kl": 0.0211,
+   "epochs": 2
+  },
+  {
+   "update": 406,
+   "steps": 3118080,
+   "wall_s": 5346.4,
+   "success": 0.0,
+   "episodes": 5330,
+   "kl": 0.0226,
+   "epochs": 1
+  },
+  {
+   "update": 407,
+   "steps": 3125760,
+   "wall_s": 5357.3,
+   "success": 0.0,
+   "episodes": 5343,
+   "kl": 0.0227,
+   "epochs": 2
+  },
+  {
+   "update": 408,
+   "steps": 3133440,
+   "wall_s": 5368.1,
+   "success": 0.0,
+   "episodes": 5357,
+   "kl": 0.0238,
+   "epochs": 2
+  },
+  {
+   "update": 409,
+   "steps": 3141120,
+   "wall_s": 5378.5,
+   "success": 0.0,
+   "episodes": 5369,
+   "kl": 0.0209,
+   "epochs": 2
+  },
+  {
+   "update": 410,
+   "steps": 3148800,
+   "wall_s": 5389.2,
+   "success": 0.0,
+   "episodes": 5383,
+   "kl": 0.0318,
+   "epochs": 2
+  },
+  {
+   "update": 411,
+   "steps": 3156480,
+   "wall_s": 5400.2,
+   "success": 0.0,
+   "episodes": 5398,
+   "kl": 0.0314,
+   "epochs": 2
+  },
+  {
+   "update": 412,
+   "steps": 3164160,
+   "wall_s": 5411.7,
+   "success": 0.0,
+   "episodes": 5409,
+   "kl": 0.0207,
+   "epochs": 2
+  },
+  {
+   "update": 413,
+   "steps": 3171840,
+   "wall_s": 5422.5,
+   "success": 0.0,
+   "episodes": 5425,
+   "kl": 0.0255,
+   "epochs": 2
+  },
+  {
+   "update": 414,
+   "steps": 3179520,
+   "wall_s": 5433.4,
+   "success": 0.0,
+   "episodes": 5440,
+   "kl": 0.0309,
+   "epochs": 2
+  },
+  {
+   "update": 415,
+   "steps": 3187200,
+   "wall_s": 5444.2,
+   "success": 0.0,
+   "episodes": 5448,
+   "kl": 0.0309,
+   "epochs": 2
+  },
+  {
+   "update": 416,
+   "steps": 3194880,
+   "wall_s": 5454.5,
+   "success": 0.0,
+   "episodes": 5463,
+   "kl": 0.0219,
+   "epochs": 2
+  },
+  {
+   "update": 417,
+   "steps": 3202560,
+   "wall_s": 5465.1,
+   "success": 0.0,
+   "episodes": 5478,
+   "kl": 0.0286,
+   "epochs": 2
+  },
+  {
+   "update": 418,
+   "steps": 3210240,
+   "wall_s": 5475.5,
+   "success": 0.0,
+   "episodes": 5487,
+   "kl": 0.0238,
+   "epochs": 2
+  },
+  {
+   "update": 419,
+   "steps": 3217920,
+   "wall_s": 5485.7,
+   "success": 0.0,
+   "episodes": 5503,
+   "kl": 0.02,
+   "epochs": 2
+  },
+  {
+   "update": 420,
+   "steps": 3225600,
+   "wall_s": 5496.6,
+   "success": 0.0,
+   "episodes": 5519,
+   "kl": 0.0229,
+   "epochs": 2
+  },
+  {
+   "update": 421,
+   "steps": 3233280,
+   "wall_s": 5507.3,
+   "success": 0.0,
+   "episodes": 5527,
+   "kl": 0.0267,
+   "epochs": 2
+  },
+  {
+   "update": 422,
+   "steps": 3240960,
+   "wall_s": 5518.0,
+   "success": 0.0,
+   "episodes": 5542,
+   "kl": 0.0276,
+   "epochs": 2
+  },
+  {
+   "update": 423,
+   "steps": 3248640,
+   "wall_s": 5528.4,
+   "success": 0.0,
+   "episodes": 5556,
+   "kl": 0.0225,
+   "epochs": 2
+  },
+  {
+   "update": 424,
+   "steps": 3256320,
+   "wall_s": 5539.1,
+   "success": 0.0,
+   "episodes": 5569,
+   "kl": 0.0216,
+   "epochs": 2
+  },
+  {
+   "update": 425,
+   "steps": 3264000,
+   "wall_s": 5550.1,
+   "success": 0.0,
+   "episodes": 5583,
+   "kl": 0.0234,
+   "epochs": 2
+  },
+  {
+   "update": 426,
+   "steps": 3271680,
+   "wall_s": 5560.9,
+   "success": 0.0,
+   "episodes": 5601,
+   "kl": 0.0237,
+   "epochs": 2
+  },
+  {
+   "update": 427,
+   "steps": 3279360,
+   "wall_s": 5571.9,
+   "success": 0.0,
+   "episodes": 5609,
+   "kl": 0.0225,
+   "epochs": 2
+  },
+  {
+   "update": 428,
+   "steps": 3287040,
+   "wall_s": 5582.7,
+   "success": 0.0,
+   "episodes": 5627,
+   "kl": 0.0255,
+   "epochs": 2
+  },
+  {
+   "update": 429,
+   "steps": 3294720,
+   "wall_s": 5592.9,
+   "success": 0.0,
+   "episodes": 5639,
+   "kl": 0.0353,
+   "epochs": 2
+  },
+  {
+   "update": 430,
+   "steps": 3302400,
+   "wall_s": 5603.5,
+   "success": 0.0,
+   "episodes": 5650,
+   "kl": 0.0237,
+   "epochs": 2
+  },
+  {
+   "update": 431,
+   "steps": 3310080,
+   "wall_s": 5614.1,
+   "success": 0.0,
+   "episodes": 5667,
+   "kl": 0.0249,
+   "epochs": 2
+  },
+  {
+   "update": 432,
+   "steps": 3317760,
+   "wall_s": 5624.5,
+   "success": 0.0,
+   "episodes": 5676,
+   "kl": 0.0341,
+   "epochs": 2
+  },
+  {
+   "update": 433,
+   "steps": 3325440,
+   "wall_s": 5636.2,
+   "success": 0.0,
+   "episodes": 5689,
+   "kl": 0.0489,
+   "epochs": 2
+  },
+  {
+   "update": 434,
+   "steps": 3333120,
+   "wall_s": 5646.8,
+   "success": 0.0,
+   "episodes": 5704,
+   "kl": 0.0296,
+   "epochs": 2
+  },
+  {
+   "update": 435,
+   "steps": 3340800,
+   "wall_s": 5657.1,
+   "success": 0.0,
+   "episodes": 5711,
+   "kl": 0.0326,
+   "epochs": 2
+  },
+  {
+   "update": 436,
+   "steps": 3348480,
+   "wall_s": 5667.0,
+   "success": 0.0,
+   "episodes": 5728,
+   "kl": 0.0223,
+   "epochs": 1
+  },
+  {
+   "update": 437,
+   "steps": 3356160,
+   "wall_s": 5677.8,
+   "success": 0.0,
+   "episodes": 5743,
+   "kl": 0.0232,
+   "epochs": 2
+  },
+  {
+   "update": 438,
+   "steps": 3363840,
+   "wall_s": 5688.6,
+   "success": 0.0,
+   "episodes": 5752,
+   "kl": 0.026,
+   "epochs": 2
+  },
+  {
+   "update": 439,
+   "steps": 3371520,
+   "wall_s": 5699.3,
+   "success": 0.0,
+   "episodes": 5768,
+   "kl": 0.0215,
+   "epochs": 2
+  },
+  {
+   "update": 440,
+   "steps": 3379200,
+   "wall_s": 5710.5,
+   "success": 0.0,
+   "episodes": 5782,
+   "kl": 0.0206,
+   "epochs": 2
+  },
+  {
+   "update": 441,
+   "steps": 3386880,
+   "wall_s": 5721.5,
+   "success": 0.0,
+   "episodes": 5792,
+   "kl": 0.0205,
+   "epochs": 2
+  },
+  {
+   "update": 442,
+   "steps": 3394560,
+   "wall_s": 5732.5,
+   "success": 0.0,
+   "episodes": 5811,
+   "kl": 0.0266,
+   "epochs": 2
+  },
+  {
+   "update": 443,
+   "steps": 3402240,
+   "wall_s": 5743.2,
+   "success": 0.0,
+   "episodes": 5823,
+   "kl": 0.033,
+   "epochs": 2
+  },
+  {
+   "update": 444,
+   "steps": 3409920,
+   "wall_s": 5754.0,
+   "success": 0.0,
+   "episodes": 5834,
+   "kl": 0.0251,
+   "epochs": 2
+  },
+  {
+   "update": 445,
+   "steps": 3417600,
+   "wall_s": 5764.0,
+   "success": 0.0,
+   "episodes": 5850,
+   "kl": 0.0215,
+   "epochs": 1
+  },
+  {
+   "update": 446,
+   "steps": 3425280,
+   "wall_s": 5775.6,
+   "success": 0.0,
+   "episodes": 5863,
+   "kl": 0.0396,
+   "epochs": 2
+  },
+  {
+   "update": 447,
+   "steps": 3432960,
+   "wall_s": 5786.0,
+   "success": 0.0,
+   "episodes": 5874,
+   "kl": 0.0307,
+   "epochs": 2
+  },
+  {
+   "update": 448,
+   "steps": 3440640,
+   "wall_s": 5797.0,
+   "success": 0.0,
+   "episodes": 5889,
+   "kl": 0.0216,
+   "epochs": 2
+  },
+  {
+   "update": 449,
+   "steps": 3448320,
+   "wall_s": 5808.1,
+   "success": 0.0,
+   "episodes": 5901,
+   "kl": 0.0251,
+   "epochs": 2
+  },
+  {
+   "update": 450,
+   "steps": 3456000,
+   "wall_s": 5819.2,
+   "success": 0.0,
+   "episodes": 5917,
+   "kl": 0.0324,
+   "epochs": 2,
+   "val": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "update": 451,
+   "steps": 3463680,
+   "wall_s": 5935.0,
+   "success": 0.0,
+   "episodes": 5930,
+   "kl": 0.0268,
+   "epochs": 2
+  },
+  {
+   "update": 452,
+   "steps": 3471360,
+   "wall_s": 5945.7,
+   "success": 0.0,
+   "episodes": 5940,
+   "kl": 0.0224,
+   "epochs": 2
+  },
+  {
+   "update": 453,
+   "steps": 3479040,
+   "wall_s": 5956.3,
+   "success": 0.0,
+   "episodes": 5956,
+   "kl": 0.0389,
+   "epochs": 2
+  },
+  {
+   "update": 454,
+   "steps": 3486720,
+   "wall_s": 5966.5,
+   "success": 0.0,
+   "episodes": 5968,
+   "kl": 0.0221,
+   "epochs": 2
+  },
+  {
+   "update": 455,
+   "steps": 3494400,
+   "wall_s": 5976.8,
+   "success": 0.0,
+   "episodes": 5980,
+   "kl": 0.0265,
+   "epochs": 2
+  },
+  {
+   "update": 456,
+   "steps": 3502080,
+   "wall_s": 5987.6,
+   "success": 0.0,
+   "episodes": 5993,
+   "kl": 0.0398,
+   "epochs": 2
+  },
+  {
+   "update": 457,
+   "steps": 3509760,
+   "wall_s": 5998.4,
+   "success": 0.0,
+   "episodes": 6008,
+   "kl": 0.0366,
+   "epochs": 2
+  },
+  {
+   "update": 458,
+   "steps": 3517440,
+   "wall_s": 6008.4,
+   "success": 0.0,
+   "episodes": 6019,
+   "kl": 0.0219,
+   "epochs": 2
+  },
+  {
+   "update": 459,
+   "steps": 3525120,
+   "wall_s": 6019.0,
+   "success": 0.0,
+   "episodes": 6032,
+   "kl": 0.036,
+   "epochs": 2
+  },
+  {
+   "update": 460,
+   "steps": 3532800,
+   "wall_s": 6030.1,
+   "success": 0.0,
+   "episodes": 6045,
+   "kl": 0.0247,
+   "epochs": 2
+  },
+  {
+   "update": 461,
+   "steps": 3540480,
+   "wall_s": 6041.0,
+   "success": 0.0,
+   "episodes": 6060,
+   "kl": 0.0286,
+   "epochs": 2
+  },
+  {
+   "update": 462,
+   "steps": 3548160,
+   "wall_s": 6052.2,
+   "success": 0.0,
+   "episodes": 6073,
+   "kl": 0.0302,
+   "epochs": 2
+  },
+  {
+   "update": 463,
+   "steps": 3555840,
+   "wall_s": 6063.1,
+   "success": 0.0,
+   "episodes": 6085,
+   "kl": 0.0272,
+   "epochs": 2
+  },
+  {
+   "update": 464,
+   "steps": 3563520,
+   "wall_s": 6074.0,
+   "success": 0.0,
+   "episodes": 6100,
+   "kl": 0.0206,
+   "epochs": 2
+  },
+  {
+   "update": 465,
+   "steps": 3571200,
+   "wall_s": 6086.0,
+   "success": 0.0,
+   "episodes": 6114,
+   "kl": 0.0226,
+   "epochs": 2
+  },
+  {
+   "update": 466,
+   "steps": 3578880,
+   "wall_s": 6096.6,
+   "success": 0.0,
+   "episodes": 6126,
+   "kl": 0.0244,
+   "epochs": 2
+  },
+  {
+   "update": 467,
+   "steps": 3586560,
+   "wall_s": 6107.2,
+   "success": 0.0,
+   "episodes": 6141,
+   "kl": 0.0231,
+   "epochs": 2
+  },
+  {
+   "update": 468,
+   "steps": 3594240,
+   "wall_s": 6117.4,
+   "success": 0.0,
+   "episodes": 6153,
+   "kl": 0.0436,
+   "epochs": 2
+  },
+  {
+   "update": 469,
+   "steps": 3601920,
+   "wall_s": 6128.6,
+   "success": 0.0,
+   "episodes": 6166,
+   "kl": 0.0266,
+   "epochs": 2
+  },
+  {
+   "update": 470,
+   "steps": 3609600,
+   "wall_s": 6139.3,
+   "success": 0.0,
+   "episodes": 6181,
+   "kl": 0.0416,
+   "epochs": 2
+  },
+  {
+   "update": 471,
+   "steps": 3617280,
+   "wall_s": 6150.2,
+   "success": 0.0,
+   "episodes": 6192,
+   "kl": 0.0253,
+   "epochs": 2
+  },
+  {
+   "update": 472,
+   "steps": 3624960,
+   "wall_s": 6160.8,
+   "success": 0.0,
+   "episodes": 6203,
+   "kl": 0.025,
+   "epochs": 2
+  },
+  {
+   "update": 473,
+   "steps": 3632640,
+   "wall_s": 6171.4,
+   "success": 0.0,
+   "episodes": 6218,
+   "kl": 0.0211,
+   "epochs": 2
+  },
+  {
+   "update": 474,
+   "steps": 3640320,
+   "wall_s": 6182.6,
+   "success": 0.0,
+   "episodes": 6229,
+   "kl": 0.0257,
+   "epochs": 2
+  },
+  {
+   "update": 475,
+   "steps": 3648000,
+   "wall_s": 6193.3,
+   "success": 0.0,
+   "episodes": 6242,
+   "kl": 0.0211,
+   "epochs": 2
+  },
+  {
+   "update": 476,
+   "steps": 3655680,
+   "wall_s": 6204.1,
+   "success": 0.0,
+   "episodes": 6256,
+   "kl": 0.0206,
+   "epochs": 2
+  },
+  {
+   "update": 477,
+   "steps": 3663360,
+   "wall_s": 6214.9,
+   "success": 0.0,
+   "episodes": 6268,
+   "kl": 0.0382,
+   "epochs": 2
+  },
+  {
+   "update": 478,
+   "steps": 3671040,
+   "wall_s": 6225.6,
+   "success": 0.0,
+   "episodes": 6281,
+   "kl": 0.023,
+   "epochs": 2
+  },
+  {
+   "update": 479,
+   "steps": 3678720,
+   "wall_s": 6236.1,
+   "success": 0.0,
+   "episodes": 6296,
+   "kl": 0.0327,
+   "epochs": 2
+  },
+  {
+   "update": 480,
+   "steps": 3686400,
+   "wall_s": 6246.7,
+   "success": 0.0,
+   "episodes": 6308,
+   "kl": 0.0248,
+   "epochs": 2
+  },
+  {
+   "update": 481,
+   "steps": 3694080,
+   "wall_s": 6257.0,
+   "success": 0.0,
+   "episodes": 6322,
+   "kl": 0.0287,
+   "epochs": 2
+  },
+  {
+   "update": 482,
+   "steps": 3701760,
+   "wall_s": 6267.1,
+   "success": 0.0,
+   "episodes": 6337,
+   "kl": 0.02,
+   "epochs": 2
+  },
+  {
+   "update": 483,
+   "steps": 3709440,
+   "wall_s": 6277.6,
+   "success": 0.0,
+   "episodes": 6348,
+   "kl": 0.0282,
+   "epochs": 2
+  },
+  {
+   "update": 484,
+   "steps": 3717120,
+   "wall_s": 6288.5,
+   "success": 0.0,
+   "episodes": 6363,
+   "kl": 0.02,
+   "epochs": 2
+  },
+  {
+   "update": 485,
+   "steps": 3724800,
+   "wall_s": 6298.7,
+   "success": 0.0,
+   "episodes": 6374,
+   "kl": 0.0205,
+   "epochs": 2
+  },
+  {
+   "update": 486,
+   "steps": 3732480,
+   "wall_s": 6309.0,
+   "success": 0.0,
+   "episodes": 6388,
+   "kl": 0.021,
+   "epochs": 2
+  },
+  {
+   "update": 487,
+   "steps": 3740160,
+   "wall_s": 6319.9,
+   "success": 0.0,
+   "episodes": 6404,
+   "kl": 0.0221,
+   "epochs": 2
+  },
+  {
+   "update": 488,
+   "steps": 3747840,
+   "wall_s": 6330.3,
+   "success": 0.0,
+   "episodes": 6415,
+   "kl": 0.0353,
+   "epochs": 2
+  },
+  {
+   "update": 489,
+   "steps": 3755520,
+   "wall_s": 6340.2,
+   "success": 0.0,
+   "episodes": 6429,
+   "kl": 0.025,
+   "epochs": 1
+  },
+  {
+   "update": 490,
+   "steps": 3763200,
+   "wall_s": 6351.3,
+   "success": 0.0,
+   "episodes": 6442,
+   "kl": 0.0314,
+   "epochs": 2
+  },
+  {
+   "update": 491,
+   "steps": 3770880,
+   "wall_s": 6361.9,
+   "success": 0.0,
+   "episodes": 6455,
+   "kl": 0.0207,
+   "epochs": 2
+  },
+  {
+   "update": 492,
+   "steps": 3778560,
+   "wall_s": 6372.6,
+   "success": 0.0,
+   "episodes": 6469,
+   "kl": 0.0247,
+   "epochs": 2
+  },
+  {
+   "update": 493,
+   "steps": 3786240,
+   "wall_s": 6383.1,
+   "success": 0.0,
+   "episodes": 6481,
+   "kl": 0.0256,
+   "epochs": 2
+  },
+  {
+   "update": 494,
+   "steps": 3793920,
+   "wall_s": 6393.2,
+   "success": 0.0,
+   "episodes": 6495,
+   "kl": 0.0314,
+   "epochs": 2
+  },
+  {
+   "update": 495,
+   "steps": 3801600,
+   "wall_s": 6403.9,
+   "success": 0.0,
+   "episodes": 6507,
+   "kl": 0.0237,
+   "epochs": 2
+  },
+  {
+   "update": 496,
+   "steps": 3809280,
+   "wall_s": 6414.4,
+   "success": 0.0,
+   "episodes": 6521,
+   "kl": 0.0262,
+   "epochs": 2
+  },
+  {
+   "update": 497,
+   "steps": 3816960,
+   "wall_s": 6424.4,
+   "success": 0.0,
+   "episodes": 6534,
+   "kl": 0.0246,
+   "epochs": 2
+  },
+  {
+   "update": 498,
+   "steps": 3824640,
+   "wall_s": 6434.5,
+   "success": 0.0,
+   "episodes": 6550,
+   "kl": 0.0238,
+   "epochs": 1
+  },
+  {
+   "update": 499,
+   "steps": 3832320,
+   "wall_s": 6445.3,
+   "success": 0.0,
+   "episodes": 6562,
+   "kl": 0.0217,
+   "epochs": 2
+  },
+  {
+   "update": 500,
+   "steps": 3840000,
+   "wall_s": 6456.7,
+   "success": 0.0,
+   "episodes": 6573,
+   "kl": 0.0257,
+   "epochs": 2,
+   "val": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "update": 501,
+   "steps": 3847680,
+   "wall_s": 6574.5,
+   "success": 0.0,
+   "episodes": 6590,
+   "kl": 0.0318,
+   "epochs": 2
+  },
+  {
+   "update": 502,
+   "steps": 3855360,
+   "wall_s": 6585.4,
+   "success": 0.0,
+   "episodes": 6602,
+   "kl": 0.0364,
+   "epochs": 2
+  },
+  {
+   "update": 503,
+   "steps": 3863040,
+   "wall_s": 6596.1,
+   "success": 0.0,
+   "episodes": 6614,
+   "kl": 0.0371,
+   "epochs": 2
+  },
+  {
+   "update": 504,
+   "steps": 3870720,
+   "wall_s": 6606.9,
+   "success": 0.0,
+   "episodes": 6629,
+   "kl": 0.0288,
+   "epochs": 2
+  },
+  {
+   "update": 505,
+   "steps": 3878400,
+   "wall_s": 6617.5,
+   "success": 0.0,
+   "episodes": 6640,
+   "kl": 0.036,
+   "epochs": 2
+  },
+  {
+   "update": 506,
+   "steps": 3886080,
+   "wall_s": 6627.9,
+   "success": 0.0,
+   "episodes": 6655,
+   "kl": 0.023,
+   "epochs": 2
+  },
+  {
+   "update": 507,
+   "steps": 3893760,
+   "wall_s": 6639.1,
+   "success": 0.0,
+   "episodes": 6668,
+   "kl": 0.0247,
+   "epochs": 2
+  },
+  {
+   "update": 508,
+   "steps": 3901440,
+   "wall_s": 6649.8,
+   "success": 0.0,
+   "episodes": 6679,
+   "kl": 0.029,
+   "epochs": 2
+  },
+  {
+   "update": 509,
+   "steps": 3909120,
+   "wall_s": 6660.6,
+   "success": 0.0,
+   "episodes": 6695,
+   "kl": 0.0292,
+   "epochs": 2
+  },
+  {
+   "update": 510,
+   "steps": 3916800,
+   "wall_s": 6671.1,
+   "success": 0.0,
+   "episodes": 6707,
+   "kl": 0.0247,
+   "epochs": 2
+  },
+  {
+   "update": 511,
+   "steps": 3924480,
+   "wall_s": 6682.0,
+   "success": 0.0,
+   "episodes": 6719,
+   "kl": 0.0258,
+   "epochs": 2
+  },
+  {
+   "update": 512,
+   "steps": 3932160,
+   "wall_s": 6693.0,
+   "success": 0.0,
+   "episodes": 6735,
+   "kl": 0.0404,
+   "epochs": 2
+  },
+  {
+   "update": 513,
+   "steps": 3939840,
+   "wall_s": 6703.8,
+   "success": 0.0,
+   "episodes": 6746,
+   "kl": 0.0287,
+   "epochs": 2
+  },
+  {
+   "update": 514,
+   "steps": 3947520,
+   "wall_s": 6714.5,
+   "success": 0.0,
+   "episodes": 6758,
+   "kl": 0.0204,
+   "epochs": 2
+  },
+  {
+   "update": 515,
+   "steps": 3955200,
+   "wall_s": 6725.1,
+   "success": 0.0,
+   "episodes": 6774,
+   "kl": 0.0246,
+   "epochs": 2
+  },
+  {
+   "update": 516,
+   "steps": 3962880,
+   "wall_s": 6736.1,
+   "success": 0.0,
+   "episodes": 6786,
+   "kl": 0.0371,
+   "epochs": 2
+  },
+  {
+   "update": 517,
+   "steps": 3970560,
+   "wall_s": 6746.1,
+   "success": 0.0,
+   "episodes": 6795,
+   "kl": 0.0396,
+   "epochs": 2
+  },
+  {
+   "update": 518,
+   "steps": 3978240,
+   "wall_s": 6756.5,
+   "success": 0.0,
+   "episodes": 6813,
+   "kl": 0.022,
+   "epochs": 2
+  },
+  {
+   "update": 519,
+   "steps": 3985920,
+   "wall_s": 6767.5,
+   "success": 0.0,
+   "episodes": 6828,
+   "kl": 0.021,
+   "epochs": 2
+  },
+  {
+   "update": 520,
+   "steps": 3993600,
+   "wall_s": 6778.1,
+   "success": 0.0,
+   "episodes": 6836,
+   "kl": 0.0299,
+   "epochs": 2
+  },
+  {
+   "update": 521,
+   "steps": 4001280,
+   "wall_s": 6789.5,
+   "success": 0.0,
+   "episodes": 6851,
+   "kl": 0.02,
+   "epochs": 2
+  },
+  {
+   "update": 522,
+   "steps": 4008960,
+   "wall_s": 6800.0,
+   "success": 0.0,
+   "episodes": 6864,
+   "kl": 0.0219,
+   "epochs": 2
+  },
+  {
+   "update": 523,
+   "steps": 4016640,
+   "wall_s": 6810.4,
+   "success": 0.0,
+   "episodes": 6878,
+   "kl": 0.0433,
+   "epochs": 2
+  },
+  {
+   "update": 524,
+   "steps": 4024320,
+   "wall_s": 6821.4,
+   "success": 0.0,
+   "episodes": 6893,
+   "kl": 0.0363,
+   "epochs": 2
+  },
+  {
+   "update": 525,
+   "steps": 4032000,
+   "wall_s": 6832.4,
+   "success": 0.0,
+   "episodes": 6903,
+   "kl": 0.0352,
+   "epochs": 2
+  },
+  {
+   "update": 526,
+   "steps": 4039680,
+   "wall_s": 6844.2,
+   "success": 0.0,
+   "episodes": 6917,
+   "kl": 0.0283,
+   "epochs": 2
+  },
+  {
+   "update": 527,
+   "steps": 4047360,
+   "wall_s": 6855.5,
+   "success": 0.0,
+   "episodes": 6935,
+   "kl": 0.0206,
+   "epochs": 2
+  },
+  {
+   "update": 528,
+   "steps": 4055040,
+   "wall_s": 6866.5,
+   "success": 0.0,
+   "episodes": 6945,
+   "kl": 0.0204,
+   "epochs": 2
+  },
+  {
+   "update": 529,
+   "steps": 4062720,
+   "wall_s": 6877.5,
+   "success": 0.0,
+   "episodes": 6958,
+   "kl": 0.0207,
+   "epochs": 2
+  },
+  {
+   "update": 530,
+   "steps": 4070400,
+   "wall_s": 6887.8,
+   "success": 0.0,
+   "episodes": 6974,
+   "kl": 0.0238,
+   "epochs": 2
+  },
+  {
+   "update": 531,
+   "steps": 4078080,
+   "wall_s": 6898.9,
+   "success": 0.0,
+   "episodes": 6984,
+   "kl": 0.0603,
+   "epochs": 2
+  },
+  {
+   "update": 532,
+   "steps": 4085760,
+   "wall_s": 6909.7,
+   "success": 0.0,
+   "episodes": 6999,
+   "kl": 0.0347,
+   "epochs": 2
+  },
+  {
+   "update": 533,
+   "steps": 4093440,
+   "wall_s": 6920.2,
+   "success": 0.0,
+   "episodes": 7012,
+   "kl": 0.0204,
+   "epochs": 2
+  },
+  {
+   "update": 534,
+   "steps": 4101120,
+   "wall_s": 6931.0,
+   "success": 0.0,
+   "episodes": 7023,
+   "kl": 0.0291,
+   "epochs": 2
+  },
+  {
+   "update": 535,
+   "steps": 4108800,
+   "wall_s": 6941.7,
+   "success": 0.0,
+   "episodes": 7038,
+   "kl": 0.022,
+   "epochs": 2
+  },
+  {
+   "update": 536,
+   "steps": 4116480,
+   "wall_s": 6952.6,
+   "success": 0.0,
+   "episodes": 7051,
+   "kl": 0.0307,
+   "epochs": 2
+  },
+  {
+   "update": 537,
+   "steps": 4124160,
+   "wall_s": 6963.3,
+   "success": 0.0,
+   "episodes": 7064,
+   "kl": 0.0265,
+   "epochs": 2
+  },
+  {
+   "update": 538,
+   "steps": 4131840,
+   "wall_s": 6973.8,
+   "success": 0.0,
+   "episodes": 7078,
+   "kl": 0.0282,
+   "epochs": 2
+  },
+  {
+   "update": 539,
+   "steps": 4139520,
+   "wall_s": 6984.4,
+   "success": 0.0,
+   "episodes": 7089,
+   "kl": 0.023,
+   "epochs": 2
+  },
+  {
+   "update": 540,
+   "steps": 4147200,
+   "wall_s": 6994.9,
+   "success": 0.0,
+   "episodes": 7103,
+   "kl": 0.0263,
+   "epochs": 2
+  },
+  {
+   "update": 541,
+   "steps": 4154880,
+   "wall_s": 7005.6,
+   "success": 0.0,
+   "episodes": 7117,
+   "kl": 0.0308,
+   "epochs": 2
+  },
+  {
+   "update": 542,
+   "steps": 4162560,
+   "wall_s": 7016.2,
+   "success": 0.0,
+   "episodes": 7129,
+   "kl": 0.0227,
+   "epochs": 2
+  },
+  {
+   "update": 543,
+   "steps": 4170240,
+   "wall_s": 7026.5,
+   "success": 0.0,
+   "episodes": 7143,
+   "kl": 0.0215,
+   "epochs": 1
+  },
+  {
+   "update": 544,
+   "steps": 4177920,
+   "wall_s": 7037.6,
+   "success": 0.0,
+   "episodes": 7158,
+   "kl": 0.0262,
+   "epochs": 2
+  },
+  {
+   "update": 545,
+   "steps": 4185600,
+   "wall_s": 7048.2,
+   "success": 0.0,
+   "episodes": 7168,
+   "kl": 0.0503,
+   "epochs": 2
+  },
+  {
+   "update": 546,
+   "steps": 4193280,
+   "wall_s": 7058.8,
+   "success": 0.0,
+   "episodes": 7181,
+   "kl": 0.0203,
+   "epochs": 1
+  },
+  {
+   "update": 547,
+   "steps": 4200960,
+   "wall_s": 7069.6,
+   "success": 0.0,
+   "episodes": 7198,
+   "kl": 0.0207,
+   "epochs": 1
+  },
+  {
+   "update": 548,
+   "steps": 4208640,
+   "wall_s": 7081.1,
+   "success": 0.0,
+   "episodes": 7207,
+   "kl": 0.0345,
+   "epochs": 2
+  },
+  {
+   "update": 549,
+   "steps": 4216320,
+   "wall_s": 7091.5,
+   "success": 0.0,
+   "episodes": 7221,
+   "kl": 0.0339,
+   "epochs": 2
+  },
+  {
+   "update": 550,
+   "steps": 4224000,
+   "wall_s": 7102.9,
+   "success": 0.0,
+   "episodes": 7238,
+   "kl": 0.0339,
+   "epochs": 2,
+   "val": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "update": 551,
+   "steps": 4231680,
+   "wall_s": 7223.4,
+   "success": 0.0,
+   "episodes": 7248,
+   "kl": 0.0317,
+   "epochs": 2
+  },
+  {
+   "update": 552,
+   "steps": 4239360,
+   "wall_s": 7234.7,
+   "success": 0.0,
+   "episodes": 7262,
+   "kl": 0.0256,
+   "epochs": 2
+  },
+  {
+   "update": 553,
+   "steps": 4247040,
+   "wall_s": 7246.1,
+   "success": 0.0,
+   "episodes": 7277,
+   "kl": 0.0279,
+   "epochs": 2
+  },
+  {
+   "update": 554,
+   "steps": 4254720,
+   "wall_s": 7257.0,
+   "success": 0.0,
+   "episodes": 7288,
+   "kl": 0.0317,
+   "epochs": 2
+  },
+  {
+   "update": 555,
+   "steps": 4262400,
+   "wall_s": 7267.6,
+   "success": 0.0,
+   "episodes": 7301,
+   "kl": 0.0202,
+   "epochs": 2
+  },
+  {
+   "update": 556,
+   "steps": 4270080,
+   "wall_s": 7277.9,
+   "success": 0.0,
+   "episodes": 7318,
+   "kl": 0.0219,
+   "epochs": 2
+  },
+  {
+   "update": 557,
+   "steps": 4277760,
+   "wall_s": 7288.3,
+   "success": 0.0,
+   "episodes": 7327,
+   "kl": 0.0204,
+   "epochs": 2
+  },
+  {
+   "update": 558,
+   "steps": 4285440,
+   "wall_s": 7298.5,
+   "success": 0.0,
+   "episodes": 7343,
+   "kl": 0.0315,
+   "epochs": 2
+  },
+  {
+   "update": 559,
+   "steps": 4293120,
+   "wall_s": 7308.8,
+   "success": 0.0,
+   "episodes": 7355,
+   "kl": 0.0293,
+   "epochs": 2
+  },
+  {
+   "update": 560,
+   "steps": 4300800,
+   "wall_s": 7319.5,
+   "success": 0.0,
+   "episodes": 7367,
+   "kl": 0.0297,
+   "epochs": 2
+  },
+  {
+   "update": 561,
+   "steps": 4308480,
+   "wall_s": 7330.7,
+   "success": 0.0,
+   "episodes": 7383,
+   "kl": 0.03,
+   "epochs": 2
+  },
+  {
+   "update": 562,
+   "steps": 4316160,
+   "wall_s": 7340.6,
+   "success": 0.0,
+   "episodes": 7397,
+   "kl": 0.027,
+   "epochs": 1
+  },
+  {
+   "update": 563,
+   "steps": 4323840,
+   "wall_s": 7351.6,
+   "success": 0.0,
+   "episodes": 7408,
+   "kl": 0.0244,
+   "epochs": 2
+  },
+  {
+   "update": 564,
+   "steps": 4331520,
+   "wall_s": 7362.3,
+   "success": 0.0,
+   "episodes": 7423,
+   "kl": 0.0213,
+   "epochs": 2
+  },
+  {
+   "update": 565,
+   "steps": 4339200,
+   "wall_s": 7373.1,
+   "success": 0.0,
+   "episodes": 7437,
+   "kl": 0.0201,
+   "epochs": 2
+  },
+  {
+   "update": 566,
+   "steps": 4346880,
+   "wall_s": 7383.8,
+   "success": 0.0,
+   "episodes": 7448,
+   "kl": 0.0308,
+   "epochs": 2
+  },
+  {
+   "update": 567,
+   "steps": 4354560,
+   "wall_s": 7394.6,
+   "success": 0.0,
+   "episodes": 7465,
+   "kl": 0.0385,
+   "epochs": 2
+  },
+  {
+   "update": 568,
+   "steps": 4362240,
+   "wall_s": 7405.3,
+   "success": 0.0,
+   "episodes": 7474,
+   "kl": 0.0275,
+   "epochs": 2
+  },
+  {
+   "update": 569,
+   "steps": 4369920,
+   "wall_s": 7415.7,
+   "success": 0.0,
+   "episodes": 7487,
+   "kl": 0.0202,
+   "epochs": 2
+  },
+  {
+   "update": 570,
+   "steps": 4377600,
+   "wall_s": 7426.3,
+   "success": 0.0,
+   "episodes": 7505,
+   "kl": 0.0272,
+   "epochs": 2
+  },
+  {
+   "update": 571,
+   "steps": 4385280,
+   "wall_s": 7436.9,
+   "success": 0.0,
+   "episodes": 7513,
+   "kl": 0.0262,
+   "epochs": 2
+  },
+  {
+   "update": 572,
+   "steps": 4392960,
+   "wall_s": 7447.8,
+   "success": 0.0,
+   "episodes": 7527,
+   "kl": 0.0329,
+   "epochs": 2
+  },
+  {
+   "update": 573,
+   "steps": 4400640,
+   "wall_s": 7458.2,
+   "success": 0.0,
+   "episodes": 7544,
+   "kl": 0.0241,
+   "epochs": 2
+  },
+  {
+   "update": 574,
+   "steps": 4408320,
+   "wall_s": 7468.3,
+   "success": 0.0,
+   "episodes": 7552,
+   "kl": 0.0232,
+   "epochs": 2
+  },
+  {
+   "update": 575,
+   "steps": 4416000,
+   "wall_s": 7479.1,
+   "success": 0.0,
+   "episodes": 7567,
+   "kl": 0.0252,
+   "epochs": 2
+  },
+  {
+   "update": 576,
+   "steps": 4423680,
+   "wall_s": 7490.3,
+   "success": 0.0,
+   "episodes": 7583,
+   "kl": 0.0246,
+   "epochs": 2
+  },
+  {
+   "update": 577,
+   "steps": 4431360,
+   "wall_s": 7500.8,
+   "success": 0.0,
+   "episodes": 7592,
+   "kl": 0.022,
+   "epochs": 2
+  },
+  {
+   "update": 578,
+   "steps": 4439040,
+   "wall_s": 7512.0,
+   "success": 0.0,
+   "episodes": 7608,
+   "kl": 0.0271,
+   "epochs": 2
+  },
+  {
+   "update": 579,
+   "steps": 4446720,
+   "wall_s": 7522.3,
+   "success": 0.0,
+   "episodes": 7621,
+   "kl": 0.0265,
+   "epochs": 2
+  },
+  {
+   "update": 580,
+   "steps": 4454400,
+   "wall_s": 7532.8,
+   "success": 0.0,
+   "episodes": 7633,
+   "kl": 0.0304,
+   "epochs": 2
+  },
+  {
+   "update": 581,
+   "steps": 4462080,
+   "wall_s": 7543.0,
+   "success": 0.0,
+   "episodes": 7648,
+   "kl": 0.0201,
+   "epochs": 2
+  },
+  {
+   "update": 582,
+   "steps": 4469760,
+   "wall_s": 7554.2,
+   "success": 0.0,
+   "episodes": 7661,
+   "kl": 0.0243,
+   "epochs": 2
+  },
+  {
+   "update": 583,
+   "steps": 4477440,
+   "wall_s": 7564.1,
+   "success": 0.0,
+   "episodes": 7671,
+   "kl": 0.0326,
+   "epochs": 1
+  },
+  {
+   "update": 584,
+   "steps": 4485120,
+   "wall_s": 7574.7,
+   "success": 0.0,
+   "episodes": 7686,
+   "kl": 0.0226,
+   "epochs": 2
+  },
+  {
+   "update": 585,
+   "steps": 4492800,
+   "wall_s": 7585.1,
+   "success": 0.0,
+   "episodes": 7699,
+   "kl": 0.0294,
+   "epochs": 2
+  },
+  {
+   "update": 586,
+   "steps": 4500480,
+   "wall_s": 7595.8,
+   "success": 0.0,
+   "episodes": 7713,
+   "kl": 0.0229,
+   "epochs": 2
+  },
+  {
+   "update": 587,
+   "steps": 4508160,
+   "wall_s": 7607.0,
+   "success": 0.0,
+   "episodes": 7729,
+   "kl": 0.0302,
+   "epochs": 2
+  },
+  {
+   "update": 588,
+   "steps": 4515840,
+   "wall_s": 7617.5,
+   "success": 0.0,
+   "episodes": 7740,
+   "kl": 0.0256,
+   "epochs": 2
+  },
+  {
+   "update": 589,
+   "steps": 4523520,
+   "wall_s": 7628.3,
+   "success": 0.0,
+   "episodes": 7754,
+   "kl": 0.027,
+   "epochs": 2
+  },
+  {
+   "update": 590,
+   "steps": 4531200,
+   "wall_s": 7638.9,
+   "success": 0.0,
+   "episodes": 7768,
+   "kl": 0.0308,
+   "epochs": 2
+  },
+  {
+   "update": 591,
+   "steps": 4538880,
+   "wall_s": 7649.2,
+   "success": 0.0,
+   "episodes": 7781,
+   "kl": 0.0228,
+   "epochs": 2
+  },
+  {
+   "update": 592,
+   "steps": 4546560,
+   "wall_s": 7660.0,
+   "success": 0.0,
+   "episodes": 7792,
+   "kl": 0.0292,
+   "epochs": 2
+  },
+  {
+   "update": 593,
+   "steps": 4554240,
+   "wall_s": 7670.6,
+   "success": 0.0,
+   "episodes": 7806,
+   "kl": 0.0217,
+   "epochs": 2
+  },
+  {
+   "update": 594,
+   "steps": 4561920,
+   "wall_s": 7680.8,
+   "success": 0.0,
+   "episodes": 7819,
+   "kl": 0.0225,
+   "epochs": 2
+  },
+  {
+   "update": 595,
+   "steps": 4569600,
+   "wall_s": 7692.2,
+   "success": 0.0,
+   "episodes": 7831,
+   "kl": 0.0308,
+   "epochs": 2
+  },
+  {
+   "update": 596,
+   "steps": 4577280,
+   "wall_s": 7703.5,
+   "success": 0.0,
+   "episodes": 7846,
+   "kl": 0.0329,
+   "epochs": 2
+  },
+  {
+   "update": 597,
+   "steps": 4584960,
+   "wall_s": 7715.0,
+   "success": 0.0,
+   "episodes": 7855,
+   "kl": 0.0391,
+   "epochs": 2
+  },
+  {
+   "update": 598,
+   "steps": 4592640,
+   "wall_s": 7725.0,
+   "success": 0.0,
+   "episodes": 7872,
+   "kl": 0.0256,
+   "epochs": 1
+  },
+  {
+   "update": 599,
+   "steps": 4600320,
+   "wall_s": 7736.3,
+   "success": 0.0,
+   "episodes": 7884,
+   "kl": 0.0249,
+   "epochs": 2
+  },
+  {
+   "update": 600,
+   "steps": 4608000,
+   "wall_s": 7746.8,
+   "success": 0.0,
+   "episodes": 7897,
+   "kl": 0.0208,
+   "epochs": 2,
+   "val": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "update": 601,
+   "steps": 4615680,
+   "wall_s": 7869.1,
+   "success": 0.0,
+   "episodes": 7913,
+   "kl": 0.0211,
+   "epochs": 2
+  },
+  {
+   "update": 602,
+   "steps": 4623360,
+   "wall_s": 7880.4,
+   "success": 0.0,
+   "episodes": 7923,
+   "kl": 0.0991,
+   "epochs": 2
+  },
+  {
+   "update": 603,
+   "steps": 4631040,
+   "wall_s": 7890.8,
+   "success": 0.0,
+   "episodes": 7937,
+   "kl": 0.0201,
+   "epochs": 2
+  },
+  {
+   "update": 604,
+   "steps": 4638720,
+   "wall_s": 7900.5,
+   "success": 0.0,
+   "episodes": 7954,
+   "kl": 0.0247,
+   "epochs": 1
+  },
+  {
+   "update": 605,
+   "steps": 4646400,
+   "wall_s": 7911.1,
+   "success": 0.0,
+   "episodes": 7962,
+   "kl": 0.0738,
+   "epochs": 2
+  },
+  {
+   "update": 606,
+   "steps": 4654080,
+   "wall_s": 7921.7,
+   "success": 0.0,
+   "episodes": 7979,
+   "kl": 0.0207,
+   "epochs": 2
+  },
+  {
+   "update": 607,
+   "steps": 4661760,
+   "wall_s": 7931.4,
+   "success": 0.0,
+   "episodes": 7993,
+   "kl": 0.0214,
+   "epochs": 1
+  },
+  {
+   "update": 608,
+   "steps": 4669440,
+   "wall_s": 7941.6,
+   "success": 0.0,
+   "episodes": 8003,
+   "kl": 0.0243,
+   "epochs": 1
+  },
+  {
+   "update": 609,
+   "steps": 4677120,
+   "wall_s": 7951.5,
+   "success": 0.0,
+   "episodes": 8018,
+   "kl": 0.024,
+   "epochs": 1
+  },
+  {
+   "update": 610,
+   "steps": 4684800,
+   "wall_s": 7962.0,
+   "success": 0.0,
+   "episodes": 8031,
+   "kl": 0.0205,
+   "epochs": 2
+  },
+  {
+   "update": 611,
+   "steps": 4692480,
+   "wall_s": 7972.5,
+   "success": 0.0,
+   "episodes": 8040,
+   "kl": 0.0265,
+   "epochs": 2
+  },
+  {
+   "update": 612,
+   "steps": 4700160,
+   "wall_s": 7984.1,
+   "success": 0.0,
+   "episodes": 8058,
+   "kl": 0.0309,
+   "epochs": 2
+  },
+  {
+   "update": 613,
+   "steps": 4707840,
+   "wall_s": 7994.2,
+   "success": 0.0,
+   "episodes": 8071,
+   "kl": 0.0249,
+   "epochs": 2
+  },
+  {
+   "update": 614,
+   "steps": 4715520,
+   "wall_s": 8005.0,
+   "success": 0.0,
+   "episodes": 8081,
+   "kl": 0.0326,
+   "epochs": 2
+  },
+  {
+   "update": 615,
+   "steps": 4723200,
+   "wall_s": 8015.9,
+   "success": 0.0,
+   "episodes": 8098,
+   "kl": 0.0503,
+   "epochs": 2
+  },
+  {
+   "update": 616,
+   "steps": 4730880,
+   "wall_s": 8027.8,
+   "success": 0.0,
+   "episodes": 8108,
+   "kl": 0.0213,
+   "epochs": 2
+  },
+  {
+   "update": 617,
+   "steps": 4738560,
+   "wall_s": 8038.4,
+   "success": 0.0,
+   "episodes": 8121,
+   "kl": 0.0278,
+   "epochs": 2
+  },
+  {
+   "update": 618,
+   "steps": 4746240,
+   "wall_s": 8048.8,
+   "success": 0.0,
+   "episodes": 8136,
+   "kl": 0.0229,
+   "epochs": 2
+  },
+  {
+   "update": 619,
+   "steps": 4753920,
+   "wall_s": 8059.8,
+   "success": 0.0,
+   "episodes": 8147,
+   "kl": 0.0263,
+   "epochs": 2
+  },
+  {
+   "update": 620,
+   "steps": 4761600,
+   "wall_s": 8070.0,
+   "success": 0.0,
+   "episodes": 8161,
+   "kl": 0.0257,
+   "epochs": 2
+  },
+  {
+   "update": 621,
+   "steps": 4769280,
+   "wall_s": 8080.5,
+   "success": 0.0,
+   "episodes": 8176,
+   "kl": 0.0344,
+   "epochs": 2
+  },
+  {
+   "update": 622,
+   "steps": 4776960,
+   "wall_s": 8091.4,
+   "success": 0.0,
+   "episodes": 8184,
+   "kl": 0.025,
+   "epochs": 2
+  },
+  {
+   "update": 623,
+   "steps": 4784640,
+   "wall_s": 8103.5,
+   "success": 0.0,
+   "episodes": 8201,
+   "kl": 0.0336,
+   "epochs": 2
+  },
+  {
+   "update": 624,
+   "steps": 4792320,
+   "wall_s": 8115.2,
+   "success": 0.0,
+   "episodes": 8213,
+   "kl": 0.0273,
+   "epochs": 2
+  },
+  {
+   "update": 625,
+   "steps": 4800000,
+   "wall_s": 8126.7,
+   "success": 0.0,
+   "episodes": 8224,
+   "kl": 0.0275,
+   "epochs": 2
+  },
+  {
+   "update": 626,
+   "steps": 4807680,
+   "wall_s": 8138.5,
+   "success": 0.0,
+   "episodes": 8240,
+   "kl": 0.0287,
+   "epochs": 2
+  },
+  {
+   "update": 627,
+   "steps": 4815360,
+   "wall_s": 8149.1,
+   "success": 0.0,
+   "episodes": 8253,
+   "kl": 0.063,
+   "epochs": 2
+  },
+  {
+   "update": 628,
+   "steps": 4823040,
+   "wall_s": 8160.1,
+   "success": 0.0,
+   "episodes": 8265,
+   "kl": 0.0214,
+   "epochs": 2
+  },
+  {
+   "update": 629,
+   "steps": 4830720,
+   "wall_s": 8171.4,
+   "success": 0.0,
+   "episodes": 8280,
+   "kl": 0.022,
+   "epochs": 2
+  },
+  {
+   "update": 630,
+   "steps": 4838400,
+   "wall_s": 8181.9,
+   "success": 0.0,
+   "episodes": 8291,
+   "kl": 0.0263,
+   "epochs": 2
+  },
+  {
+   "update": 631,
+   "steps": 4846080,
+   "wall_s": 8192.6,
+   "success": 0.0,
+   "episodes": 8306,
+   "kl": 0.0323,
+   "epochs": 2
+  },
+  {
+   "update": 632,
+   "steps": 4853760,
+   "wall_s": 8204.2,
+   "success": 0.0,
+   "episodes": 8320,
+   "kl": 0.0284,
+   "epochs": 2
+  },
+  {
+   "update": 633,
+   "steps": 4861440,
+   "wall_s": 8215.0,
+   "success": 0.0,
+   "episodes": 8332,
+   "kl": 0.0408,
+   "epochs": 2
+  },
+  {
+   "update": 634,
+   "steps": 4869120,
+   "wall_s": 8226.9,
+   "success": 0.0,
+   "episodes": 8345,
+   "kl": 0.0312,
+   "epochs": 2
+  },
+  {
+   "update": 635,
+   "steps": 4876800,
+   "wall_s": 8238.4,
+   "success": 0.0,
+   "episodes": 8361,
+   "kl": 0.0295,
+   "epochs": 2
+  },
+  {
+   "update": 636,
+   "steps": 4884480,
+   "wall_s": 8250.6,
+   "success": 0.0,
+   "episodes": 8374,
+   "kl": 0.0287,
+   "epochs": 2
+  },
+  {
+   "update": 637,
+   "steps": 4892160,
+   "wall_s": 8261.4,
+   "success": 0.0,
+   "episodes": 8386,
+   "kl": 0.0322,
+   "epochs": 2
+  },
+  {
+   "update": 638,
+   "steps": 4899840,
+   "wall_s": 8272.5,
+   "success": 0.0,
+   "episodes": 8401,
+   "kl": 0.0223,
+   "epochs": 2
+  },
+  {
+   "update": 639,
+   "steps": 4907520,
+   "wall_s": 8283.4,
+   "success": 0.0,
+   "episodes": 8411,
+   "kl": 0.0254,
+   "epochs": 2
+  },
+  {
+   "update": 640,
+   "steps": 4915200,
+   "wall_s": 8293.7,
+   "success": 0.0,
+   "episodes": 8427,
+   "kl": 0.0207,
+   "epochs": 1
+  },
+  {
+   "update": 641,
+   "steps": 4922880,
+   "wall_s": 8304.7,
+   "success": 0.0,
+   "episodes": 8440,
+   "kl": 0.0213,
+   "epochs": 2
+  },
+  {
+   "update": 642,
+   "steps": 4930560,
+   "wall_s": 8315.3,
+   "success": 0.0,
+   "episodes": 8452,
+   "kl": 0.0228,
+   "epochs": 2
+  },
+  {
+   "update": 643,
+   "steps": 4938240,
+   "wall_s": 8326.3,
+   "success": 0.0,
+   "episodes": 8467,
+   "kl": 0.0203,
+   "epochs": 1
+  },
+  {
+   "update": 644,
+   "steps": 4945920,
+   "wall_s": 8337.9,
+   "success": 0.0,
+   "episodes": 8479,
+   "kl": 0.0226,
+   "epochs": 2
+  },
+  {
+   "update": 645,
+   "steps": 4953600,
+   "wall_s": 8349.2,
+   "success": 0.0,
+   "episodes": 8492,
+   "kl": 0.0233,
+   "epochs": 2
+  },
+  {
+   "update": 646,
+   "steps": 4961280,
+   "wall_s": 8360.6,
+   "success": 0.0,
+   "episodes": 8505,
+   "kl": 0.0229,
+   "epochs": 2
+  },
+  {
+   "update": 647,
+   "steps": 4968960,
+   "wall_s": 8371.9,
+   "success": 0.0,
+   "episodes": 8518,
+   "kl": 0.0202,
+   "epochs": 2
+  },
+  {
+   "update": 648,
+   "steps": 4976640,
+   "wall_s": 8384.1,
+   "success": 0.0,
+   "episodes": 8533,
+   "kl": 0.0315,
+   "epochs": 2
+  },
+  {
+   "update": 649,
+   "steps": 4984320,
+   "wall_s": 8395.2,
+   "success": 0.0,
+   "episodes": 8546,
+   "kl": 0.0231,
+   "epochs": 1
+  },
+  {
+   "update": 650,
+   "steps": 4992000,
+   "wall_s": 8407.0,
+   "success": 0.0,
+   "episodes": 8559,
+   "kl": 0.0227,
+   "epochs": 2,
+   "val": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "update": 651,
+   "steps": 4999680,
+   "wall_s": 8529.5,
+   "success": 0.0,
+   "episodes": 8574,
+   "kl": 0.0237,
+   "epochs": 2
+  },
+  {
+   "update": 652,
+   "steps": 5007360,
+   "wall_s": 8540.6,
+   "success": 0.0,
+   "episodes": 8585,
+   "kl": 0.0277,
+   "epochs": 2
+  },
+  {
+   "update": 653,
+   "steps": 5015040,
+   "wall_s": 8550.9,
+   "success": 0.0,
+   "episodes": 8596,
+   "kl": 0.0341,
+   "epochs": 2
+  },
+  {
+   "update": 654,
+   "steps": 5022720,
+   "wall_s": 8561.4,
+   "success": 0.0,
+   "episodes": 8611,
+   "kl": 0.0231,
+   "epochs": 2
+  },
+  {
+   "update": 655,
+   "steps": 5030400,
+   "wall_s": 8571.8,
+   "success": 0.0,
+   "episodes": 8625,
+   "kl": 0.0204,
+   "epochs": 1
+  },
+  {
+   "update": 656,
+   "steps": 5038080,
+   "wall_s": 8583.2,
+   "success": 0.0,
+   "episodes": 8636,
+   "kl": 0.0206,
+   "epochs": 2
+  },
+  {
+   "update": 657,
+   "steps": 5045760,
+   "wall_s": 8594.1,
+   "success": 0.0,
+   "episodes": 8651,
+   "kl": 0.0204,
+   "epochs": 2
+  },
+  {
+   "update": 658,
+   "steps": 5053440,
+   "wall_s": 8604.5,
+   "success": 0.0,
+   "episodes": 8664,
+   "kl": 0.0292,
+   "epochs": 2
+  },
+  {
+   "update": 659,
+   "steps": 5061120,
+   "wall_s": 8615.2,
+   "success": 0.0,
+   "episodes": 8677,
+   "kl": 0.0201,
+   "epochs": 1
+  },
+  {
+   "update": 660,
+   "steps": 5068800,
+   "wall_s": 8625.8,
+   "success": 0.0,
+   "episodes": 8691,
+   "kl": 0.0257,
+   "epochs": 2
+  },
+  {
+   "update": 661,
+   "steps": 5076480,
+   "wall_s": 8636.3,
+   "success": 0.0,
+   "episodes": 8706,
+   "kl": 0.028,
+   "epochs": 2
+  },
+  {
+   "update": 662,
+   "steps": 5084160,
+   "wall_s": 8647.5,
+   "success": 0.0,
+   "episodes": 8718,
+   "kl": 0.0256,
+   "epochs": 2
+  },
+  {
+   "update": 663,
+   "steps": 5091840,
+   "wall_s": 8658.6,
+   "success": 0.0,
+   "episodes": 8730,
+   "kl": 0.0366,
+   "epochs": 2
+  },
+  {
+   "update": 664,
+   "steps": 5099520,
+   "wall_s": 8669.3,
+   "success": 0.0,
+   "episodes": 8743,
+   "kl": 0.0248,
+   "epochs": 2
+  },
+  {
+   "update": 665,
+   "steps": 5107200,
+   "wall_s": 8679.3,
+   "success": 0.0,
+   "episodes": 8757,
+   "kl": 0.0277,
+   "epochs": 1
+  },
+  {
+   "update": 666,
+   "steps": 5114880,
+   "wall_s": 8690.1,
+   "success": 0.0,
+   "episodes": 8770,
+   "kl": 0.0241,
+   "epochs": 2
+  },
+  {
+   "update": 667,
+   "steps": 5122560,
+   "wall_s": 8700.8,
+   "success": 0.0,
+   "episodes": 8783,
+   "kl": 0.0201,
+   "epochs": 2
+  },
+  {
+   "update": 668,
+   "steps": 5130240,
+   "wall_s": 8711.5,
+   "success": 0.0,
+   "episodes": 8795,
+   "kl": 0.0262,
+   "epochs": 2
+  },
+  {
+   "update": 669,
+   "steps": 5137920,
+   "wall_s": 8721.8,
+   "success": 0.0,
+   "episodes": 8811,
+   "kl": 0.0242,
+   "epochs": 2
+  },
+  {
+   "update": 670,
+   "steps": 5145600,
+   "wall_s": 8732.1,
+   "success": 0.0,
+   "episodes": 8824,
+   "kl": 0.0353,
+   "epochs": 2
+  },
+  {
+   "update": 671,
+   "steps": 5153280,
+   "wall_s": 8743.1,
+   "success": 0.0,
+   "episodes": 8838,
+   "kl": 0.0313,
+   "epochs": 2
+  },
+  {
+   "update": 672,
+   "steps": 5160960,
+   "wall_s": 8753.7,
+   "success": 0.0,
+   "episodes": 8851,
+   "kl": 0.0283,
+   "epochs": 2
+  },
+  {
+   "update": 673,
+   "steps": 5168640,
+   "wall_s": 8765.9,
+   "success": 0.0,
+   "episodes": 8864,
+   "kl": 0.0365,
+   "epochs": 2
+  },
+  {
+   "update": 674,
+   "steps": 5176320,
+   "wall_s": 8777.1,
+   "success": 0.0,
+   "episodes": 8877,
+   "kl": 0.0255,
+   "epochs": 2
+  },
+  {
+   "update": 675,
+   "steps": 5184000,
+   "wall_s": 8789.0,
+   "success": 0.0,
+   "episodes": 8889,
+   "kl": 0.0253,
+   "epochs": 2
+  },
+  {
+   "update": 676,
+   "steps": 5191680,
+   "wall_s": 8799.8,
+   "success": 0.0,
+   "episodes": 8904,
+   "kl": 0.0211,
+   "epochs": 1
+  },
+  {
+   "update": 677,
+   "steps": 5199360,
+   "wall_s": 8810.8,
+   "success": 0.0,
+   "episodes": 8915,
+   "kl": 0.0262,
+   "epochs": 2
+  },
+  {
+   "update": 678,
+   "steps": 5207040,
+   "wall_s": 8821.5,
+   "success": 0.0,
+   "episodes": 8927,
+   "kl": 0.0254,
+   "epochs": 1
+  },
+  {
+   "update": 679,
+   "steps": 5214720,
+   "wall_s": 8833.2,
+   "success": 0.0,
+   "episodes": 8944,
+   "kl": 0.0238,
+   "epochs": 2
+  },
+  {
+   "update": 680,
+   "steps": 5222400,
+   "wall_s": 8843.5,
+   "success": 0.0,
+   "episodes": 8953,
+   "kl": 0.032,
+   "epochs": 1
+  },
+  {
+   "update": 681,
+   "steps": 5230080,
+   "wall_s": 8853.8,
+   "success": 0.0,
+   "episodes": 8971,
+   "kl": 0.0336,
+   "epochs": 1
+  },
+  {
+   "update": 682,
+   "steps": 5237760,
+   "wall_s": 8865.1,
+   "success": 0.0,
+   "episodes": 8985,
+   "kl": 0.0297,
+   "epochs": 2
+  },
+  {
+   "update": 683,
+   "steps": 5245440,
+   "wall_s": 8877.3,
+   "success": 0.0,
+   "episodes": 8998,
+   "kl": 0.4056,
+   "epochs": 2
+  },
+  {
+   "update": 684,
+   "steps": 5253120,
+   "wall_s": 8888.5,
+   "success": 0.0,
+   "episodes": 9011,
+   "kl": 0.0247,
+   "epochs": 2
+  },
+  {
+   "update": 685,
+   "steps": 5260800,
+   "wall_s": 8899.6,
+   "success": 0.0,
+   "episodes": 9024,
+   "kl": 0.0211,
+   "epochs": 2
+  },
+  {
+   "update": 686,
+   "steps": 5268480,
+   "wall_s": 8911.6,
+   "success": 0.0,
+   "episodes": 9038,
+   "kl": 0.0215,
+   "epochs": 2
+  },
+  {
+   "update": 687,
+   "steps": 5276160,
+   "wall_s": 8922.7,
+   "success": 0.0,
+   "episodes": 9049,
+   "kl": 0.0483,
+   "epochs": 2
+  },
+  {
+   "update": 688,
+   "steps": 5283840,
+   "wall_s": 8934.1,
+   "success": 0.0,
+   "episodes": 9064,
+   "kl": 0.0245,
+   "epochs": 2
+  },
+  {
+   "update": 689,
+   "steps": 5291520,
+   "wall_s": 8945.7,
+   "success": 0.0,
+   "episodes": 9078,
+   "kl": 0.0271,
+   "epochs": 2
+  },
+  {
+   "update": 690,
+   "steps": 5299200,
+   "wall_s": 8956.5,
+   "success": 0.0,
+   "episodes": 9089,
+   "kl": 0.0247,
+   "epochs": 2
+  },
+  {
+   "update": 691,
+   "steps": 5306880,
+   "wall_s": 8967.8,
+   "success": 0.0,
+   "episodes": 9103,
+   "kl": 0.028,
+   "epochs": 2
+  },
+  {
+   "update": 692,
+   "steps": 5314560,
+   "wall_s": 8978.7,
+   "success": 0.0,
+   "episodes": 9120,
+   "kl": 0.0246,
+   "epochs": 2
+  },
+  {
+   "update": 693,
+   "steps": 5322240,
+   "wall_s": 8990.1,
+   "success": 0.0,
+   "episodes": 9129,
+   "kl": 0.0253,
+   "epochs": 2
+  },
+  {
+   "update": 694,
+   "steps": 5329920,
+   "wall_s": 9001.0,
+   "success": 0.0,
+   "episodes": 9144,
+   "kl": 0.0273,
+   "epochs": 2
+  },
+  {
+   "update": 695,
+   "steps": 5337600,
+   "wall_s": 9012.4,
+   "success": 0.0,
+   "episodes": 9156,
+   "kl": 0.0294,
+   "epochs": 2
+  },
+  {
+   "update": 696,
+   "steps": 5345280,
+   "wall_s": 9023.4,
+   "success": 0.0,
+   "episodes": 9169,
+   "kl": 0.0306,
+   "epochs": 2
+  },
+  {
+   "update": 697,
+   "steps": 5352960,
+   "wall_s": 9034.5,
+   "success": 0.0,
+   "episodes": 9184,
+   "kl": 0.0339,
+   "epochs": 2
+  },
+  {
+   "update": 698,
+   "steps": 5360640,
+   "wall_s": 9045.7,
+   "success": 0.0,
+   "episodes": 9198,
+   "kl": 0.0259,
+   "epochs": 2
+  },
+  {
+   "update": 699,
+   "steps": 5368320,
+   "wall_s": 9057.0,
+   "success": 0.0,
+   "episodes": 9209,
+   "kl": 0.0201,
+   "epochs": 2
+  },
+  {
+   "update": 700,
+   "steps": 5376000,
+   "wall_s": 9068.1,
+   "success": 0.0,
+   "episodes": 9225,
+   "kl": 0.0318,
+   "epochs": 2,
+   "val": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "update": 701,
+   "steps": 5383680,
+   "wall_s": 9186.4,
+   "success": 0.0,
+   "episodes": 9236,
+   "kl": 0.0202,
+   "epochs": 2
+  },
+  {
+   "update": 702,
+   "steps": 5391360,
+   "wall_s": 9198.3,
+   "success": 0.0,
+   "episodes": 9248,
+   "kl": 0.0354,
+   "epochs": 2
+  },
+  {
+   "update": 703,
+   "steps": 5399040,
+   "wall_s": 9209.5,
+   "success": 0.0,
+   "episodes": 9266,
+   "kl": 0.0355,
+   "epochs": 2
+  },
+  {
+   "update": 704,
+   "steps": 5406720,
+   "wall_s": 9220.7,
+   "success": 0.0,
+   "episodes": 9274,
+   "kl": 0.0389,
+   "epochs": 2
+  },
+  {
+   "update": 705,
+   "steps": 5414400,
+   "wall_s": 9230.9,
+   "success": 0.0,
+   "episodes": 9289,
+   "kl": 0.0224,
+   "epochs": 1
+  },
+  {
+   "update": 706,
+   "steps": 5422080,
+   "wall_s": 9241.7,
+   "success": 0.0,
+   "episodes": 9305,
+   "kl": 0.0339,
+   "epochs": 2
+  },
+  {
+   "update": 707,
+   "steps": 5429760,
+   "wall_s": 9252.2,
+   "success": 0.0,
+   "episodes": 9317,
+   "kl": 0.0326,
+   "epochs": 2
+  },
+  {
+   "update": 708,
+   "steps": 5437440,
+   "wall_s": 9263.3,
+   "success": 0.0,
+   "episodes": 9330,
+   "kl": 0.0286,
+   "epochs": 2
+  },
+  {
+   "update": 709,
+   "steps": 5445120,
+   "wall_s": 9274.3,
+   "success": 0.0,
+   "episodes": 9344,
+   "kl": 0.0228,
+   "epochs": 2
+  },
+  {
+   "update": 710,
+   "steps": 5452800,
+   "wall_s": 9286.2,
+   "success": 0.0,
+   "episodes": 9355,
+   "kl": 0.0237,
+   "epochs": 2
+  },
+  {
+   "update": 711,
+   "steps": 5460480,
+   "wall_s": 9297.7,
+   "success": 0.0,
+   "episodes": 9370,
+   "kl": 0.0207,
+   "epochs": 2
+  },
+  {
+   "update": 712,
+   "steps": 5468160,
+   "wall_s": 9308.4,
+   "success": 0.0,
+   "episodes": 9383,
+   "kl": 0.0215,
+   "epochs": 2
+  },
+  {
+   "update": 713,
+   "steps": 5475840,
+   "wall_s": 9319.0,
+   "success": 0.0,
+   "episodes": 9394,
+   "kl": 0.023,
+   "epochs": 2
+  },
+  {
+   "update": 714,
+   "steps": 5483520,
+   "wall_s": 9328.9,
+   "success": 0.0,
+   "episodes": 9408,
+   "kl": 0.0288,
+   "epochs": 1
+  },
+  {
+   "update": 715,
+   "steps": 5491200,
+   "wall_s": 9339.4,
+   "success": 0.0,
+   "episodes": 9421,
+   "kl": 0.0204,
+   "epochs": 1
+  },
+  {
+   "update": 716,
+   "steps": 5498880,
+   "wall_s": 9350.4,
+   "success": 0.0,
+   "episodes": 9435,
+   "kl": 0.0213,
+   "epochs": 2
+  },
+  {
+   "update": 717,
+   "steps": 5506560,
+   "wall_s": 9360.9,
+   "success": 0.0,
+   "episodes": 9446,
+   "kl": 0.0201,
+   "epochs": 1
+  },
+  {
+   "update": 718,
+   "steps": 5514240,
+   "wall_s": 9373.1,
+   "success": 0.0,
+   "episodes": 9459,
+   "kl": 0.0311,
+   "epochs": 2
+  },
+  {
+   "update": 719,
+   "steps": 5521920,
+   "wall_s": 9384.3,
+   "success": 0.0,
+   "episodes": 9476,
+   "kl": 0.0256,
+   "epochs": 2
+  },
+  {
+   "update": 720,
+   "steps": 5529600,
+   "wall_s": 9395.4,
+   "success": 0.0,
+   "episodes": 9487,
+   "kl": 0.0238,
+   "epochs": 2
+  },
+  {
+   "update": 721,
+   "steps": 5537280,
+   "wall_s": 9406.5,
+   "success": 0.0,
+   "episodes": 9499,
+   "kl": 0.0225,
+   "epochs": 2
+  },
+  {
+   "update": 722,
+   "steps": 5544960,
+   "wall_s": 9418.2,
+   "success": 0.0,
+   "episodes": 9515,
+   "kl": 0.0234,
+   "epochs": 2
+  },
+  {
+   "update": 723,
+   "steps": 5552640,
+   "wall_s": 9429.5,
+   "success": 0.0,
+   "episodes": 9527,
+   "kl": 0.0259,
+   "epochs": 2
+  },
+  {
+   "update": 724,
+   "steps": 5560320,
+   "wall_s": 9440.0,
+   "success": 0.0,
+   "episodes": 9538,
+   "kl": 0.0205,
+   "epochs": 2
+  },
+  {
+   "update": 725,
+   "steps": 5568000,
+   "wall_s": 9450.8,
+   "success": 0.0,
+   "episodes": 9556,
+   "kl": 0.0228,
+   "epochs": 2
+  },
+  {
+   "update": 726,
+   "steps": 5575680,
+   "wall_s": 9461.4,
+   "success": 0.0,
+   "episodes": 9567,
+   "kl": 0.0239,
+   "epochs": 2
+  },
+  {
+   "update": 727,
+   "steps": 5583360,
+   "wall_s": 9471.8,
+   "success": 0.0,
+   "episodes": 9580,
+   "kl": 0.0212,
+   "epochs": 2
+  },
+  {
+   "update": 728,
+   "steps": 5591040,
+   "wall_s": 9482.3,
+   "success": 0.0,
+   "episodes": 9597,
+   "kl": 0.0247,
+   "epochs": 2
+  },
+  {
+   "update": 729,
+   "steps": 5598720,
+   "wall_s": 9493.1,
+   "success": 0.0,
+   "episodes": 9609,
+   "kl": 0.0245,
+   "epochs": 2
+  },
+  {
+   "update": 730,
+   "steps": 5606400,
+   "wall_s": 9503.6,
+   "success": 0.0,
+   "episodes": 9620,
+   "kl": 0.032,
+   "epochs": 2
+  },
+  {
+   "update": 731,
+   "steps": 5614080,
+   "wall_s": 9514.3,
+   "success": 0.0,
+   "episodes": 9636,
+   "kl": 0.0326,
+   "epochs": 2
+  },
+  {
+   "update": 732,
+   "steps": 5621760,
+   "wall_s": 9525.0,
+   "success": 0.0,
+   "episodes": 9649,
+   "kl": 0.025,
+   "epochs": 2
+  },
+  {
+   "update": 733,
+   "steps": 5629440,
+   "wall_s": 9536.1,
+   "success": 0.0,
+   "episodes": 9659,
+   "kl": 0.0245,
+   "epochs": 2
+  },
+  {
+   "update": 734,
+   "steps": 5637120,
+   "wall_s": 9546.5,
+   "success": 0.0,
+   "episodes": 9676,
+   "kl": 0.0233,
+   "epochs": 2
+  },
+  {
+   "update": 735,
+   "steps": 5644800,
+   "wall_s": 9556.6,
+   "success": 0.0,
+   "episodes": 9688,
+   "kl": 0.0204,
+   "epochs": 1
+  },
+  {
+   "update": 736,
+   "steps": 5652480,
+   "wall_s": 9566.9,
+   "success": 0.0,
+   "episodes": 9699,
+   "kl": 0.0256,
+   "epochs": 2
+  },
+  {
+   "update": 737,
+   "steps": 5660160,
+   "wall_s": 9577.0,
+   "success": 0.0,
+   "episodes": 9716,
+   "kl": 0.0233,
+   "epochs": 2
+  },
+  {
+   "update": 738,
+   "steps": 5667840,
+   "wall_s": 9587.6,
+   "success": 0.0,
+   "episodes": 9726,
+   "kl": 0.0212,
+   "epochs": 2
+  },
+  {
+   "update": 739,
+   "steps": 5675520,
+   "wall_s": 9598.1,
+   "success": 0.0,
+   "episodes": 9741,
+   "kl": 0.0248,
+   "epochs": 2
+  },
+  {
+   "update": 740,
+   "steps": 5683200,
+   "wall_s": 9609.6,
+   "success": 0.0,
+   "episodes": 9752,
+   "kl": 0.0269,
+   "epochs": 2
+  },
+  {
+   "update": 741,
+   "steps": 5690880,
+   "wall_s": 9619.8,
+   "success": 0.0,
+   "episodes": 9768,
+   "kl": 0.0314,
+   "epochs": 2
+  },
+  {
+   "update": 742,
+   "steps": 5698560,
+   "wall_s": 9630.3,
+   "success": 0.0,
+   "episodes": 9781,
+   "kl": 0.0256,
+   "epochs": 2
+  },
+  {
+   "update": 743,
+   "steps": 5706240,
+   "wall_s": 9641.9,
+   "success": 0.0,
+   "episodes": 9791,
+   "kl": 0.025,
+   "epochs": 2
+  },
+  {
+   "update": 744,
+   "steps": 5713920,
+   "wall_s": 9652.9,
+   "success": 0.0,
+   "episodes": 9807,
+   "kl": 0.0335,
+   "epochs": 2
+  },
+  {
+   "update": 745,
+   "steps": 5721600,
+   "wall_s": 9663.6,
+   "success": 0.0,
+   "episodes": 9820,
+   "kl": 0.0251,
+   "epochs": 2
+  },
+  {
+   "update": 746,
+   "steps": 5729280,
+   "wall_s": 9675.1,
+   "success": 0.0,
+   "episodes": 9832,
+   "kl": 0.0202,
+   "epochs": 2
+  },
+  {
+   "update": 747,
+   "steps": 5736960,
+   "wall_s": 9686.6,
+   "success": 0.0,
+   "episodes": 9845,
+   "kl": 0.021,
+   "epochs": 2
+  },
+  {
+   "update": 748,
+   "steps": 5744640,
+   "wall_s": 9699.1,
+   "success": 0.0,
+   "episodes": 9861,
+   "kl": 0.0263,
+   "epochs": 2
+  },
+  {
+   "update": 749,
+   "steps": 5752320,
+   "wall_s": 9712.2,
+   "success": 0.0,
+   "episodes": 9871,
+   "kl": 0.025,
+   "epochs": 2
+  },
+  {
+   "update": 750,
+   "steps": 5760000,
+   "wall_s": 9725.3,
+   "success": 0.0,
+   "episodes": 9886,
+   "kl": 0.0265,
+   "epochs": 2,
+   "val": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "update": 751,
+   "steps": 5767680,
+   "wall_s": 9871.8,
+   "success": 0.0,
+   "episodes": 9897,
+   "kl": 0.0286,
+   "epochs": 2
+  },
+  {
+   "update": 752,
+   "steps": 5775360,
+   "wall_s": 9885.1,
+   "success": 0.0,
+   "episodes": 9910,
+   "kl": 0.0205,
+   "epochs": 2
+  },
+  {
+   "update": 753,
+   "steps": 5783040,
+   "wall_s": 9898.7,
+   "success": 0.0,
+   "episodes": 9924,
+   "kl": 0.0302,
+   "epochs": 2
+  },
+  {
+   "update": 754,
+   "steps": 5790720,
+   "wall_s": 9911.8,
+   "success": 0.0,
+   "episodes": 9936,
+   "kl": 0.0215,
+   "epochs": 2
+  },
+  {
+   "update": 755,
+   "steps": 5798400,
+   "wall_s": 9925.9,
+   "success": 0.0,
+   "episodes": 9952,
+   "kl": 0.0282,
+   "epochs": 2
+  },
+  {
+   "update": 756,
+   "steps": 5806080,
+   "wall_s": 9939.1,
+   "success": 0.0,
+   "episodes": 9964,
+   "kl": 0.0297,
+   "epochs": 2
+  },
+  {
+   "update": 757,
+   "steps": 5813760,
+   "wall_s": 9952.4,
+   "success": 0.0,
+   "episodes": 9976,
+   "kl": 0.0258,
+   "epochs": 2
+  },
+  {
+   "update": 758,
+   "steps": 5821440,
+   "wall_s": 9965.7,
+   "success": 0.0,
+   "episodes": 9993,
+   "kl": 0.0216,
+   "epochs": 2
+  },
+  {
+   "update": 759,
+   "steps": 5829120,
+   "wall_s": 9978.9,
+   "success": 0.0,
+   "episodes": 10006,
+   "kl": 0.0236,
+   "epochs": 2
+  },
+  {
+   "update": 760,
+   "steps": 5836800,
+   "wall_s": 9992.2,
+   "success": 0.0,
+   "episodes": 10018,
+   "kl": 0.0213,
+   "epochs": 2
+  },
+  {
+   "update": 761,
+   "steps": 5844480,
+   "wall_s": 10005.8,
+   "success": 0.0,
+   "episodes": 10030,
+   "kl": 0.0228,
+   "epochs": 2
+  },
+  {
+   "update": 762,
+   "steps": 5852160,
+   "wall_s": 10019.3,
+   "success": 0.0,
+   "episodes": 10041,
+   "kl": 0.0241,
+   "epochs": 2
+  },
+  {
+   "update": 763,
+   "steps": 5859840,
+   "wall_s": 10032.3,
+   "success": 0.0,
+   "episodes": 10055,
+   "kl": 0.0315,
+   "epochs": 2
+  },
+  {
+   "update": 764,
+   "steps": 5867520,
+   "wall_s": 10046.3,
+   "success": 0.0,
+   "episodes": 10068,
+   "kl": 0.031,
+   "epochs": 2
+  },
+  {
+   "update": 765,
+   "steps": 5875200,
+   "wall_s": 10060.1,
+   "success": 0.0,
+   "episodes": 10080,
+   "kl": 0.0249,
+   "epochs": 2
+  },
+  {
+   "update": 766,
+   "steps": 5882880,
+   "wall_s": 10073.2,
+   "success": 0.0,
+   "episodes": 10096,
+   "kl": 0.0224,
+   "epochs": 2
+  },
+  {
+   "update": 767,
+   "steps": 5890560,
+   "wall_s": 10086.4,
+   "success": 0.0,
+   "episodes": 10107,
+   "kl": 0.0241,
+   "epochs": 2
+  },
+  {
+   "update": 768,
+   "steps": 5898240,
+   "wall_s": 10099.6,
+   "success": 0.0,
+   "episodes": 10120,
+   "kl": 0.0252,
+   "epochs": 2
+  },
+  {
+   "update": 769,
+   "steps": 5905920,
+   "wall_s": 10112.3,
+   "success": 0.0,
+   "episodes": 10137,
+   "kl": 0.0213,
+   "epochs": 1
+  },
+  {
+   "update": 770,
+   "steps": 5913600,
+   "wall_s": 10125.6,
+   "success": 0.0,
+   "episodes": 10148,
+   "kl": 0.0228,
+   "epochs": 2
+  },
+  {
+   "update": 771,
+   "steps": 5921280,
+   "wall_s": 10138.0,
+   "success": 0.0,
+   "episodes": 10161,
+   "kl": 0.0258,
+   "epochs": 1
+  },
+  {
+   "update": 772,
+   "steps": 5928960,
+   "wall_s": 10151.5,
+   "success": 0.0,
+   "episodes": 10174,
+   "kl": 0.0307,
+   "epochs": 2
+  },
+  {
+   "update": 773,
+   "steps": 5936640,
+   "wall_s": 10165.3,
+   "success": 0.0,
+   "episodes": 10187,
+   "kl": 0.0239,
+   "epochs": 2
+  },
+  {
+   "update": 774,
+   "steps": 5944320,
+   "wall_s": 10178.7,
+   "success": 0.0,
+   "episodes": 10201,
+   "kl": 0.0251,
+   "epochs": 2
+  },
+  {
+   "update": 775,
+   "steps": 5952000,
+   "wall_s": 10191.8,
+   "success": 0.0,
+   "episodes": 10213,
+   "kl": 0.0229,
+   "epochs": 2
+  },
+  {
+   "update": 776,
+   "steps": 5959680,
+   "wall_s": 10204.6,
+   "success": 0.0,
+   "episodes": 10227,
+   "kl": 0.0222,
+   "epochs": 2
+  },
+  {
+   "update": 777,
+   "steps": 5967360,
+   "wall_s": 10218.5,
+   "success": 0.0,
+   "episodes": 10242,
+   "kl": 0.0247,
+   "epochs": 2
+  },
+  {
+   "update": 778,
+   "steps": 5975040,
+   "wall_s": 10231.9,
+   "success": 0.0,
+   "episodes": 10252,
+   "kl": 0.0229,
+   "epochs": 2
+  },
+  {
+   "update": 779,
+   "steps": 5982720,
+   "wall_s": 10245.1,
+   "success": 0.0,
+   "episodes": 10266,
+   "kl": 0.0265,
+   "epochs": 2
+  },
+  {
+   "update": 780,
+   "steps": 5990400,
+   "wall_s": 10258.8,
+   "success": 0.0,
+   "episodes": 10283,
+   "kl": 0.0203,
+   "epochs": 2
+  },
+  {
+   "update": 781,
+   "steps": 5998080,
+   "wall_s": 10272.3,
+   "success": 0.0,
+   "episodes": 10291,
+   "kl": 0.0302,
+   "epochs": 2
+  },
+  {
+   "update": 782,
+   "steps": 6005760,
+   "wall_s": 10285.4,
+   "success": 0.0,
+   "episodes": 10305,
+   "kl": 0.0229,
+   "epochs": 2
+  },
+  {
+   "update": 783,
+   "steps": 6013440,
+   "wall_s": 10298.8,
+   "success": 0.0,
+   "episodes": 10322,
+   "kl": 0.0219,
+   "epochs": 2
+  },
+  {
+   "update": 784,
+   "steps": 6021120,
+   "wall_s": 10312.4,
+   "success": 0.0,
+   "episodes": 10331,
+   "kl": 0.0234,
+   "epochs": 2
+  },
+  {
+   "update": 785,
+   "steps": 6028800,
+   "wall_s": 10325.9,
+   "success": 0.0,
+   "episodes": 10346,
+   "kl": 0.0245,
+   "epochs": 2
+  },
+  {
+   "update": 786,
+   "steps": 6036480,
+   "wall_s": 10339.3,
+   "success": 0.0,
+   "episodes": 10359,
+   "kl": 0.0231,
+   "epochs": 2
+  },
+  {
+   "update": 787,
+   "steps": 6044160,
+   "wall_s": 10353.4,
+   "success": 0.0,
+   "episodes": 10371,
+   "kl": 0.028,
+   "epochs": 2
+  },
+  {
+   "update": 788,
+   "steps": 6051840,
+   "wall_s": 10366.1,
+   "success": 0.0,
+   "episodes": 10388,
+   "kl": 0.0302,
+   "epochs": 1
+  },
+  {
+   "update": 789,
+   "steps": 6059520,
+   "wall_s": 10379.5,
+   "success": 0.0,
+   "episodes": 10399,
+   "kl": 0.028,
+   "epochs": 2
+  },
+  {
+   "update": 790,
+   "steps": 6067200,
+   "wall_s": 10392.8,
+   "success": 0.0,
+   "episodes": 10411,
+   "kl": 0.0221,
+   "epochs": 2
+  },
+  {
+   "update": 791,
+   "steps": 6074880,
+   "wall_s": 10406.2,
+   "success": 0.0,
+   "episodes": 10430,
+   "kl": 0.0272,
+   "epochs": 2
+  },
+  {
+   "update": 792,
+   "steps": 6082560,
+   "wall_s": 10419.9,
+   "success": 0.0,
+   "episodes": 10438,
+   "kl": 0.0402,
+   "epochs": 2
+  },
+  {
+   "update": 793,
+   "steps": 6090240,
+   "wall_s": 10433.8,
+   "success": 0.0,
+   "episodes": 10453,
+   "kl": 0.0249,
+   "epochs": 2
+  },
+  {
+   "update": 794,
+   "steps": 6097920,
+   "wall_s": 10446.3,
+   "success": 0.0,
+   "episodes": 10468,
+   "kl": 0.0248,
+   "epochs": 1
+  },
+  {
+   "update": 795,
+   "steps": 6105600,
+   "wall_s": 10459.9,
+   "success": 0.0,
+   "episodes": 10479,
+   "kl": 0.0298,
+   "epochs": 2
+  },
+  {
+   "update": 796,
+   "steps": 6113280,
+   "wall_s": 10473.5,
+   "success": 0.0,
+   "episodes": 10492,
+   "kl": 0.0361,
+   "epochs": 2
+  },
+  {
+   "update": 797,
+   "steps": 6120960,
+   "wall_s": 10486.9,
+   "success": 0.0,
+   "episodes": 10505,
+   "kl": 0.0251,
+   "epochs": 2
+  },
+  {
+   "update": 798,
+   "steps": 6128640,
+   "wall_s": 10500.7,
+   "success": 0.0,
+   "episodes": 10519,
+   "kl": 0.0253,
+   "epochs": 2
+  },
+  {
+   "update": 799,
+   "steps": 6136320,
+   "wall_s": 10514.3,
+   "success": 0.0,
+   "episodes": 10531,
+   "kl": 0.0205,
+   "epochs": 2
+  },
+  {
+   "update": 800,
+   "steps": 6144000,
+   "wall_s": 10527.3,
+   "success": 0.0,
+   "episodes": 10543,
+   "kl": 0.0209,
+   "epochs": 2,
+   "val": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "update": 801,
+   "steps": 6151680,
+   "wall_s": 10678.4,
+   "success": 0.0,
+   "episodes": 10557,
+   "kl": 0.0201,
+   "epochs": 2
+  },
+  {
+   "update": 802,
+   "steps": 6159360,
+   "wall_s": 10691.2,
+   "success": 0.0,
+   "episodes": 10571,
+   "kl": 0.0251,
+   "epochs": 2
+  },
+  {
+   "update": 803,
+   "steps": 6167040,
+   "wall_s": 10704.4,
+   "success": 0.0,
+   "episodes": 10583,
+   "kl": 0.0207,
+   "epochs": 2
+  },
+  {
+   "update": 804,
+   "steps": 6174720,
+   "wall_s": 10717.5,
+   "success": 0.0,
+   "episodes": 10597,
+   "kl": 0.0263,
+   "epochs": 2
+  },
+  {
+   "update": 805,
+   "steps": 6182400,
+   "wall_s": 10730.5,
+   "success": 0.0,
+   "episodes": 10611,
+   "kl": 0.0282,
+   "epochs": 2
+  },
+  {
+   "update": 806,
+   "steps": 6190080,
+   "wall_s": 10744.3,
+   "success": 0.0,
+   "episodes": 10625,
+   "kl": 0.0281,
+   "epochs": 2
+  },
+  {
+   "update": 807,
+   "steps": 6197760,
+   "wall_s": 10756.9,
+   "success": 0.0,
+   "episodes": 10636,
+   "kl": 0.0262,
+   "epochs": 2
+  },
+  {
+   "update": 808,
+   "steps": 6205440,
+   "wall_s": 10770.0,
+   "success": 0.0,
+   "episodes": 10651,
+   "kl": 0.0331,
+   "epochs": 2
+  },
+  {
+   "update": 809,
+   "steps": 6213120,
+   "wall_s": 10783.2,
+   "success": 0.0,
+   "episodes": 10662,
+   "kl": 0.0285,
+   "epochs": 2
+  },
+  {
+   "update": 810,
+   "steps": 6220800,
+   "wall_s": 10796.2,
+   "success": 0.0,
+   "episodes": 10674,
+   "kl": 0.0608,
+   "epochs": 2
+  },
+  {
+   "update": 811,
+   "steps": 6228480,
+   "wall_s": 10808.9,
+   "success": 0.0,
+   "episodes": 10689,
+   "kl": 0.0241,
+   "epochs": 2
+  },
+  {
+   "update": 812,
+   "steps": 6236160,
+   "wall_s": 10821.9,
+   "success": 0.0,
+   "episodes": 10702,
+   "kl": 0.0223,
+   "epochs": 2
+  },
+  {
+   "update": 813,
+   "steps": 6243840,
+   "wall_s": 10834.9,
+   "success": 0.0,
+   "episodes": 10714,
+   "kl": 0.0238,
+   "epochs": 2
+  },
+  {
+   "update": 814,
+   "steps": 6251520,
+   "wall_s": 10848.7,
+   "success": 0.0,
+   "episodes": 10729,
+   "kl": 0.0227,
+   "epochs": 2
+  },
+  {
+   "update": 815,
+   "steps": 6259200,
+   "wall_s": 10861.3,
+   "success": 0.0,
+   "episodes": 10743,
+   "kl": 0.0209,
+   "epochs": 1
+  },
+  {
+   "update": 816,
+   "steps": 6266880,
+   "wall_s": 10874.2,
+   "success": 0.0,
+   "episodes": 10755,
+   "kl": 0.0251,
+   "epochs": 2
+  },
+  {
+   "update": 817,
+   "steps": 6274560,
+   "wall_s": 10887.6,
+   "success": 0.0,
+   "episodes": 10768,
+   "kl": 0.0219,
+   "epochs": 2
+  },
+  {
+   "update": 818,
+   "steps": 6282240,
+   "wall_s": 10901.1,
+   "success": 0.0,
+   "episodes": 10784,
+   "kl": 0.0265,
+   "epochs": 2
+  },
+  {
+   "update": 819,
+   "steps": 6289920,
+   "wall_s": 10915.0,
+   "success": 0.0,
+   "episodes": 10797,
+   "kl": 0.0244,
+   "epochs": 2
+  },
+  {
+   "update": 820,
+   "steps": 6297600,
+   "wall_s": 10928.7,
+   "success": 0.0,
+   "episodes": 10807,
+   "kl": 0.0224,
+   "epochs": 2
+  },
+  {
+   "update": 821,
+   "steps": 6305280,
+   "wall_s": 10941.7,
+   "success": 0.0,
+   "episodes": 10821,
+   "kl": 0.0224,
+   "epochs": 2
+  },
+  {
+   "update": 822,
+   "steps": 6312960,
+   "wall_s": 10954.7,
+   "success": 0.0,
+   "episodes": 10834,
+   "kl": 0.0234,
+   "epochs": 2
+  },
+  {
+   "update": 823,
+   "steps": 6320640,
+   "wall_s": 10967.1,
+   "success": 0.0,
+   "episodes": 10846,
+   "kl": 0.0246,
+   "epochs": 1
+  },
+  {
+   "update": 824,
+   "steps": 6328320,
+   "wall_s": 10980.7,
+   "success": 0.0,
+   "episodes": 10859,
+   "kl": 0.026,
+   "epochs": 2
+  },
+  {
+   "update": 825,
+   "steps": 6336000,
+   "wall_s": 10994.5,
+   "success": 0.0,
+   "episodes": 10873,
+   "kl": 0.0258,
+   "epochs": 2
+  },
+  {
+   "update": 826,
+   "steps": 6343680,
+   "wall_s": 11007.6,
+   "success": 0.0,
+   "episodes": 10885,
+   "kl": 0.0245,
+   "epochs": 2
+  },
+  {
+   "update": 827,
+   "steps": 6351360,
+   "wall_s": 11020.8,
+   "success": 0.0,
+   "episodes": 10898,
+   "kl": 0.0209,
+   "epochs": 2
+  },
+  {
+   "update": 828,
+   "steps": 6359040,
+   "wall_s": 11033.8,
+   "success": 0.0,
+   "episodes": 10911,
+   "kl": 0.0215,
+   "epochs": 2
+  },
+  {
+   "update": 829,
+   "steps": 6366720,
+   "wall_s": 11047.0,
+   "success": 0.0,
+   "episodes": 10925,
+   "kl": 0.0259,
+   "epochs": 2
+  },
+  {
+   "update": 830,
+   "steps": 6374400,
+   "wall_s": 11059.6,
+   "success": 0.0,
+   "episodes": 10940,
+   "kl": 0.0219,
+   "epochs": 1
+  },
+  {
+   "update": 831,
+   "steps": 6382080,
+   "wall_s": 11072.8,
+   "success": 0.0,
+   "episodes": 10950,
+   "kl": 0.0225,
+   "epochs": 2
+  },
+  {
+   "update": 832,
+   "steps": 6389760,
+   "wall_s": 11085.5,
+   "success": 0.0,
+   "episodes": 10966,
+   "kl": 0.0205,
+   "epochs": 1
+  },
+  {
+   "update": 833,
+   "steps": 6397440,
+   "wall_s": 11100.1,
+   "success": 0.0,
+   "episodes": 10978,
+   "kl": 0.0228,
+   "epochs": 2
+  },
+  {
+   "update": 834,
+   "steps": 6405120,
+   "wall_s": 11113.3,
+   "success": 0.0,
+   "episodes": 10992,
+   "kl": 0.0243,
+   "epochs": 2
+  },
+  {
+   "update": 835,
+   "steps": 6412800,
+   "wall_s": 11126.5,
+   "success": 0.0,
+   "episodes": 11004,
+   "kl": 0.0362,
+   "epochs": 2
+  },
+  {
+   "update": 836,
+   "steps": 6420480,
+   "wall_s": 11139.9,
+   "success": 0.0,
+   "episodes": 11016,
+   "kl": 0.031,
+   "epochs": 2
+  },
+  {
+   "update": 837,
+   "steps": 6428160,
+   "wall_s": 11153.5,
+   "success": 0.0,
+   "episodes": 11031,
+   "kl": 0.0201,
+   "epochs": 2
+  },
+  {
+   "update": 838,
+   "steps": 6435840,
+   "wall_s": 11167.1,
+   "success": 0.0,
+   "episodes": 11042,
+   "kl": 0.0224,
+   "epochs": 2
+  },
+  {
+   "update": 839,
+   "steps": 6443520,
+   "wall_s": 11180.6,
+   "success": 0.0,
+   "episodes": 11055,
+   "kl": 0.0256,
+   "epochs": 2
+  },
+  {
+   "update": 840,
+   "steps": 6451200,
+   "wall_s": 11194.2,
+   "success": 0.0,
+   "episodes": 11068,
+   "kl": 0.0222,
+   "epochs": 2
+  },
+  {
+   "update": 841,
+   "steps": 6458880,
+   "wall_s": 11207.7,
+   "success": 0.0,
+   "episodes": 11081,
+   "kl": 0.0235,
+   "epochs": 2
+  },
+  {
+   "update": 842,
+   "steps": 6466560,
+   "wall_s": 11220.8,
+   "success": 0.0,
+   "episodes": 11094,
+   "kl": 0.0204,
+   "epochs": 2
+  },
+  {
+   "update": 843,
+   "steps": 6474240,
+   "wall_s": 11234.4,
+   "success": 0.0,
+   "episodes": 11109,
+   "kl": 0.0242,
+   "epochs": 2
+  },
+  {
+   "update": 844,
+   "steps": 6481920,
+   "wall_s": 11246.7,
+   "success": 0.0,
+   "episodes": 11122,
+   "kl": 0.0207,
+   "epochs": 1
+  },
+  {
+   "update": 845,
+   "steps": 6489600,
+   "wall_s": 11260.4,
+   "success": 0.0,
+   "episodes": 11134,
+   "kl": 0.0251,
+   "epochs": 2
+  },
+  {
+   "update": 846,
+   "steps": 6497280,
+   "wall_s": 11273.6,
+   "success": 0.0,
+   "episodes": 11149,
+   "kl": 0.0233,
+   "epochs": 2
+  },
+  {
+   "update": 847,
+   "steps": 6504960,
+   "wall_s": 11286.4,
+   "success": 0.0,
+   "episodes": 11161,
+   "kl": 0.0204,
+   "epochs": 1
+  },
+  {
+   "update": 848,
+   "steps": 6512640,
+   "wall_s": 11299.5,
+   "success": 0.0,
+   "episodes": 11175,
+   "kl": 0.0224,
+   "epochs": 2
+  },
+  {
+   "update": 849,
+   "steps": 6520320,
+   "wall_s": 11312.7,
+   "success": 0.0,
+   "episodes": 11186,
+   "kl": 0.0248,
+   "epochs": 2
+  },
+  {
+   "update": 850,
+   "steps": 6528000,
+   "wall_s": 11325.3,
+   "success": 0.0,
+   "episodes": 11200,
+   "kl": 0.0214,
+   "epochs": 1,
+   "val": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "update": 851,
+   "steps": 6535680,
+   "wall_s": 11477.6,
+   "success": 0.0,
+   "episodes": 11217,
+   "kl": 0.0303,
+   "epochs": 2
+  },
+  {
+   "update": 852,
+   "steps": 6543360,
+   "wall_s": 11491.5,
+   "success": 0.0,
+   "episodes": 11227,
+   "kl": 0.0254,
+   "epochs": 2
+  },
+  {
+   "update": 853,
+   "steps": 6551040,
+   "wall_s": 11504.4,
+   "success": 0.0,
+   "episodes": 11238,
+   "kl": 0.023,
+   "epochs": 2
+  },
+  {
+   "update": 854,
+   "steps": 6558720,
+   "wall_s": 11517.1,
+   "success": 0.0,
+   "episodes": 11256,
+   "kl": 0.0298,
+   "epochs": 2
+  },
+  {
+   "update": 855,
+   "steps": 6566400,
+   "wall_s": 11530.3,
+   "success": 0.0,
+   "episodes": 11269,
+   "kl": 0.0282,
+   "epochs": 2
+  },
+  {
+   "update": 856,
+   "steps": 6574080,
+   "wall_s": 11543.1,
+   "success": 0.0,
+   "episodes": 11277,
+   "kl": 0.0246,
+   "epochs": 2
+  },
+  {
+   "update": 857,
+   "steps": 6581760,
+   "wall_s": 11555.6,
+   "success": 0.0,
+   "episodes": 11294,
+   "kl": 0.0257,
+   "epochs": 1
+  },
+  {
+   "update": 858,
+   "steps": 6589440,
+   "wall_s": 11568.9,
+   "success": 0.0,
+   "episodes": 11307,
+   "kl": 0.0237,
+   "epochs": 2
+  },
+  {
+   "update": 859,
+   "steps": 6597120,
+   "wall_s": 11582.1,
+   "success": 0.0,
+   "episodes": 11320,
+   "kl": 0.0216,
+   "epochs": 2
+  },
+  {
+   "update": 860,
+   "steps": 6604800,
+   "wall_s": 11594.8,
+   "success": 0.0,
+   "episodes": 11332,
+   "kl": 0.0243,
+   "epochs": 2
+  },
+  {
+   "update": 861,
+   "steps": 6612480,
+   "wall_s": 11607.9,
+   "success": 0.0,
+   "episodes": 11347,
+   "kl": 0.0492,
+   "epochs": 2
+  },
+  {
+   "update": 862,
+   "steps": 6620160,
+   "wall_s": 11621.6,
+   "success": 0.0,
+   "episodes": 11359,
+   "kl": 0.0332,
+   "epochs": 2
+  },
+  {
+   "update": 863,
+   "steps": 6627840,
+   "wall_s": 11635.2,
+   "success": 0.0,
+   "episodes": 11372,
+   "kl": 0.0254,
+   "epochs": 2
+  },
+  {
+   "update": 864,
+   "steps": 6635520,
+   "wall_s": 11647.8,
+   "success": 0.0,
+   "episodes": 11386,
+   "kl": 0.0201,
+   "epochs": 2
+  },
+  {
+   "update": 865,
+   "steps": 6643200,
+   "wall_s": 11660.8,
+   "success": 0.0,
+   "episodes": 11400,
+   "kl": 0.0217,
+   "epochs": 2
+  },
+  {
+   "update": 866,
+   "steps": 6650880,
+   "wall_s": 11673.7,
+   "success": 0.0,
+   "episodes": 11412,
+   "kl": 0.0231,
+   "epochs": 2
+  },
+  {
+   "update": 867,
+   "steps": 6658560,
+   "wall_s": 11686.7,
+   "success": 0.0,
+   "episodes": 11425,
+   "kl": 0.0242,
+   "epochs": 2
+  },
+  {
+   "update": 868,
+   "steps": 6666240,
+   "wall_s": 11699.5,
+   "success": 0.0,
+   "episodes": 11439,
+   "kl": 0.026,
+   "epochs": 2
+  },
+  {
+   "update": 869,
+   "steps": 6673920,
+   "wall_s": 11712.6,
+   "success": 0.0,
+   "episodes": 11452,
+   "kl": 0.023,
+   "epochs": 2
+  },
+  {
+   "update": 870,
+   "steps": 6681600,
+   "wall_s": 11725.9,
+   "success": 0.0,
+   "episodes": 11465,
+   "kl": 0.0233,
+   "epochs": 2
+  },
+  {
+   "update": 871,
+   "steps": 6689280,
+   "wall_s": 11738.9,
+   "success": 0.0,
+   "episodes": 11479,
+   "kl": 0.0306,
+   "epochs": 2
+  },
+  {
+   "update": 872,
+   "steps": 6696960,
+   "wall_s": 11751.4,
+   "success": 0.0,
+   "episodes": 11489,
+   "kl": 0.0239,
+   "epochs": 1
+  },
+  {
+   "update": 873,
+   "steps": 6704640,
+   "wall_s": 11764.3,
+   "success": 0.0,
+   "episodes": 11507,
+   "kl": 0.0267,
+   "epochs": 2
+  },
+  {
+   "update": 874,
+   "steps": 6712320,
+   "wall_s": 11776.4,
+   "success": 0.0,
+   "episodes": 11518,
+   "kl": 0.0215,
+   "epochs": 1
+  },
+  {
+   "update": 875,
+   "steps": 6720000,
+   "wall_s": 11790.1,
+   "success": 0.0,
+   "episodes": 11530,
+   "kl": 0.0262,
+   "epochs": 2
+  },
+  {
+   "update": 876,
+   "steps": 6727680,
+   "wall_s": 11803.2,
+   "success": 0.0,
+   "episodes": 11546,
+   "kl": 0.0254,
+   "epochs": 2
+  },
+  {
+   "update": 877,
+   "steps": 6735360,
+   "wall_s": 11815.5,
+   "success": 0.0,
+   "episodes": 11556,
+   "kl": 0.0251,
+   "epochs": 1
+  },
+  {
+   "update": 878,
+   "steps": 6743040,
+   "wall_s": 11828.6,
+   "success": 0.0,
+   "episodes": 11569,
+   "kl": 0.0279,
+   "epochs": 2
+  },
+  {
+   "update": 879,
+   "steps": 6750720,
+   "wall_s": 11841.6,
+   "success": 0.0,
+   "episodes": 11586,
+   "kl": 0.0216,
+   "epochs": 2
+  },
+  {
+   "update": 880,
+   "steps": 6758400,
+   "wall_s": 11854.7,
+   "success": 0.0,
+   "episodes": 11597,
+   "kl": 0.0327,
+   "epochs": 2
+  },
+  {
+   "update": 881,
+   "steps": 6766080,
+   "wall_s": 11867.7,
+   "success": 0.0,
+   "episodes": 11608,
+   "kl": 0.0269,
+   "epochs": 2
+  },
+  {
+   "update": 882,
+   "steps": 6773760,
+   "wall_s": 11880.5,
+   "success": 0.0,
+   "episodes": 11625,
+   "kl": 0.0324,
+   "epochs": 2
+  },
+  {
+   "update": 883,
+   "steps": 6781440,
+   "wall_s": 11892.8,
+   "success": 0.0,
+   "episodes": 11635,
+   "kl": 0.0218,
+   "epochs": 1
+  },
+  {
+   "update": 884,
+   "steps": 6789120,
+   "wall_s": 11904.8,
+   "success": 0.0,
+   "episodes": 11650,
+   "kl": 0.0269,
+   "epochs": 1
+  },
+  {
+   "update": 885,
+   "steps": 6796800,
+   "wall_s": 11916.9,
+   "success": 0.0,
+   "episodes": 11661,
+   "kl": 0.0251,
+   "epochs": 1
+  },
+  {
+   "update": 886,
+   "steps": 6804480,
+   "wall_s": 11929.9,
+   "success": 0.0,
+   "episodes": 11676,
+   "kl": 0.0256,
+   "epochs": 2
+  },
+  {
+   "update": 887,
+   "steps": 6812160,
+   "wall_s": 11942.7,
+   "success": 0.0,
+   "episodes": 11689,
+   "kl": 0.0245,
+   "epochs": 2
+  },
+  {
+   "update": 888,
+   "steps": 6819840,
+   "wall_s": 11955.3,
+   "success": 0.0,
+   "episodes": 11701,
+   "kl": 0.0223,
+   "epochs": 2
+  },
+  {
+   "update": 889,
+   "steps": 6827520,
+   "wall_s": 11967.7,
+   "success": 0.0,
+   "episodes": 11713,
+   "kl": 0.0238,
+   "epochs": 2
+  },
+  {
+   "update": 890,
+   "steps": 6835200,
+   "wall_s": 11979.7,
+   "success": 0.0,
+   "episodes": 11728,
+   "kl": 0.0219,
+   "epochs": 1
+  },
+  {
+   "update": 891,
+   "steps": 6842880,
+   "wall_s": 11993.2,
+   "success": 0.0,
+   "episodes": 11740,
+   "kl": 0.0232,
+   "epochs": 2
+  },
+  {
+   "update": 892,
+   "steps": 6850560,
+   "wall_s": 12006.1,
+   "success": 0.0,
+   "episodes": 11751,
+   "kl": 0.0258,
+   "epochs": 2
+  },
+  {
+   "update": 893,
+   "steps": 6858240,
+   "wall_s": 12019.6,
+   "success": 0.0,
+   "episodes": 11768,
+   "kl": 0.0362,
+   "epochs": 2
+  },
+  {
+   "update": 894,
+   "steps": 6865920,
+   "wall_s": 12032.1,
+   "success": 0.0,
+   "episodes": 11778,
+   "kl": 0.0238,
+   "epochs": 1
+  },
+  {
+   "update": 895,
+   "steps": 6873600,
+   "wall_s": 12045.3,
+   "success": 0.0,
+   "episodes": 11790,
+   "kl": 0.0257,
+   "epochs": 2
+  },
+  {
+   "update": 896,
+   "steps": 6881280,
+   "wall_s": 12057.7,
+   "success": 0.0,
+   "episodes": 11807,
+   "kl": 0.0228,
+   "epochs": 1
+  },
+  {
+   "update": 897,
+   "steps": 6888960,
+   "wall_s": 12070.7,
+   "success": 0.0,
+   "episodes": 11820,
+   "kl": 0.0249,
+   "epochs": 2
+  },
+  {
+   "update": 898,
+   "steps": 6896640,
+   "wall_s": 12084.0,
+   "success": 0.0,
+   "episodes": 11830,
+   "kl": 0.0287,
+   "epochs": 2
+  },
+  {
+   "update": 899,
+   "steps": 6904320,
+   "wall_s": 12096.4,
+   "success": 0.0,
+   "episodes": 11845,
+   "kl": 0.0332,
+   "epochs": 1
+  },
+  {
+   "update": 900,
+   "steps": 6912000,
+   "wall_s": 12109.4,
+   "success": 0.0,
+   "episodes": 11859,
+   "kl": 0.048,
+   "epochs": 2,
+   "val": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "update": 901,
+   "steps": 6919680,
+   "wall_s": 12264.6,
+   "success": 0.0,
+   "episodes": 11869,
+   "kl": 0.0629,
+   "epochs": 2
+  },
+  {
+   "update": 902,
+   "steps": 6927360,
+   "wall_s": 12278.2,
+   "success": 0.0,
+   "episodes": 11884,
+   "kl": 0.0328,
+   "epochs": 2
+  },
+  {
+   "update": 903,
+   "steps": 6935040,
+   "wall_s": 12290.7,
+   "success": 0.0,
+   "episodes": 11894,
+   "kl": 0.0207,
+   "epochs": 1
+  },
+  {
+   "update": 904,
+   "steps": 6942720,
+   "wall_s": 12303.9,
+   "success": 0.0,
+   "episodes": 11908,
+   "kl": 0.0642,
+   "epochs": 2
+  },
+  {
+   "update": 905,
+   "steps": 6950400,
+   "wall_s": 12317.0,
+   "success": 0.0,
+   "episodes": 11924,
+   "kl": 0.0291,
+   "epochs": 2
+  },
+  {
+   "update": 906,
+   "steps": 6958080,
+   "wall_s": 12330.0,
+   "success": 0.0,
+   "episodes": 11937,
+   "kl": 0.0212,
+   "epochs": 2
+  },
+  {
+   "update": 907,
+   "steps": 6965760,
+   "wall_s": 12342.9,
+   "success": 0.0,
+   "episodes": 11950,
+   "kl": 0.0284,
+   "epochs": 2
+  },
+  {
+   "update": 908,
+   "steps": 6973440,
+   "wall_s": 12355.9,
+   "success": 0.0,
+   "episodes": 11967,
+   "kl": 0.0314,
+   "epochs": 2
+  },
+  {
+   "update": 909,
+   "steps": 6981120,
+   "wall_s": 12368.4,
+   "success": 0.0,
+   "episodes": 11977,
+   "kl": 0.0251,
+   "epochs": 1
+  },
+  {
+   "update": 910,
+   "steps": 6988800,
+   "wall_s": 12381.0,
+   "success": 0.0,
+   "episodes": 11990,
+   "kl": 0.023,
+   "epochs": 1
+  },
+  {
+   "update": 911,
+   "steps": 6996480,
+   "wall_s": 12394.3,
+   "success": 0.0,
+   "episodes": 12002,
+   "kl": 0.0238,
+   "epochs": 2
+  },
+  {
+   "update": 912,
+   "steps": 7004160,
+   "wall_s": 12407.1,
+   "success": 0.0,
+   "episodes": 12016,
+   "kl": 0.0248,
+   "epochs": 2
+  },
+  {
+   "update": 913,
+   "steps": 7011840,
+   "wall_s": 12420.1,
+   "success": 0.0,
+   "episodes": 12030,
+   "kl": 0.0306,
+   "epochs": 2
+  },
+  {
+   "update": 914,
+   "steps": 7019520,
+   "wall_s": 12433.0,
+   "success": 0.0,
+   "episodes": 12043,
+   "kl": 0.0267,
+   "epochs": 2
+  },
+  {
+   "update": 915,
+   "steps": 7027200,
+   "wall_s": 12446.3,
+   "success": 0.0,
+   "episodes": 12054,
+   "kl": 0.0267,
+   "epochs": 2
+  },
+  {
+   "update": 916,
+   "steps": 7034880,
+   "wall_s": 12459.0,
+   "success": 0.0,
+   "episodes": 12070,
+   "kl": 0.0282,
+   "epochs": 2
+  },
+  {
+   "update": 917,
+   "steps": 7042560,
+   "wall_s": 12471.9,
+   "success": 0.0,
+   "episodes": 12082,
+   "kl": 0.0246,
+   "epochs": 2
+  },
+  {
+   "update": 918,
+   "steps": 7050240,
+   "wall_s": 12484.6,
+   "success": 0.0,
+   "episodes": 12096,
+   "kl": 0.0351,
+   "epochs": 2
+  },
+  {
+   "update": 919,
+   "steps": 7057920,
+   "wall_s": 12497.6,
+   "success": 0.0,
+   "episodes": 12110,
+   "kl": 0.026,
+   "epochs": 2
+  },
+  {
+   "update": 920,
+   "steps": 7065600,
+   "wall_s": 12510.6,
+   "success": 0.0,
+   "episodes": 12123,
+   "kl": 0.0268,
+   "epochs": 2
+  },
+  {
+   "update": 921,
+   "steps": 7073280,
+   "wall_s": 12523.6,
+   "success": 0.0,
+   "episodes": 12137,
+   "kl": 0.0216,
+   "epochs": 2
+  },
+  {
+   "update": 922,
+   "steps": 7080960,
+   "wall_s": 12536.4,
+   "success": 0.0,
+   "episodes": 12150,
+   "kl": 0.0294,
+   "epochs": 2
+  },
+  {
+   "update": 923,
+   "steps": 7088640,
+   "wall_s": 12549.4,
+   "success": 0.0,
+   "episodes": 12163,
+   "kl": 0.0231,
+   "epochs": 2
+  },
+  {
+   "update": 924,
+   "steps": 7096320,
+   "wall_s": 12561.9,
+   "success": 0.0,
+   "episodes": 12175,
+   "kl": 0.0293,
+   "epochs": 2
+  },
+  {
+   "update": 925,
+   "steps": 7104000,
+   "wall_s": 12575.6,
+   "success": 0.0,
+   "episodes": 12187,
+   "kl": 0.0223,
+   "epochs": 2
+  },
+  {
+   "update": 926,
+   "steps": 7111680,
+   "wall_s": 12589.1,
+   "success": 0.0,
+   "episodes": 12200,
+   "kl": 0.0266,
+   "epochs": 2
+  },
+  {
+   "update": 927,
+   "steps": 7119360,
+   "wall_s": 12602.2,
+   "success": 0.0,
+   "episodes": 12213,
+   "kl": 0.0289,
+   "epochs": 2
+  },
+  {
+   "update": 928,
+   "steps": 7127040,
+   "wall_s": 12615.4,
+   "success": 0.0,
+   "episodes": 12226,
+   "kl": 0.0406,
+   "epochs": 2
+  },
+  {
+   "update": 929,
+   "steps": 7134720,
+   "wall_s": 12628.2,
+   "success": 0.0,
+   "episodes": 12239,
+   "kl": 0.025,
+   "epochs": 2
+  },
+  {
+   "update": 930,
+   "steps": 7142400,
+   "wall_s": 12640.0,
+   "success": 0.0,
+   "episodes": 12252,
+   "kl": 0.0274,
+   "epochs": 1
+  },
+  {
+   "update": 931,
+   "steps": 7150080,
+   "wall_s": 12652.7,
+   "success": 0.0,
+   "episodes": 12266,
+   "kl": 0.0268,
+   "epochs": 2
+  },
+  {
+   "update": 932,
+   "steps": 7157760,
+   "wall_s": 12664.8,
+   "success": 0.0,
+   "episodes": 12279,
+   "kl": 0.0279,
+   "epochs": 1
+  },
+  {
+   "update": 933,
+   "steps": 7165440,
+   "wall_s": 12676.9,
+   "success": 0.0,
+   "episodes": 12293,
+   "kl": 0.0201,
+   "epochs": 1
+  },
+  {
+   "update": 934,
+   "steps": 7173120,
+   "wall_s": 12689.6,
+   "success": 0.0,
+   "episodes": 12305,
+   "kl": 0.0234,
+   "epochs": 2
+  },
+  {
+   "update": 935,
+   "steps": 7180800,
+   "wall_s": 12702.7,
+   "success": 0.0,
+   "episodes": 12321,
+   "kl": 0.03,
+   "epochs": 2
+  },
+  {
+   "update": 936,
+   "steps": 7188480,
+   "wall_s": 12715.7,
+   "success": 0.0,
+   "episodes": 12332,
+   "kl": 0.0231,
+   "epochs": 2
+  },
+  {
+   "update": 937,
+   "steps": 7196160,
+   "wall_s": 12728.9,
+   "success": 0.0,
+   "episodes": 12346,
+   "kl": 0.0206,
+   "epochs": 2
+  },
+  {
+   "update": 938,
+   "steps": 7203840,
+   "wall_s": 12741.4,
+   "success": 0.0,
+   "episodes": 12360,
+   "kl": 0.0273,
+   "epochs": 2
+  },
+  {
+   "update": 939,
+   "steps": 7211520,
+   "wall_s": 12754.5,
+   "success": 0.0,
+   "episodes": 12372,
+   "kl": 0.0202,
+   "epochs": 2
+  },
+  {
+   "update": 940,
+   "steps": 7219200,
+   "wall_s": 12768.1,
+   "success": 0.0,
+   "episodes": 12383,
+   "kl": 0.0267,
+   "epochs": 2
+  },
+  {
+   "update": 941,
+   "steps": 7226880,
+   "wall_s": 12781.2,
+   "success": 0.0,
+   "episodes": 12400,
+   "kl": 0.022,
+   "epochs": 2
+  },
+  {
+   "update": 942,
+   "steps": 7234560,
+   "wall_s": 12794.3,
+   "success": 0.0,
+   "episodes": 12410,
+   "kl": 0.0315,
+   "epochs": 2
+  },
+  {
+   "update": 943,
+   "steps": 7242240,
+   "wall_s": 12807.4,
+   "success": 0.0,
+   "episodes": 12425,
+   "kl": 0.0253,
+   "epochs": 2
+  },
+  {
+   "update": 944,
+   "steps": 7249920,
+   "wall_s": 12821.0,
+   "success": 0.0,
+   "episodes": 12438,
+   "kl": 0.0221,
+   "epochs": 2
+  },
+  {
+   "update": 945,
+   "steps": 7257600,
+   "wall_s": 12834.1,
+   "success": 0.0,
+   "episodes": 12450,
+   "kl": 0.0232,
+   "epochs": 2
+  },
+  {
+   "update": 946,
+   "steps": 7265280,
+   "wall_s": 12846.9,
+   "success": 0.0,
+   "episodes": 12464,
+   "kl": 0.0226,
+   "epochs": 2
+  },
+  {
+   "update": 947,
+   "steps": 7272960,
+   "wall_s": 12859.6,
+   "success": 0.0,
+   "episodes": 12479,
+   "kl": 0.0254,
+   "epochs": 2
+  },
+  {
+   "update": 948,
+   "steps": 7280640,
+   "wall_s": 12872.6,
+   "success": 0.0,
+   "episodes": 12489,
+   "kl": 0.0242,
+   "epochs": 2
+  },
+  {
+   "update": 949,
+   "steps": 7288320,
+   "wall_s": 12885.0,
+   "success": 0.0,
+   "episodes": 12505,
+   "kl": 0.0255,
+   "epochs": 2
+  },
+  {
+   "update": 950,
+   "steps": 7296000,
+   "wall_s": 12898.5,
+   "success": 0.0,
+   "episodes": 12517,
+   "kl": 0.0247,
+   "epochs": 2,
+   "val": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "update": 951,
+   "steps": 7303680,
+   "wall_s": 13054.4,
+   "success": 0.0,
+   "episodes": 12529,
+   "kl": 0.0221,
+   "epochs": 2
+  },
+  {
+   "update": 952,
+   "steps": 7311360,
+   "wall_s": 13068.5,
+   "success": 0.0,
+   "episodes": 12543,
+   "kl": 0.0209,
+   "epochs": 2
+  },
+  {
+   "update": 953,
+   "steps": 7319040,
+   "wall_s": 13081.7,
+   "success": 0.0,
+   "episodes": 12556,
+   "kl": 0.0283,
+   "epochs": 2
+  },
+  {
+   "update": 954,
+   "steps": 7326720,
+   "wall_s": 13094.6,
+   "success": 0.0,
+   "episodes": 12571,
+   "kl": 0.0214,
+   "epochs": 2
+  },
+  {
+   "update": 955,
+   "steps": 7334400,
+   "wall_s": 13107.4,
+   "success": 0.0,
+   "episodes": 12583,
+   "kl": 0.0202,
+   "epochs": 2
+  },
+  {
+   "update": 956,
+   "steps": 7342080,
+   "wall_s": 13119.8,
+   "success": 0.0,
+   "episodes": 12595,
+   "kl": 0.0221,
+   "epochs": 2
+  },
+  {
+   "update": 957,
+   "steps": 7349760,
+   "wall_s": 13133.1,
+   "success": 0.0,
+   "episodes": 12611,
+   "kl": 0.0287,
+   "epochs": 2
+  },
+  {
+   "update": 958,
+   "steps": 7357440,
+   "wall_s": 13145.6,
+   "success": 0.0,
+   "episodes": 12625,
+   "kl": 0.0285,
+   "epochs": 2
+  },
+  {
+   "update": 959,
+   "steps": 7365120,
+   "wall_s": 13158.8,
+   "success": 0.0,
+   "episodes": 12635,
+   "kl": 0.0203,
+   "epochs": 2
+  },
+  {
+   "update": 960,
+   "steps": 7372800,
+   "wall_s": 13171.3,
+   "success": 0.0,
+   "episodes": 12649,
+   "kl": 0.0245,
+   "epochs": 2
+  },
+  {
+   "update": 961,
+   "steps": 7380480,
+   "wall_s": 13183.6,
+   "success": 0.0,
+   "episodes": 12664,
+   "kl": 0.0339,
+   "epochs": 2
+  },
+  {
+   "update": 962,
+   "steps": 7388160,
+   "wall_s": 13196.2,
+   "success": 0.0,
+   "episodes": 12675,
+   "kl": 0.0295,
+   "epochs": 2
+  },
+  {
+   "update": 963,
+   "steps": 7395840,
+   "wall_s": 13208.8,
+   "success": 0.0,
+   "episodes": 12690,
+   "kl": 0.035,
+   "epochs": 2
+  },
+  {
+   "update": 964,
+   "steps": 7403520,
+   "wall_s": 13222.1,
+   "success": 0.0,
+   "episodes": 12702,
+   "kl": 0.0211,
+   "epochs": 2
+  },
+  {
+   "update": 965,
+   "steps": 7411200,
+   "wall_s": 13234.9,
+   "success": 0.0,
+   "episodes": 12716,
+   "kl": 0.0211,
+   "epochs": 2
+  },
+  {
+   "update": 966,
+   "steps": 7418880,
+   "wall_s": 13250.6,
+   "success": 0.0,
+   "episodes": 12729,
+   "kl": 0.0225,
+   "epochs": 1
+  },
+  {
+   "update": 967,
+   "steps": 7426560,
+   "wall_s": 13270.0,
+   "success": 0.0,
+   "episodes": 12742,
+   "kl": 0.0303,
+   "epochs": 2
+  },
+  {
+   "update": 968,
+   "steps": 7434240,
+   "wall_s": 13287.9,
+   "success": 0.0,
+   "episodes": 12756,
+   "kl": 0.0241,
+   "epochs": 2
+  },
+  {
+   "update": 969,
+   "steps": 7441920,
+   "wall_s": 13306.0,
+   "success": 0.0,
+   "episodes": 12768,
+   "kl": 0.022,
+   "epochs": 2
+  },
+  {
+   "update": 970,
+   "steps": 7449600,
+   "wall_s": 13324.2,
+   "success": 0.0,
+   "episodes": 12780,
+   "kl": 0.0223,
+   "epochs": 2
+  },
+  {
+   "update": 971,
+   "steps": 7457280,
+   "wall_s": 13342.0,
+   "success": 0.0,
+   "episodes": 12797,
+   "kl": 0.0277,
+   "epochs": 2
+  },
+  {
+   "update": 972,
+   "steps": 7464960,
+   "wall_s": 13359.8,
+   "success": 0.0,
+   "episodes": 12809,
+   "kl": 0.0275,
+   "epochs": 2
+  },
+  {
+   "update": 973,
+   "steps": 7472640,
+   "wall_s": 13375.0,
+   "success": 0.0,
+   "episodes": 12820,
+   "kl": 0.0208,
+   "epochs": 2
+  },
+  {
+   "update": 974,
+   "steps": 7480320,
+   "wall_s": 13393.3,
+   "success": 0.0,
+   "episodes": 12835,
+   "kl": 0.0219,
+   "epochs": 2
+  },
+  {
+   "update": 975,
+   "steps": 7488000,
+   "wall_s": 13411.4,
+   "success": 0.0,
+   "episodes": 12848,
+   "kl": 0.026,
+   "epochs": 2
+  },
+  {
+   "update": 976,
+   "steps": 7495680,
+   "wall_s": 13430.7,
+   "success": 0.0,
+   "episodes": 12860,
+   "kl": 0.0332,
+   "epochs": 2
+  },
+  {
+   "update": 977,
+   "steps": 7503360,
+   "wall_s": 13448.3,
+   "success": 0.0,
+   "episodes": 12873,
+   "kl": 0.0204,
+   "epochs": 1
+  },
+  {
+   "update": 978,
+   "steps": 7511040,
+   "wall_s": 13466.3,
+   "success": 0.0,
+   "episodes": 12888,
+   "kl": 0.0212,
+   "epochs": 2
+  },
+  {
+   "update": 979,
+   "steps": 7518720,
+   "wall_s": 13486.0,
+   "success": 0.0,
+   "episodes": 12900,
+   "kl": 0.022,
+   "epochs": 2
+  },
+  {
+   "update": 980,
+   "steps": 7526400,
+   "wall_s": 13504.6,
+   "success": 0.0,
+   "episodes": 12912,
+   "kl": 0.0296,
+   "epochs": 2
+  },
+  {
+   "update": 981,
+   "steps": 7534080,
+   "wall_s": 13522.4,
+   "success": 0.0,
+   "episodes": 12925,
+   "kl": 0.021,
+   "epochs": 2
+  },
+  {
+   "update": 982,
+   "steps": 7541760,
+   "wall_s": 13540.8,
+   "success": 0.0,
+   "episodes": 12941,
+   "kl": 0.0247,
+   "epochs": 2
+  },
+  {
+   "update": 983,
+   "steps": 7549440,
+   "wall_s": 13553.9,
+   "success": 0.0,
+   "episodes": 12953,
+   "kl": 0.0222,
+   "epochs": 2
+  },
+  {
+   "update": 984,
+   "steps": 7557120,
+   "wall_s": 13567.8,
+   "success": 0.0,
+   "episodes": 12967,
+   "kl": 0.0228,
+   "epochs": 2
+  },
+  {
+   "update": 985,
+   "steps": 7564800,
+   "wall_s": 13580.3,
+   "success": 0.0,
+   "episodes": 12977,
+   "kl": 0.0207,
+   "epochs": 2
+  },
+  {
+   "update": 986,
+   "steps": 7572480,
+   "wall_s": 13592.8,
+   "success": 0.0,
+   "episodes": 12992,
+   "kl": 0.0328,
+   "epochs": 2
+  },
+  {
+   "update": 987,
+   "steps": 7580160,
+   "wall_s": 13605.0,
+   "success": 0.0,
+   "episodes": 13003,
+   "kl": 0.0207,
+   "epochs": 2
+  },
+  {
+   "update": 988,
+   "steps": 7587840,
+   "wall_s": 13617.3,
+   "success": 0.0,
+   "episodes": 13017,
+   "kl": 0.0211,
+   "epochs": 2
+  },
+  {
+   "update": 989,
+   "steps": 7595520,
+   "wall_s": 13630.9,
+   "success": 0.0,
+   "episodes": 13032,
+   "kl": 0.0228,
+   "epochs": 2
+  },
+  {
+   "update": 990,
+   "steps": 7603200,
+   "wall_s": 13643.6,
+   "success": 0.0,
+   "episodes": 13043,
+   "kl": 0.0272,
+   "epochs": 2
+  },
+  {
+   "update": 991,
+   "steps": 7610880,
+   "wall_s": 13656.8,
+   "success": 0.0,
+   "episodes": 13058,
+   "kl": 0.0214,
+   "epochs": 2
+  },
+  {
+   "update": 992,
+   "steps": 7618560,
+   "wall_s": 13668.7,
+   "success": 0.0,
+   "episodes": 13071,
+   "kl": 0.0213,
+   "epochs": 1
+  },
+  {
+   "update": 993,
+   "steps": 7626240,
+   "wall_s": 13681.0,
+   "success": 0.0,
+   "episodes": 13084,
+   "kl": 0.0287,
+   "epochs": 2
+  },
+  {
+   "update": 994,
+   "steps": 7633920,
+   "wall_s": 13693.6,
+   "success": 0.0,
+   "episodes": 13098,
+   "kl": 0.0211,
+   "epochs": 2
+  },
+  {
+   "update": 995,
+   "steps": 7641600,
+   "wall_s": 13706.8,
+   "success": 0.0,
+   "episodes": 13109,
+   "kl": 0.0217,
+   "epochs": 2
+  },
+  {
+   "update": 996,
+   "steps": 7649280,
+   "wall_s": 13719.4,
+   "success": 0.0,
+   "episodes": 13124,
+   "kl": 0.0239,
+   "epochs": 2
+  },
+  {
+   "update": 997,
+   "steps": 7656960,
+   "wall_s": 13732.1,
+   "success": 0.0,
+   "episodes": 13135,
+   "kl": 0.0211,
+   "epochs": 2
+  },
+  {
+   "update": 998,
+   "steps": 7664640,
+   "wall_s": 13744.5,
+   "success": 0.0,
+   "episodes": 13147,
+   "kl": 0.0415,
+   "epochs": 2
+  },
+  {
+   "update": 999,
+   "steps": 7672320,
+   "wall_s": 13756.7,
+   "success": 0.0,
+   "episodes": 13163,
+   "kl": 0.0341,
+   "epochs": 2
+  },
+  {
+   "update": 1000,
+   "steps": 7680000,
+   "wall_s": 13769.9,
+   "success": 0.0,
+   "episodes": 13176,
+   "kl": 0.0268,
+   "epochs": 2,
+   "val": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "update": 1001,
+   "steps": 7687680,
+   "wall_s": 13917.0,
+   "success": 0.0,
+   "episodes": 13189,
+   "kl": 0.0271,
+   "epochs": 2
+  },
+  {
+   "update": 1002,
+   "steps": 7695360,
+   "wall_s": 13929.6,
+   "success": 0.0,
+   "episodes": 13205,
+   "kl": 0.0366,
+   "epochs": 2
+  },
+  {
+   "update": 1003,
+   "steps": 7703040,
+   "wall_s": 13942.2,
+   "success": 0.0,
+   "episodes": 13214,
+   "kl": 0.0214,
+   "epochs": 2
+  },
+  {
+   "update": 1004,
+   "steps": 7710720,
+   "wall_s": 13954.7,
+   "success": 0.0,
+   "episodes": 13229,
+   "kl": 0.0211,
+   "epochs": 2
+  },
+  {
+   "update": 1005,
+   "steps": 7718400,
+   "wall_s": 13967.3,
+   "success": 0.0,
+   "episodes": 13245,
+   "kl": 0.0261,
+   "epochs": 2
+  },
+  {
+   "update": 1006,
+   "steps": 7726080,
+   "wall_s": 13979.7,
+   "success": 0.0,
+   "episodes": 13254,
+   "kl": 0.031,
+   "epochs": 2
+  },
+  {
+   "update": 1007,
+   "steps": 7733760,
+   "wall_s": 13992.2,
+   "success": 0.0,
+   "episodes": 13268,
+   "kl": 0.0311,
+   "epochs": 2
+  },
+  {
+   "update": 1008,
+   "steps": 7741440,
+   "wall_s": 14004.9,
+   "success": 0.0,
+   "episodes": 13283,
+   "kl": 0.03,
+   "epochs": 2
+  },
+  {
+   "update": 1009,
+   "steps": 7749120,
+   "wall_s": 14017.4,
+   "success": 0.0,
+   "episodes": 13291,
+   "kl": 0.024,
+   "epochs": 2
+  },
+  {
+   "update": 1010,
+   "steps": 7756800,
+   "wall_s": 14030.5,
+   "success": 0.0,
+   "episodes": 13305,
+   "kl": 0.0435,
+   "epochs": 2
+  },
+  {
+   "update": 1011,
+   "steps": 7764480,
+   "wall_s": 14044.3,
+   "success": 0.0,
+   "episodes": 13321,
+   "kl": 0.0244,
+   "epochs": 2
+  },
+  {
+   "update": 1012,
+   "steps": 7772160,
+   "wall_s": 14057.4,
+   "success": 0.0,
+   "episodes": 13333,
+   "kl": 0.0209,
+   "epochs": 2
+  },
+  {
+   "update": 1013,
+   "steps": 7779840,
+   "wall_s": 14070.2,
+   "success": 0.0,
+   "episodes": 13346,
+   "kl": 0.0277,
+   "epochs": 2
+  },
+  {
+   "update": 1014,
+   "steps": 7787520,
+   "wall_s": 14083.0,
+   "success": 0.0,
+   "episodes": 13360,
+   "kl": 0.0228,
+   "epochs": 2
+  },
+  {
+   "update": 1015,
+   "steps": 7795200,
+   "wall_s": 14095.7,
+   "success": 0.0,
+   "episodes": 13374,
+   "kl": 0.0314,
+   "epochs": 2
+  },
+  {
+   "update": 1016,
+   "steps": 7802880,
+   "wall_s": 14108.3,
+   "success": 0.0,
+   "episodes": 13386,
+   "kl": 0.0223,
+   "epochs": 2
+  },
+  {
+   "update": 1017,
+   "steps": 7810560,
+   "wall_s": 14120.8,
+   "success": 0.0,
+   "episodes": 13398,
+   "kl": 0.0237,
+   "epochs": 2
+  },
+  {
+   "update": 1018,
+   "steps": 7818240,
+   "wall_s": 14133.5,
+   "success": 0.0,
+   "episodes": 13413,
+   "kl": 0.0247,
+   "epochs": 2
+  },
+  {
+   "update": 1019,
+   "steps": 7825920,
+   "wall_s": 14146.1,
+   "success": 0.0,
+   "episodes": 13425,
+   "kl": 0.0251,
+   "epochs": 2
+  },
+  {
+   "update": 1020,
+   "steps": 7833600,
+   "wall_s": 14159.1,
+   "success": 0.0,
+   "episodes": 13438,
+   "kl": 0.0398,
+   "epochs": 2
+  },
+  {
+   "update": 1021,
+   "steps": 7841280,
+   "wall_s": 14171.8,
+   "success": 0.0,
+   "episodes": 13451,
+   "kl": 0.0294,
+   "epochs": 2
+  },
+  {
+   "update": 1022,
+   "steps": 7848960,
+   "wall_s": 14184.2,
+   "success": 0.0,
+   "episodes": 13464,
+   "kl": 0.0271,
+   "epochs": 2
+  },
+  {
+   "update": 1023,
+   "steps": 7856640,
+   "wall_s": 14196.6,
+   "success": 0.0,
+   "episodes": 13476,
+   "kl": 0.0259,
+   "epochs": 2
+  },
+  {
+   "update": 1024,
+   "steps": 7864320,
+   "wall_s": 14209.2,
+   "success": 0.0,
+   "episodes": 13492,
+   "kl": 0.021,
+   "epochs": 2
+  },
+  {
+   "update": 1025,
+   "steps": 7872000,
+   "wall_s": 14222.6,
+   "success": 0.0,
+   "episodes": 13502,
+   "kl": 0.0369,
+   "epochs": 2
+  },
+  {
+   "update": 1026,
+   "steps": 7879680,
+   "wall_s": 14235.2,
+   "success": 0.0,
+   "episodes": 13516,
+   "kl": 0.0235,
+   "epochs": 2
+  },
+  {
+   "update": 1027,
+   "steps": 7887360,
+   "wall_s": 14248.0,
+   "success": 0.0,
+   "episodes": 13532,
+   "kl": 0.0245,
+   "epochs": 2
+  },
+  {
+   "update": 1028,
+   "steps": 7895040,
+   "wall_s": 14260.1,
+   "success": 0.0,
+   "episodes": 13542,
+   "kl": 0.0298,
+   "epochs": 2
+  },
+  {
+   "update": 1029,
+   "steps": 7902720,
+   "wall_s": 14271.8,
+   "success": 0.0,
+   "episodes": 13557,
+   "kl": 0.0245,
+   "epochs": 2
+  },
+  {
+   "update": 1030,
+   "steps": 7910400,
+   "wall_s": 14283.7,
+   "success": 0.0,
+   "episodes": 13571,
+   "kl": 0.0314,
+   "epochs": 2
+  },
+  {
+   "update": 1031,
+   "steps": 7918080,
+   "wall_s": 14294.2,
+   "success": 0.0,
+   "episodes": 13582,
+   "kl": 0.0207,
+   "epochs": 2
+  },
+  {
+   "update": 1032,
+   "steps": 7925760,
+   "wall_s": 14304.3,
+   "success": 0.0,
+   "episodes": 13599,
+   "kl": 0.0229,
+   "epochs": 1
+  },
+  {
+   "update": 1033,
+   "steps": 7933440,
+   "wall_s": 14314.5,
+   "success": 0.0,
+   "episodes": 13609,
+   "kl": 0.0225,
+   "epochs": 2
+  },
+  {
+   "update": 1034,
+   "steps": 7941120,
+   "wall_s": 14325.1,
+   "success": 0.0,
+   "episodes": 13623,
+   "kl": 0.0238,
+   "epochs": 2
+  },
+  {
+   "update": 1035,
+   "steps": 7948800,
+   "wall_s": 14335.1,
+   "success": 0.0,
+   "episodes": 13638,
+   "kl": 0.0301,
+   "epochs": 2
+  },
+  {
+   "update": 1036,
+   "steps": 7956480,
+   "wall_s": 14344.8,
+   "success": 0.0,
+   "episodes": 13648,
+   "kl": 0.0282,
+   "epochs": 2
+  },
+  {
+   "update": 1037,
+   "steps": 7964160,
+   "wall_s": 14354.5,
+   "success": 0.0,
+   "episodes": 13662,
+   "kl": 0.0244,
+   "epochs": 2
+  },
+  {
+   "update": 1038,
+   "steps": 7971840,
+   "wall_s": 14363.8,
+   "success": 0.0,
+   "episodes": 13676,
+   "kl": 0.0223,
+   "epochs": 1
+  },
+  {
+   "update": 1039,
+   "steps": 7979520,
+   "wall_s": 14373.9,
+   "success": 0.0,
+   "episodes": 13688,
+   "kl": 0.0213,
+   "epochs": 2
+  },
+  {
+   "update": 1040,
+   "steps": 7987200,
+   "wall_s": 14383.8,
+   "success": 0.0,
+   "episodes": 13702,
+   "kl": 0.1648,
+   "epochs": 2
+  },
+  {
+   "update": 1041,
+   "steps": 7994880,
+   "wall_s": 14393.9,
+   "success": 0.0,
+   "episodes": 13715,
+   "kl": 0.0274,
+   "epochs": 2
+  },
+  {
+   "update": 1042,
+   "steps": 8002560,
+   "wall_s": 14403.7,
+   "success": 0.0,
+   "episodes": 13728,
+   "kl": 0.0243,
+   "epochs": 2
+  },
+  {
+   "update": 1043,
+   "steps": 8010240,
+   "wall_s": 14413.6,
+   "success": 0.0,
+   "episodes": 13741,
+   "kl": 0.0205,
+   "epochs": 2
+  },
+  {
+   "update": 1044,
+   "steps": 8017920,
+   "wall_s": 14423.4,
+   "success": 0.0,
+   "episodes": 13753,
+   "kl": 0.0208,
+   "epochs": 2
+  },
+  {
+   "update": 1045,
+   "steps": 8025600,
+   "wall_s": 14433.2,
+   "success": 0.0,
+   "episodes": 13768,
+   "kl": 0.027,
+   "epochs": 2
+  },
+  {
+   "update": 1046,
+   "steps": 8033280,
+   "wall_s": 14443.4,
+   "success": 0.0,
+   "episodes": 13782,
+   "kl": 0.0273,
+   "epochs": 2
+  },
+  {
+   "update": 1047,
+   "steps": 8040960,
+   "wall_s": 14453.4,
+   "success": 0.0,
+   "episodes": 13792,
+   "kl": 0.0213,
+   "epochs": 2
+  },
+  {
+   "update": 1048,
+   "steps": 8048640,
+   "wall_s": 14463.2,
+   "success": 0.0,
+   "episodes": 13806,
+   "kl": 0.0249,
+   "epochs": 2
+  },
+  {
+   "update": 1049,
+   "steps": 8056320,
+   "wall_s": 14472.9,
+   "success": 0.0,
+   "episodes": 13822,
+   "kl": 0.0274,
+   "epochs": 2
+  },
+  {
+   "update": 1050,
+   "steps": 8064000,
+   "wall_s": 14483.0,
+   "success": 0.0,
+   "episodes": 13832,
+   "kl": 0.0342,
+   "epochs": 2,
+   "val": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "update": 1051,
+   "steps": 8071680,
+   "wall_s": 14617.1,
+   "success": 0.0,
+   "episodes": 13847,
+   "kl": 0.0207,
+   "epochs": 2
+  },
+  {
+   "update": 1052,
+   "steps": 8079360,
+   "wall_s": 14628.4,
+   "success": 0.0,
+   "episodes": 13860,
+   "kl": 0.0287,
+   "epochs": 2
+  },
+  {
+   "update": 1053,
+   "steps": 8087040,
+   "wall_s": 14637.7,
+   "success": 0.0,
+   "episodes": 13871,
+   "kl": 0.0205,
+   "epochs": 1
+  },
+  {
+   "update": 1054,
+   "steps": 8094720,
+   "wall_s": 14647.5,
+   "success": 0.0,
+   "episodes": 13886,
+   "kl": 0.0358,
+   "epochs": 2
+  },
+  {
+   "update": 1055,
+   "steps": 8102400,
+   "wall_s": 14657.3,
+   "success": 0.0,
+   "episodes": 13898,
+   "kl": 0.03,
+   "epochs": 2
+  },
+  {
+   "update": 1056,
+   "steps": 8110080,
+   "wall_s": 14667.3,
+   "success": 0.0,
+   "episodes": 13910,
+   "kl": 0.0233,
+   "epochs": 2
+  },
+  {
+   "update": 1057,
+   "steps": 8117760,
+   "wall_s": 14677.5,
+   "success": 0.0,
+   "episodes": 13925,
+   "kl": 0.0295,
+   "epochs": 2
+  },
+  {
+   "update": 1058,
+   "steps": 8125440,
+   "wall_s": 14687.3,
+   "success": 0.0,
+   "episodes": 13934,
+   "kl": 0.0235,
+   "epochs": 2
+  },
+  {
+   "update": 1059,
+   "steps": 8133120,
+   "wall_s": 14697.1,
+   "success": 0.0,
+   "episodes": 13950,
+   "kl": 0.0303,
+   "epochs": 2
+  },
+  {
+   "update": 1060,
+   "steps": 8140800,
+   "wall_s": 14707.2,
+   "success": 0.0,
+   "episodes": 13964,
+   "kl": 0.021,
+   "epochs": 2
+  },
+  {
+   "update": 1061,
+   "steps": 8148480,
+   "wall_s": 14717.5,
+   "success": 0.0,
+   "episodes": 13974,
+   "kl": 0.0245,
+   "epochs": 2
+  },
+  {
+   "update": 1062,
+   "steps": 8156160,
+   "wall_s": 14727.6,
+   "success": 0.0,
+   "episodes": 13989,
+   "kl": 0.0246,
+   "epochs": 2
+  },
+  {
+   "update": 1063,
+   "steps": 8163840,
+   "wall_s": 14737.2,
+   "success": 0.0,
+   "episodes": 14006,
+   "kl": 0.0222,
+   "epochs": 2
+  },
+  {
+   "update": 1064,
+   "steps": 8171520,
+   "wall_s": 14747.2,
+   "success": 0.0,
+   "episodes": 14014,
+   "kl": 0.0223,
+   "epochs": 2
+  },
+  {
+   "update": 1065,
+   "steps": 8179200,
+   "wall_s": 14757.0,
+   "success": 0.0,
+   "episodes": 14030,
+   "kl": 0.0243,
+   "epochs": 2
+  },
+  {
+   "update": 1066,
+   "steps": 8186880,
+   "wall_s": 14767.6,
+   "success": 0.0,
+   "episodes": 14043,
+   "kl": 0.0272,
+   "epochs": 2
+  },
+  {
+   "update": 1067,
+   "steps": 8194560,
+   "wall_s": 14777.3,
+   "success": 0.0,
+   "episodes": 14056,
+   "kl": 0.0242,
+   "epochs": 2
+  },
+  {
+   "update": 1068,
+   "steps": 8202240,
+   "wall_s": 14787.0,
+   "success": 0.0,
+   "episodes": 14067,
+   "kl": 0.0273,
+   "epochs": 2
+  },
+  {
+   "update": 1069,
+   "steps": 8209920,
+   "wall_s": 14797.1,
+   "success": 0.0,
+   "episodes": 14080,
+   "kl": 0.0348,
+   "epochs": 2
+  },
+  {
+   "update": 1070,
+   "steps": 8217600,
+   "wall_s": 14806.9,
+   "success": 0.0,
+   "episodes": 14096,
+   "kl": 0.0278,
+   "epochs": 2
+  },
+  {
+   "update": 1071,
+   "steps": 8225280,
+   "wall_s": 14816.7,
+   "success": 0.0,
+   "episodes": 14107,
+   "kl": 0.025,
+   "epochs": 2
+  },
+  {
+   "update": 1072,
+   "steps": 8232960,
+   "wall_s": 14826.6,
+   "success": 0.0,
+   "episodes": 14119,
+   "kl": 0.0278,
+   "epochs": 2
+  },
+  {
+   "update": 1073,
+   "steps": 8240640,
+   "wall_s": 14836.3,
+   "success": 0.0,
+   "episodes": 14132,
+   "kl": 0.0283,
+   "epochs": 2
+  },
+  {
+   "update": 1074,
+   "steps": 8248320,
+   "wall_s": 14846.1,
+   "success": 0.0,
+   "episodes": 14147,
+   "kl": 0.0233,
+   "epochs": 2
+  },
+  {
+   "update": 1075,
+   "steps": 8256000,
+   "wall_s": 14855.8,
+   "success": 0.0,
+   "episodes": 14159,
+   "kl": 0.0257,
+   "epochs": 2
+  },
+  {
+   "update": 1076,
+   "steps": 8263680,
+   "wall_s": 14865.5,
+   "success": 0.0,
+   "episodes": 14172,
+   "kl": 0.0226,
+   "epochs": 2
+  },
+  {
+   "update": 1077,
+   "steps": 8271360,
+   "wall_s": 14875.3,
+   "success": 0.0,
+   "episodes": 14185,
+   "kl": 0.0256,
+   "epochs": 2
+  },
+  {
+   "update": 1078,
+   "steps": 8279040,
+   "wall_s": 14885.8,
+   "success": 0.0,
+   "episodes": 14197,
+   "kl": 0.0311,
+   "epochs": 2
+  },
+  {
+   "update": 1079,
+   "steps": 8286720,
+   "wall_s": 14895.8,
+   "success": 0.0,
+   "episodes": 14209,
+   "kl": 0.0322,
+   "epochs": 2
+  },
+  {
+   "update": 1080,
+   "steps": 8294400,
+   "wall_s": 14905.8,
+   "success": 0.0,
+   "episodes": 14224,
+   "kl": 0.0222,
+   "epochs": 2
+  },
+  {
+   "update": 1081,
+   "steps": 8302080,
+   "wall_s": 14915.4,
+   "success": 0.0,
+   "episodes": 14237,
+   "kl": 0.0204,
+   "epochs": 2
+  },
+  {
+   "update": 1082,
+   "steps": 8309760,
+   "wall_s": 14924.5,
+   "success": 0.0,
+   "episodes": 14248,
+   "kl": 0.0209,
+   "epochs": 1
+  },
+  {
+   "update": 1083,
+   "steps": 8317440,
+   "wall_s": 14934.2,
+   "success": 0.0,
+   "episodes": 14261,
+   "kl": 0.0252,
+   "epochs": 2
+  },
+  {
+   "update": 1084,
+   "steps": 8325120,
+   "wall_s": 14944.2,
+   "success": 0.0,
+   "episodes": 14277,
+   "kl": 0.0234,
+   "epochs": 2
+  },
+  {
+   "update": 1085,
+   "steps": 8332800,
+   "wall_s": 14954.0,
+   "success": 0.0,
+   "episodes": 14288,
+   "kl": 0.0332,
+   "epochs": 2
+  },
+  {
+   "update": 1086,
+   "steps": 8340480,
+   "wall_s": 14963.3,
+   "success": 0.0,
+   "episodes": 14300,
+   "kl": 0.0254,
+   "epochs": 1
+  },
+  {
+   "update": 1087,
+   "steps": 8348160,
+   "wall_s": 14973.1,
+   "success": 0.0,
+   "episodes": 14313,
+   "kl": 0.0239,
+   "epochs": 2
+  },
+  {
+   "update": 1088,
+   "steps": 8355840,
+   "wall_s": 14982.4,
+   "success": 0.0,
+   "episodes": 14328,
+   "kl": 0.0252,
+   "epochs": 1
+  },
+  {
+   "update": 1089,
+   "steps": 8363520,
+   "wall_s": 14991.9,
+   "success": 0.0,
+   "episodes": 14339,
+   "kl": 0.0291,
+   "epochs": 1
+  },
+  {
+   "update": 1090,
+   "steps": 8371200,
+   "wall_s": 15001.7,
+   "success": 0.0,
+   "episodes": 14352,
+   "kl": 0.0229,
+   "epochs": 2
+  },
+  {
+   "update": 1091,
+   "steps": 8378880,
+   "wall_s": 15011.6,
+   "success": 0.0,
+   "episodes": 14367,
+   "kl": 0.0256,
+   "epochs": 2
+  },
+  {
+   "update": 1092,
+   "steps": 8386560,
+   "wall_s": 15021.3,
+   "success": 0.0,
+   "episodes": 14380,
+   "kl": 0.0261,
+   "epochs": 2
+  },
+  {
+   "update": 1093,
+   "steps": 8394240,
+   "wall_s": 15031.0,
+   "success": 0.0,
+   "episodes": 14389,
+   "kl": 0.0245,
+   "epochs": 2
+  },
+  {
+   "update": 1094,
+   "steps": 8401920,
+   "wall_s": 15040.1,
+   "success": 0.0,
+   "episodes": 14405,
+   "kl": 0.0205,
+   "epochs": 1
+  },
+  {
+   "update": 1095,
+   "steps": 8409600,
+   "wall_s": 15049.4,
+   "success": 0.0,
+   "episodes": 14419,
+   "kl": 0.0202,
+   "epochs": 1
+  },
+  {
+   "update": 1096,
+   "steps": 8417280,
+   "wall_s": 15059.2,
+   "success": 0.0,
+   "episodes": 14429,
+   "kl": 0.0235,
+   "epochs": 2
+  },
+  {
+   "update": 1097,
+   "steps": 8424960,
+   "wall_s": 15069.3,
+   "success": 0.0,
+   "episodes": 14445,
+   "kl": 0.024,
+   "epochs": 2
+  },
+  {
+   "update": 1098,
+   "steps": 8432640,
+   "wall_s": 15079.1,
+   "success": 0.0,
+   "episodes": 14459,
+   "kl": 0.0297,
+   "epochs": 2
+  },
+  {
+   "update": 1099,
+   "steps": 8440320,
+   "wall_s": 15089.1,
+   "success": 0.0,
+   "episodes": 14469,
+   "kl": 0.0272,
+   "epochs": 2
+  },
+  {
+   "update": 1100,
+   "steps": 8448000,
+   "wall_s": 15099.3,
+   "success": 0.0,
+   "episodes": 14482,
+   "kl": 0.0319,
+   "epochs": 2,
+   "val": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "update": 1101,
+   "steps": 8455680,
+   "wall_s": 15218.3,
+   "success": 0.0,
+   "episodes": 14499,
+   "kl": 0.0777,
+   "epochs": 2
+  },
+  {
+   "update": 1102,
+   "steps": 8463360,
+   "wall_s": 15228.1,
+   "success": 0.0,
+   "episodes": 14507,
+   "kl": 0.0331,
+   "epochs": 2
+  },
+  {
+   "update": 1103,
+   "steps": 8471040,
+   "wall_s": 15238.1,
+   "success": 0.0,
+   "episodes": 14523,
+   "kl": 0.0227,
+   "epochs": 2
+  },
+  {
+   "update": 1104,
+   "steps": 8478720,
+   "wall_s": 15248.4,
+   "success": 0.0,
+   "episodes": 14537,
+   "kl": 0.0247,
+   "epochs": 2
+  },
+  {
+   "update": 1105,
+   "steps": 8486400,
+   "wall_s": 15258.2,
+   "success": 0.0,
+   "episodes": 14547,
+   "kl": 0.0227,
+   "epochs": 2
+  },
+  {
+   "update": 1106,
+   "steps": 8494080,
+   "wall_s": 15268.1,
+   "success": 0.0,
+   "episodes": 14564,
+   "kl": 0.0225,
+   "epochs": 2
+  },
+  {
+   "update": 1107,
+   "steps": 8501760,
+   "wall_s": 15278.1,
+   "success": 0.0,
+   "episodes": 14576,
+   "kl": 0.0257,
+   "epochs": 2
+  },
+  {
+   "update": 1108,
+   "steps": 8509440,
+   "wall_s": 15288.0,
+   "success": 0.0,
+   "episodes": 14587,
+   "kl": 0.0237,
+   "epochs": 2
+  },
+  {
+   "update": 1109,
+   "steps": 8517120,
+   "wall_s": 15297.8,
+   "success": 0.0,
+   "episodes": 14604,
+   "kl": 0.0244,
+   "epochs": 2
+  },
+  {
+   "update": 1110,
+   "steps": 8524800,
+   "wall_s": 15307.5,
+   "success": 0.0,
+   "episodes": 14614,
+   "kl": 0.0262,
+   "epochs": 2
+  },
+  {
+   "update": 1111,
+   "steps": 8532480,
+   "wall_s": 15317.2,
+   "success": 0.0,
+   "episodes": 14630,
+   "kl": 0.0261,
+   "epochs": 2
+  },
+  {
+   "update": 1112,
+   "steps": 8540160,
+   "wall_s": 15327.0,
+   "success": 0.0,
+   "episodes": 14643,
+   "kl": 0.0289,
+   "epochs": 2
+  },
+  {
+   "update": 1113,
+   "steps": 8547840,
+   "wall_s": 15336.9,
+   "success": 0.0,
+   "episodes": 14655,
+   "kl": 0.0285,
+   "epochs": 2
+  },
+  {
+   "update": 1114,
+   "steps": 8555520,
+   "wall_s": 15346.9,
+   "success": 0.0,
+   "episodes": 14668,
+   "kl": 0.0296,
+   "epochs": 2
+  },
+  {
+   "update": 1115,
+   "steps": 8563200,
+   "wall_s": 15356.8,
+   "success": 0.0,
+   "episodes": 14682,
+   "kl": 0.028,
+   "epochs": 2
+  },
+  {
+   "update": 1116,
+   "steps": 8570880,
+   "wall_s": 15366.5,
+   "success": 0.0,
+   "episodes": 14694,
+   "kl": 0.0225,
+   "epochs": 2
+  },
+  {
+   "update": 1117,
+   "steps": 8578560,
+   "wall_s": 15376.7,
+   "success": 0.0,
+   "episodes": 14709,
+   "kl": 0.0247,
+   "epochs": 2
+  },
+  {
+   "update": 1118,
+   "steps": 8586240,
+   "wall_s": 15386.5,
+   "success": 0.0,
+   "episodes": 14723,
+   "kl": 0.0284,
+   "epochs": 2
+  },
+  {
+   "update": 1119,
+   "steps": 8593920,
+   "wall_s": 15396.4,
+   "success": 0.0,
+   "episodes": 14732,
+   "kl": 0.0215,
+   "epochs": 2
+  },
+  {
+   "update": 1120,
+   "steps": 8601600,
+   "wall_s": 15406.2,
+   "success": 0.0,
+   "episodes": 14747,
+   "kl": 0.0305,
+   "epochs": 2
+  },
+  {
+   "update": 1121,
+   "steps": 8609280,
+   "wall_s": 15416.8,
+   "success": 0.0,
+   "episodes": 14761,
+   "kl": 0.0242,
+   "epochs": 2
+  },
+  {
+   "update": 1122,
+   "steps": 8616960,
+   "wall_s": 15426.7,
+   "success": 0.0,
+   "episodes": 14772,
+   "kl": 0.0296,
+   "epochs": 2
+  },
+  {
+   "update": 1123,
+   "steps": 8624640,
+   "wall_s": 15436.8,
+   "success": 0.0,
+   "episodes": 14788,
+   "kl": 0.0283,
+   "epochs": 2
+  },
+  {
+   "update": 1124,
+   "steps": 8632320,
+   "wall_s": 15446.6,
+   "success": 0.0,
+   "episodes": 14800,
+   "kl": 0.0201,
+   "epochs": 2
+  },
+  {
+   "update": 1125,
+   "steps": 8640000,
+   "wall_s": 15456.4,
+   "success": 0.0,
+   "episodes": 14811,
+   "kl": 0.0227,
+   "epochs": 2
+  },
+  {
+   "update": 1126,
+   "steps": 8647680,
+   "wall_s": 15466.7,
+   "success": 0.0,
+   "episodes": 14827,
+   "kl": 0.0417,
+   "epochs": 2
+  },
+  {
+   "update": 1127,
+   "steps": 8655360,
+   "wall_s": 15476.4,
+   "success": 0.0,
+   "episodes": 14840,
+   "kl": 0.0263,
+   "epochs": 2
+  },
+  {
+   "update": 1128,
+   "steps": 8663040,
+   "wall_s": 15486.2,
+   "success": 0.0,
+   "episodes": 14853,
+   "kl": 0.0325,
+   "epochs": 2
+  },
+  {
+   "update": 1129,
+   "steps": 8670720,
+   "wall_s": 15496.4,
+   "success": 0.0,
+   "episodes": 14869,
+   "kl": 0.0223,
+   "epochs": 2
+  },
+  {
+   "update": 1130,
+   "steps": 8678400,
+   "wall_s": 15505.7,
+   "success": 0.0,
+   "episodes": 14878,
+   "kl": 0.0227,
+   "epochs": 1
+  },
+  {
+   "update": 1131,
+   "steps": 8686080,
+   "wall_s": 15515.2,
+   "success": 0.0,
+   "episodes": 14893,
+   "kl": 0.0218,
+   "epochs": 1
+  },
+  {
+   "update": 1132,
+   "steps": 8693760,
+   "wall_s": 15525.4,
+   "success": 0.0,
+   "episodes": 14906,
+   "kl": 0.0236,
+   "epochs": 2
+  },
+  {
+   "update": 1133,
+   "steps": 8701440,
+   "wall_s": 15535.5,
+   "success": 0.0,
+   "episodes": 14917,
+   "kl": 0.0238,
+   "epochs": 1
+  },
+  {
+   "update": 1134,
+   "steps": 8709120,
+   "wall_s": 15545.1,
+   "success": 0.0,
+   "episodes": 14933,
+   "kl": 0.022,
+   "epochs": 2
+  },
+  {
+   "update": 1135,
+   "steps": 8716800,
+   "wall_s": 15555.1,
+   "success": 0.0,
+   "episodes": 14945,
+   "kl": 0.023,
+   "epochs": 2
+  },
+  {
+   "update": 1136,
+   "steps": 8724480,
+   "wall_s": 15564.7,
+   "success": 0.0,
+   "episodes": 14958,
+   "kl": 0.0307,
+   "epochs": 2
+  },
+  {
+   "update": 1137,
+   "steps": 8732160,
+   "wall_s": 15574.7,
+   "success": 0.0,
+   "episodes": 14975,
+   "kl": 0.0229,
+   "epochs": 2
+  },
+  {
+   "update": 1138,
+   "steps": 8739840,
+   "wall_s": 15584.5,
+   "success": 0.0,
+   "episodes": 14984,
+   "kl": 0.0294,
+   "epochs": 2
+  },
+  {
+   "update": 1139,
+   "steps": 8747520,
+   "wall_s": 15594.4,
+   "success": 0.0,
+   "episodes": 15000,
+   "kl": 0.0315,
+   "epochs": 2
+  },
+  {
+   "update": 1140,
+   "steps": 8755200,
+   "wall_s": 15604.1,
+   "success": 0.0,
+   "episodes": 15016,
+   "kl": 0.0226,
+   "epochs": 2
+  },
+  {
+   "update": 1141,
+   "steps": 8762880,
+   "wall_s": 15614.3,
+   "success": 0.0,
+   "episodes": 15023,
+   "kl": 0.024,
+   "epochs": 2
+  },
+  {
+   "update": 1142,
+   "steps": 8770560,
+   "wall_s": 15624.0,
+   "success": 0.0,
+   "episodes": 15040,
+   "kl": 0.028,
+   "epochs": 2
+  },
+  {
+   "update": 1143,
+   "steps": 8778240,
+   "wall_s": 15634.2,
+   "success": 0.0,
+   "episodes": 15054,
+   "kl": 0.022,
+   "epochs": 2
+  },
+  {
+   "update": 1144,
+   "steps": 8785920,
+   "wall_s": 15644.0,
+   "success": 0.0,
+   "episodes": 15064,
+   "kl": 0.0206,
+   "epochs": 2
+  },
+  {
+   "update": 1145,
+   "steps": 8793600,
+   "wall_s": 15653.7,
+   "success": 0.0,
+   "episodes": 15081,
+   "kl": 0.0205,
+   "epochs": 2
+  },
+  {
+   "update": 1146,
+   "steps": 8801280,
+   "wall_s": 15664.0,
+   "success": 0.0,
+   "episodes": 15092,
+   "kl": 0.0222,
+   "epochs": 2
+  },
+  {
+   "update": 1147,
+   "steps": 8808960,
+   "wall_s": 15673.4,
+   "success": 0.0,
+   "episodes": 15105,
+   "kl": 0.0303,
+   "epochs": 1
+  },
+  {
+   "update": 1148,
+   "steps": 8816640,
+   "wall_s": 15683.6,
+   "success": 0.0,
+   "episodes": 15120,
+   "kl": 0.0269,
+   "epochs": 2
+  },
+  {
+   "update": 1149,
+   "steps": 8824320,
+   "wall_s": 15693.3,
+   "success": 0.0,
+   "episodes": 15132,
+   "kl": 0.0227,
+   "epochs": 1
+  },
+  {
+   "update": 1150,
+   "steps": 8832000,
+   "wall_s": 15703.4,
+   "success": 0.0,
+   "episodes": 15144,
+   "kl": 0.0289,
+   "epochs": 2,
+   "val": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "update": 1151,
+   "steps": 8839680,
+   "wall_s": 15833.2,
+   "success": 0.0,
+   "episodes": 15159,
+   "kl": 0.0231,
+   "epochs": 1
+  },
+  {
+   "update": 1152,
+   "steps": 8847360,
+   "wall_s": 15843.1,
+   "success": 0.0,
+   "episodes": 15171,
+   "kl": 0.0223,
+   "epochs": 2
+  },
+  {
+   "update": 1153,
+   "steps": 8855040,
+   "wall_s": 15852.8,
+   "success": 0.0,
+   "episodes": 15185,
+   "kl": 0.0306,
+   "epochs": 2
+  },
+  {
+   "update": 1154,
+   "steps": 8862720,
+   "wall_s": 15862.8,
+   "success": 0.0,
+   "episodes": 15200,
+   "kl": 0.0294,
+   "epochs": 2
+  },
+  {
+   "update": 1155,
+   "steps": 8870400,
+   "wall_s": 15872.8,
+   "success": 0.0,
+   "episodes": 15210,
+   "kl": 0.0243,
+   "epochs": 2
+  },
+  {
+   "update": 1156,
+   "steps": 8878080,
+   "wall_s": 15882.5,
+   "success": 0.0,
+   "episodes": 15225,
+   "kl": 0.0272,
+   "epochs": 1
+  },
+  {
+   "update": 1157,
+   "steps": 8885760,
+   "wall_s": 15892.2,
+   "success": 0.0,
+   "episodes": 15238,
+   "kl": 0.0241,
+   "epochs": 2
+  },
+  {
+   "update": 1158,
+   "steps": 8893440,
+   "wall_s": 15901.8,
+   "success": 0.0,
+   "episodes": 15251,
+   "kl": 0.0282,
+   "epochs": 2
+  },
+  {
+   "update": 1159,
+   "steps": 8901120,
+   "wall_s": 15911.7,
+   "success": 0.0,
+   "episodes": 15266,
+   "kl": 0.0233,
+   "epochs": 2
+  },
+  {
+   "update": 1160,
+   "steps": 8908800,
+   "wall_s": 15922.3,
+   "success": 0.0,
+   "episodes": 15279,
+   "kl": 0.0297,
+   "epochs": 2
+  },
+  {
+   "update": 1161,
+   "steps": 8916480,
+   "wall_s": 15932.6,
+   "success": 0.0,
+   "episodes": 15292,
+   "kl": 0.0223,
+   "epochs": 2
+  },
+  {
+   "update": 1162,
+   "steps": 8924160,
+   "wall_s": 15942.8,
+   "success": 0.0,
+   "episodes": 15307,
+   "kl": 0.0262,
+   "epochs": 2
+  },
+  {
+   "update": 1163,
+   "steps": 8931840,
+   "wall_s": 15952.6,
+   "success": 0.0,
+   "episodes": 15320,
+   "kl": 0.0283,
+   "epochs": 2
+  },
+  {
+   "update": 1164,
+   "steps": 8939520,
+   "wall_s": 15962.3,
+   "success": 0.0,
+   "episodes": 15335,
+   "kl": 0.0226,
+   "epochs": 2
+  },
+  {
+   "update": 1165,
+   "steps": 8947200,
+   "wall_s": 15972.0,
+   "success": 0.0,
+   "episodes": 15343,
+   "kl": 0.0216,
+   "epochs": 2
+  },
+  {
+   "update": 1166,
+   "steps": 8954880,
+   "wall_s": 15981.9,
+   "success": 0.0,
+   "episodes": 15360,
+   "kl": 0.0268,
+   "epochs": 2
+  },
+  {
+   "update": 1167,
+   "steps": 8962560,
+   "wall_s": 15992.0,
+   "success": 0.0,
+   "episodes": 15373,
+   "kl": 0.0316,
+   "epochs": 2
+  },
+  {
+   "update": 1168,
+   "steps": 8970240,
+   "wall_s": 16001.7,
+   "success": 0.0,
+   "episodes": 15383,
+   "kl": 0.0354,
+   "epochs": 2
+  },
+  {
+   "update": 1169,
+   "steps": 8977920,
+   "wall_s": 16011.9,
+   "success": 0.0,
+   "episodes": 15400,
+   "kl": 0.0215,
+   "epochs": 2
+  },
+  {
+   "update": 1170,
+   "steps": 8985600,
+   "wall_s": 16021.8,
+   "success": 0.0,
+   "episodes": 15412,
+   "kl": 0.0225,
+   "epochs": 2
+  },
+  {
+   "update": 1171,
+   "steps": 8993280,
+   "wall_s": 16031.9,
+   "success": 0.0,
+   "episodes": 15423,
+   "kl": 0.0312,
+   "epochs": 2
+  },
+  {
+   "update": 1172,
+   "steps": 9000960,
+   "wall_s": 16041.7,
+   "success": 0.0,
+   "episodes": 15441,
+   "kl": 0.0233,
+   "epochs": 2
+  },
+  {
+   "update": 1173,
+   "steps": 9008640,
+   "wall_s": 16051.4,
+   "success": 0.0,
+   "episodes": 15452,
+   "kl": 0.0243,
+   "epochs": 2
+  },
+  {
+   "update": 1174,
+   "steps": 9016320,
+   "wall_s": 16061.0,
+   "success": 0.0,
+   "episodes": 15463,
+   "kl": 0.0251,
+   "epochs": 2
+  },
+  {
+   "update": 1175,
+   "steps": 9024000,
+   "wall_s": 16070.8,
+   "success": 0.0,
+   "episodes": 15481,
+   "kl": 0.0277,
+   "epochs": 2
+  },
+  {
+   "update": 1176,
+   "steps": 9031680,
+   "wall_s": 16080.7,
+   "success": 0.0,
+   "episodes": 15491,
+   "kl": 0.024,
+   "epochs": 2
+  },
+  {
+   "update": 1177,
+   "steps": 9039360,
+   "wall_s": 16090.6,
+   "success": 0.0,
+   "episodes": 15504,
+   "kl": 0.0261,
+   "epochs": 2
+  },
+  {
+   "update": 1178,
+   "steps": 9047040,
+   "wall_s": 16100.5,
+   "success": 0.0,
+   "episodes": 15518,
+   "kl": 0.0212,
+   "epochs": 2
+  },
+  {
+   "update": 1179,
+   "steps": 9054720,
+   "wall_s": 16110.7,
+   "success": 0.0,
+   "episodes": 15531,
+   "kl": 0.0249,
+   "epochs": 2
+  },
+  {
+   "update": 1180,
+   "steps": 9062400,
+   "wall_s": 16120.3,
+   "success": 0.0,
+   "episodes": 15546,
+   "kl": 0.0245,
+   "epochs": 2
+  },
+  {
+   "update": 1181,
+   "steps": 9070080,
+   "wall_s": 16129.8,
+   "success": 0.0,
+   "episodes": 15556,
+   "kl": 0.0202,
+   "epochs": 1
+  },
+  {
+   "update": 1182,
+   "steps": 9077760,
+   "wall_s": 16139.9,
+   "success": 0.0,
+   "episodes": 15569,
+   "kl": 0.0265,
+   "epochs": 2
+  },
+  {
+   "update": 1183,
+   "steps": 9085440,
+   "wall_s": 16150.1,
+   "success": 0.0,
+   "episodes": 15587,
+   "kl": 0.0324,
+   "epochs": 2
+  },
+  {
+   "update": 1184,
+   "steps": 9093120,
+   "wall_s": 16159.9,
+   "success": 0.0,
+   "episodes": 15597,
+   "kl": 0.0214,
+   "epochs": 2
+  },
+  {
+   "update": 1185,
+   "steps": 9100800,
+   "wall_s": 16170.1,
+   "success": 0.0,
+   "episodes": 15610,
+   "kl": 0.0262,
+   "epochs": 2
+  },
+  {
+   "update": 1186,
+   "steps": 9108480,
+   "wall_s": 16179.9,
+   "success": 0.0,
+   "episodes": 15625,
+   "kl": 0.0244,
+   "epochs": 2
+  },
+  {
+   "update": 1187,
+   "steps": 9116160,
+   "wall_s": 16189.5,
+   "success": 0.0,
+   "episodes": 15639,
+   "kl": 0.0283,
+   "epochs": 2
+  },
+  {
+   "update": 1188,
+   "steps": 9123840,
+   "wall_s": 16198.9,
+   "success": 0.0,
+   "episodes": 15650,
+   "kl": 0.0315,
+   "epochs": 1
+  },
+  {
+   "update": 1189,
+   "steps": 9131520,
+   "wall_s": 16208.8,
+   "success": 0.0,
+   "episodes": 15664,
+   "kl": 0.0245,
+   "epochs": 2
+  },
+  {
+   "update": 1190,
+   "steps": 9139200,
+   "wall_s": 16218.6,
+   "success": 0.0,
+   "episodes": 15680,
+   "kl": 0.0202,
+   "epochs": 2
+  },
+  {
+   "update": 1191,
+   "steps": 9146880,
+   "wall_s": 16228.3,
+   "success": 0.0,
+   "episodes": 15691,
+   "kl": 0.0259,
+   "epochs": 2
+  },
+  {
+   "update": 1192,
+   "steps": 9154560,
+   "wall_s": 16237.8,
+   "success": 0.0,
+   "episodes": 15704,
+   "kl": 0.0218,
+   "epochs": 1
+  },
+  {
+   "update": 1193,
+   "steps": 9162240,
+   "wall_s": 16247.6,
+   "success": 0.0,
+   "episodes": 15717,
+   "kl": 0.0282,
+   "epochs": 2
+  },
+  {
+   "update": 1194,
+   "steps": 9169920,
+   "wall_s": 16257.3,
+   "success": 0.0,
+   "episodes": 15733,
+   "kl": 0.0257,
+   "epochs": 2
+  },
+  {
+   "update": 1195,
+   "steps": 9177600,
+   "wall_s": 16267.1,
+   "success": 0.0,
+   "episodes": 15745,
+   "kl": 0.0312,
+   "epochs": 2
+  },
+  {
+   "update": 1196,
+   "steps": 9185280,
+   "wall_s": 16276.9,
+   "success": 0.0,
+   "episodes": 15757,
+   "kl": 0.0314,
+   "epochs": 2
+  },
+  {
+   "update": 1197,
+   "steps": 9192960,
+   "wall_s": 16286.7,
+   "success": 0.0,
+   "episodes": 15769,
+   "kl": 0.0258,
+   "epochs": 2
+  },
+  {
+   "update": 1198,
+   "steps": 9200640,
+   "wall_s": 16296.4,
+   "success": 0.0,
+   "episodes": 15783,
+   "kl": 0.0301,
+   "epochs": 2
+  },
+  {
+   "update": 1199,
+   "steps": 9208320,
+   "wall_s": 16306.9,
+   "success": 0.0,
+   "episodes": 15797,
+   "kl": 0.0358,
+   "epochs": 2
+  },
+  {
+   "update": 1200,
+   "steps": 9216000,
+   "wall_s": 16317.0,
+   "success": 0.0,
+   "episodes": 15807,
+   "kl": 0.0251,
+   "epochs": 2,
+   "val": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "update": 1201,
+   "steps": 9223680,
+   "wall_s": 16439.1,
+   "success": 0.0,
+   "episodes": 15823,
+   "kl": 0.0254,
+   "epochs": 2
+  },
+  {
+   "update": 1202,
+   "steps": 9231360,
+   "wall_s": 16449.3,
+   "success": 0.0,
+   "episodes": 15837,
+   "kl": 0.0282,
+   "epochs": 2
+  },
+  {
+   "update": 1203,
+   "steps": 9239040,
+   "wall_s": 16459.3,
+   "success": 0.0,
+   "episodes": 15848,
+   "kl": 0.0247,
+   "epochs": 2
+  },
+  {
+   "update": 1204,
+   "steps": 9246720,
+   "wall_s": 16469.0,
+   "success": 0.0,
+   "episodes": 15866,
+   "kl": 0.0226,
+   "epochs": 2
+  },
+  {
+   "update": 1205,
+   "steps": 9254400,
+   "wall_s": 16478.9,
+   "success": 0.0,
+   "episodes": 15878,
+   "kl": 0.0212,
+   "epochs": 2
+  },
+  {
+   "update": 1206,
+   "steps": 9262080,
+   "wall_s": 16488.7,
+   "success": 0.0,
+   "episodes": 15891,
+   "kl": 0.0242,
+   "epochs": 2
+  },
+  {
+   "update": 1207,
+   "steps": 9269760,
+   "wall_s": 16498.7,
+   "success": 0.0,
+   "episodes": 15905,
+   "kl": 0.0256,
+   "epochs": 2
+  },
+  {
+   "update": 1208,
+   "steps": 9277440,
+   "wall_s": 16508.5,
+   "success": 0.0,
+   "episodes": 15920,
+   "kl": 0.0318,
+   "epochs": 2
+  },
+  {
+   "update": 1209,
+   "steps": 9285120,
+   "wall_s": 16518.3,
+   "success": 0.0,
+   "episodes": 15932,
+   "kl": 0.0377,
+   "epochs": 2
+  },
+  {
+   "update": 1210,
+   "steps": 9292800,
+   "wall_s": 16528.1,
+   "success": 0.0,
+   "episodes": 15943,
+   "kl": 0.0241,
+   "epochs": 2
+  },
+  {
+   "update": 1211,
+   "steps": 9300480,
+   "wall_s": 16537.5,
+   "success": 0.0,
+   "episodes": 15957,
+   "kl": 0.0206,
+   "epochs": 1
+  },
+  {
+   "update": 1212,
+   "steps": 9308160,
+   "wall_s": 16547.8,
+   "success": 0.0,
+   "episodes": 15973,
+   "kl": 0.0315,
+   "epochs": 2
+  },
+  {
+   "update": 1213,
+   "steps": 9315840,
+   "wall_s": 16558.2,
+   "success": 0.0,
+   "episodes": 15984,
+   "kl": 0.0356,
+   "epochs": 2
+  },
+  {
+   "update": 1214,
+   "steps": 9323520,
+   "wall_s": 16567.8,
+   "success": 0.0,
+   "episodes": 15996,
+   "kl": 0.0225,
+   "epochs": 2
+  },
+  {
+   "update": 1215,
+   "steps": 9331200,
+   "wall_s": 16577.7,
+   "success": 0.0,
+   "episodes": 16014,
+   "kl": 0.021,
+   "epochs": 2
+  },
+  {
+   "update": 1216,
+   "steps": 9338880,
+   "wall_s": 16587.5,
+   "success": 0.0,
+   "episodes": 16025,
+   "kl": 0.0251,
+   "epochs": 2
+  },
+  {
+   "update": 1217,
+   "steps": 9346560,
+   "wall_s": 16597.3,
+   "success": 0.0,
+   "episodes": 16038,
+   "kl": 0.0217,
+   "epochs": 2
+  },
+  {
+   "update": 1218,
+   "steps": 9354240,
+   "wall_s": 16606.9,
+   "success": 0.0,
+   "episodes": 16055,
+   "kl": 0.0251,
+   "epochs": 1
+  },
+  {
+   "update": 1219,
+   "steps": 9361920,
+   "wall_s": 16616.3,
+   "success": 0.0,
+   "episodes": 16066,
+   "kl": 0.0211,
+   "epochs": 1
+  },
+  {
+   "update": 1220,
+   "steps": 9369600,
+   "wall_s": 16626.0,
+   "success": 0.0,
+   "episodes": 16079,
+   "kl": 0.0203,
+   "epochs": 2
+  },
+  {
+   "update": 1221,
+   "steps": 9377280,
+   "wall_s": 16635.8,
+   "success": 0.0,
+   "episodes": 16095,
+   "kl": 0.021,
+   "epochs": 2
+  },
+  {
+   "update": 1222,
+   "steps": 9384960,
+   "wall_s": 16645.5,
+   "success": 0.0,
+   "episodes": 16105,
+   "kl": 0.0245,
+   "epochs": 2
+  },
+  {
+   "update": 1223,
+   "steps": 9392640,
+   "wall_s": 16655.2,
+   "success": 0.0,
+   "episodes": 16119,
+   "kl": 0.026,
+   "epochs": 2
+  },
+  {
+   "update": 1224,
+   "steps": 9400320,
+   "wall_s": 16664.6,
+   "success": 0.0,
+   "episodes": 16130,
+   "kl": 0.0246,
+   "epochs": 1
+  },
+  {
+   "update": 1225,
+   "steps": 9408000,
+   "wall_s": 16674.8,
+   "success": 0.0,
+   "episodes": 16143,
+   "kl": 0.0299,
+   "epochs": 2
+  },
+  {
+   "update": 1226,
+   "steps": 9415680,
+   "wall_s": 16684.9,
+   "success": 0.0,
+   "episodes": 16160,
+   "kl": 0.0339,
+   "epochs": 2
+  },
+  {
+   "update": 1227,
+   "steps": 9423360,
+   "wall_s": 16694.9,
+   "success": 0.0,
+   "episodes": 16173,
+   "kl": 0.0295,
+   "epochs": 2
+  },
+  {
+   "update": 1228,
+   "steps": 9431040,
+   "wall_s": 16704.6,
+   "success": 0.0,
+   "episodes": 16185,
+   "kl": 0.0282,
+   "epochs": 2
+  },
+  {
+   "update": 1229,
+   "steps": 9438720,
+   "wall_s": 16714.4,
+   "success": 0.0,
+   "episodes": 16200,
+   "kl": 0.0222,
+   "epochs": 2
+  },
+  {
+   "update": 1230,
+   "steps": 9446400,
+   "wall_s": 16723.9,
+   "success": 0.0,
+   "episodes": 16215,
+   "kl": 0.0266,
+   "epochs": 1
+  },
+  {
+   "update": 1231,
+   "steps": 9454080,
+   "wall_s": 16733.5,
+   "success": 0.0,
+   "episodes": 16227,
+   "kl": 0.0267,
+   "epochs": 2
+  },
+  {
+   "update": 1232,
+   "steps": 9461760,
+   "wall_s": 16743.2,
+   "success": 0.0,
+   "episodes": 16240,
+   "kl": 0.0265,
+   "epochs": 2
+  },
+  {
+   "update": 1233,
+   "steps": 9469440,
+   "wall_s": 16752.7,
+   "success": 0.0,
+   "episodes": 16256,
+   "kl": 0.0262,
+   "epochs": 2
+  },
+  {
+   "update": 1234,
+   "steps": 9477120,
+   "wall_s": 16762.5,
+   "success": 0.0,
+   "episodes": 16264,
+   "kl": 0.0265,
+   "epochs": 2
+  },
+  {
+   "update": 1235,
+   "steps": 9484800,
+   "wall_s": 16772.5,
+   "success": 0.0,
+   "episodes": 16279,
+   "kl": 0.0278,
+   "epochs": 2
+  },
+  {
+   "update": 1236,
+   "steps": 9492480,
+   "wall_s": 16782.3,
+   "success": 0.0,
+   "episodes": 16294,
+   "kl": 0.0207,
+   "epochs": 2
+  },
+  {
+   "update": 1237,
+   "steps": 9500160,
+   "wall_s": 16792.1,
+   "success": 0.0,
+   "episodes": 16307,
+   "kl": 0.0223,
+   "epochs": 2
+  },
+  {
+   "update": 1238,
+   "steps": 9507840,
+   "wall_s": 16801.9,
+   "success": 0.0,
+   "episodes": 16318,
+   "kl": 0.022,
+   "epochs": 2
+  },
+  {
+   "update": 1239,
+   "steps": 9515520,
+   "wall_s": 16811.9,
+   "success": 0.0,
+   "episodes": 16332,
+   "kl": 0.0242,
+   "epochs": 2
+  },
+  {
+   "update": 1240,
+   "steps": 9523200,
+   "wall_s": 16821.9,
+   "success": 0.0,
+   "episodes": 16347,
+   "kl": 0.0315,
+   "epochs": 2
+  },
+  {
+   "update": 1241,
+   "steps": 9530880,
+   "wall_s": 16831.7,
+   "success": 0.0,
+   "episodes": 16358,
+   "kl": 0.026,
+   "epochs": 2
+  },
+  {
+   "update": 1242,
+   "steps": 9538560,
+   "wall_s": 16841.4,
+   "success": 0.0,
+   "episodes": 16373,
+   "kl": 0.0255,
+   "epochs": 2
+  },
+  {
+   "update": 1243,
+   "steps": 9546240,
+   "wall_s": 16851.2,
+   "success": 0.0,
+   "episodes": 16384,
+   "kl": 0.0246,
+   "epochs": 2
+  },
+  {
+   "update": 1244,
+   "steps": 9553920,
+   "wall_s": 16860.8,
+   "success": 0.0,
+   "episodes": 16398,
+   "kl": 0.0285,
+   "epochs": 2
+  },
+  {
+   "update": 1245,
+   "steps": 9561600,
+   "wall_s": 16870.5,
+   "success": 0.0,
+   "episodes": 16412,
+   "kl": 0.0218,
+   "epochs": 2
+  },
+  {
+   "update": 1246,
+   "steps": 9569280,
+   "wall_s": 16880.4,
+   "success": 0.0,
+   "episodes": 16426,
+   "kl": 0.0225,
+   "epochs": 2
+  },
+  {
+   "update": 1247,
+   "steps": 9576960,
+   "wall_s": 16890.5,
+   "success": 0.0,
+   "episodes": 16438,
+   "kl": 0.0244,
+   "epochs": 2
+  },
+  {
+   "update": 1248,
+   "steps": 9584640,
+   "wall_s": 16899.7,
+   "success": 0.0,
+   "episodes": 16452,
+   "kl": 0.0223,
+   "epochs": 1
+  },
+  {
+   "update": 1249,
+   "steps": 9592320,
+   "wall_s": 16909.5,
+   "success": 0.0,
+   "episodes": 16462,
+   "kl": 0.0236,
+   "epochs": 2
+  },
+  {
+   "update": 1250,
+   "steps": 9600000,
+   "wall_s": 16919.2,
+   "success": 0.0,
+   "episodes": 16478,
+   "kl": 0.028,
+   "epochs": 1,
+   "val": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "update": 1251,
+   "steps": 9607680,
+   "wall_s": 17029.5,
+   "success": 0.0,
+   "episodes": 16491,
+   "kl": 0.0208,
+   "epochs": 2
+  },
+  {
+   "update": 1252,
+   "steps": 9615360,
+   "wall_s": 17039.2,
+   "success": 0.0,
+   "episodes": 16504,
+   "kl": 0.021,
+   "epochs": 2
+  },
+  {
+   "update": 1253,
+   "steps": 9623040,
+   "wall_s": 17048.9,
+   "success": 0.0,
+   "episodes": 16518,
+   "kl": 0.0261,
+   "epochs": 2
+  },
+  {
+   "update": 1254,
+   "steps": 9630720,
+   "wall_s": 17058.6,
+   "success": 0.0,
+   "episodes": 16532,
+   "kl": 0.0266,
+   "epochs": 2
+  },
+  {
+   "update": 1255,
+   "steps": 9638400,
+   "wall_s": 17068.6,
+   "success": 0.0,
+   "episodes": 16542,
+   "kl": 0.0217,
+   "epochs": 2
+  },
+  {
+   "update": 1256,
+   "steps": 9646080,
+   "wall_s": 17078.6,
+   "success": 0.0,
+   "episodes": 16557,
+   "kl": 0.0234,
+   "epochs": 2
+  },
+  {
+   "update": 1257,
+   "steps": 9653760,
+   "wall_s": 17088.2,
+   "success": 0.0,
+   "episodes": 16570,
+   "kl": 0.0267,
+   "epochs": 2
+  },
+  {
+   "update": 1258,
+   "steps": 9661440,
+   "wall_s": 17098.0,
+   "success": 0.0,
+   "episodes": 16583,
+   "kl": 0.0206,
+   "epochs": 2
+  },
+  {
+   "update": 1259,
+   "steps": 9669120,
+   "wall_s": 17108.3,
+   "success": 0.0,
+   "episodes": 16595,
+   "kl": 0.0223,
+   "epochs": 2
+  },
+  {
+   "update": 1260,
+   "steps": 9676800,
+   "wall_s": 17118.6,
+   "success": 0.0,
+   "episodes": 16609,
+   "kl": 0.0255,
+   "epochs": 2
+  },
+  {
+   "update": 1261,
+   "steps": 9684480,
+   "wall_s": 17128.5,
+   "success": 0.0,
+   "episodes": 16623,
+   "kl": 0.0298,
+   "epochs": 2
+  },
+  {
+   "update": 1262,
+   "steps": 9692160,
+   "wall_s": 17138.4,
+   "success": 0.0,
+   "episodes": 16636,
+   "kl": 0.0363,
+   "epochs": 2
+  },
+  {
+   "update": 1263,
+   "steps": 9699840,
+   "wall_s": 17148.2,
+   "success": 0.0,
+   "episodes": 16649,
+   "kl": 0.0302,
+   "epochs": 2
+  },
+  {
+   "update": 1264,
+   "steps": 9707520,
+   "wall_s": 17158.1,
+   "success": 0.0,
+   "episodes": 16664,
+   "kl": 0.026,
+   "epochs": 2
+  },
+  {
+   "update": 1265,
+   "steps": 9715200,
+   "wall_s": 17168.1,
+   "success": 0.0,
+   "episodes": 16676,
+   "kl": 0.0292,
+   "epochs": 2
+  },
+  {
+   "update": 1266,
+   "steps": 9722880,
+   "wall_s": 17177.8,
+   "success": 0.0,
+   "episodes": 16689,
+   "kl": 0.0238,
+   "epochs": 2
+  },
+  {
+   "update": 1267,
+   "steps": 9730560,
+   "wall_s": 17187.6,
+   "success": 0.0,
+   "episodes": 16704,
+   "kl": 0.0238,
+   "epochs": 2
+  },
+  {
+   "update": 1268,
+   "steps": 9738240,
+   "wall_s": 17197.2,
+   "success": 0.0,
+   "episodes": 16717,
+   "kl": 0.0277,
+   "epochs": 2
+  },
+  {
+   "update": 1269,
+   "steps": 9745920,
+   "wall_s": 17207.1,
+   "success": 0.0,
+   "episodes": 16730,
+   "kl": 0.0207,
+   "epochs": 2
+  },
+  {
+   "update": 1270,
+   "steps": 9753600,
+   "wall_s": 17217.1,
+   "success": 0.0,
+   "episodes": 16743,
+   "kl": 0.0307,
+   "epochs": 2
+  },
+  {
+   "update": 1271,
+   "steps": 9761280,
+   "wall_s": 17226.5,
+   "success": 0.0,
+   "episodes": 16756,
+   "kl": 0.0222,
+   "epochs": 1
+  },
+  {
+   "update": 1272,
+   "steps": 9768960,
+   "wall_s": 17236.4,
+   "success": 0.0,
+   "episodes": 16769,
+   "kl": 0.0204,
+   "epochs": 2
+  },
+  {
+   "update": 1273,
+   "steps": 9776640,
+   "wall_s": 17245.8,
+   "success": 0.0,
+   "episodes": 16782,
+   "kl": 0.0217,
+   "epochs": 1
+  },
+  {
+   "update": 1274,
+   "steps": 9784320,
+   "wall_s": 17255.8,
+   "success": 0.0,
+   "episodes": 16798,
+   "kl": 0.0256,
+   "epochs": 2
+  },
+  {
+   "update": 1275,
+   "steps": 9792000,
+   "wall_s": 17265.6,
+   "success": 0.0,
+   "episodes": 16808,
+   "kl": 0.0239,
+   "epochs": 2
+  },
+  {
+   "update": 1276,
+   "steps": 9799680,
+   "wall_s": 17275.6,
+   "success": 0.0,
+   "episodes": 16822,
+   "kl": 0.0261,
+   "epochs": 2
+  },
+  {
+   "update": 1277,
+   "steps": 9807360,
+   "wall_s": 17284.9,
+   "success": 0.0,
+   "episodes": 16835,
+   "kl": 0.0202,
+   "epochs": 1
+  },
+  {
+   "update": 1278,
+   "steps": 9815040,
+   "wall_s": 17294.7,
+   "success": 0.0,
+   "episodes": 16848,
+   "kl": 0.0302,
+   "epochs": 2
+  },
+  {
+   "update": 1279,
+   "steps": 9822720,
+   "wall_s": 17304.8,
+   "success": 0.0,
+   "episodes": 16862,
+   "kl": 0.0325,
+   "epochs": 2
+  },
+  {
+   "update": 1280,
+   "steps": 9830400,
+   "wall_s": 17314.5,
+   "success": 0.0,
+   "episodes": 16874,
+   "kl": 0.034,
+   "epochs": 2
+  },
+  {
+   "update": 1281,
+   "steps": 9838080,
+   "wall_s": 17324.3,
+   "success": 0.0,
+   "episodes": 16888,
+   "kl": 0.0238,
+   "epochs": 2
+  },
+  {
+   "update": 1282,
+   "steps": 9845760,
+   "wall_s": 17333.9,
+   "success": 0.0,
+   "episodes": 16903,
+   "kl": 0.0211,
+   "epochs": 2
+  },
+  {
+   "update": 1283,
+   "steps": 9853440,
+   "wall_s": 17343.8,
+   "success": 0.0,
+   "episodes": 16914,
+   "kl": 0.0263,
+   "epochs": 2
+  },
+  {
+   "update": 1284,
+   "steps": 9861120,
+   "wall_s": 17353.3,
+   "success": 0.0,
+   "episodes": 16929,
+   "kl": 0.0245,
+   "epochs": 1
+  },
+  {
+   "update": 1285,
+   "steps": 9868800,
+   "wall_s": 17363.4,
+   "success": 0.0,
+   "episodes": 16942,
+   "kl": 0.0235,
+   "epochs": 2
+  },
+  {
+   "update": 1286,
+   "steps": 9876480,
+   "wall_s": 17373.6,
+   "success": 0.0,
+   "episodes": 16953,
+   "kl": 0.023,
+   "epochs": 2
+  },
+  {
+   "update": 1287,
+   "steps": 9884160,
+   "wall_s": 17383.4,
+   "success": 0.0,
+   "episodes": 16967,
+   "kl": 0.0214,
+   "epochs": 2
+  },
+  {
+   "update": 1288,
+   "steps": 9891840,
+   "wall_s": 17392.8,
+   "success": 0.0,
+   "episodes": 16980,
+   "kl": 0.0287,
+   "epochs": 2
+  },
+  {
+   "update": 1289,
+   "steps": 9899520,
+   "wall_s": 17402.1,
+   "success": 0.0,
+   "episodes": 16995,
+   "kl": 0.0222,
+   "epochs": 1
+  },
+  {
+   "update": 1290,
+   "steps": 9907200,
+   "wall_s": 17411.8,
+   "success": 0.0,
+   "episodes": 17008,
+   "kl": 0.0205,
+   "epochs": 2
+  },
+  {
+   "update": 1291,
+   "steps": 9914880,
+   "wall_s": 17421.9,
+   "success": 0.0,
+   "episodes": 17021,
+   "kl": 0.0422,
+   "epochs": 2
+  },
+  {
+   "update": 1292,
+   "steps": 9922560,
+   "wall_s": 17431.8,
+   "success": 0.0,
+   "episodes": 17035,
+   "kl": 0.0211,
+   "epochs": 2
+  },
+  {
+   "update": 1293,
+   "steps": 9930240,
+   "wall_s": 17441.6,
+   "success": 0.0,
+   "episodes": 17049,
+   "kl": 0.0261,
+   "epochs": 2
+  },
+  {
+   "update": 1294,
+   "steps": 9937920,
+   "wall_s": 17450.9,
+   "success": 0.0,
+   "episodes": 17060,
+   "kl": 0.0311,
+   "epochs": 1
+  },
+  {
+   "update": 1295,
+   "steps": 9945600,
+   "wall_s": 17460.7,
+   "success": 0.0,
+   "episodes": 17075,
+   "kl": 0.0279,
+   "epochs": 2
+  },
+  {
+   "update": 1296,
+   "steps": 9953280,
+   "wall_s": 17470.5,
+   "success": 0.0,
+   "episodes": 17088,
+   "kl": 0.0262,
+   "epochs": 2
+  },
+  {
+   "update": 1297,
+   "steps": 9960960,
+   "wall_s": 17480.3,
+   "success": 0.0,
+   "episodes": 17099,
+   "kl": 0.0479,
+   "epochs": 2
+  },
+  {
+   "update": 1298,
+   "steps": 9968640,
+   "wall_s": 17490.4,
+   "success": 0.0,
+   "episodes": 17118,
+   "kl": 0.0224,
+   "epochs": 2
+  },
+  {
+   "update": 1299,
+   "steps": 9976320,
+   "wall_s": 17500.4,
+   "success": 0.0,
+   "episodes": 17130,
+   "kl": 0.0263,
+   "epochs": 2
+  },
+  {
+   "update": 1300,
+   "steps": 9984000,
+   "wall_s": 17510.4,
+   "success": 0.0,
+   "episodes": 17139,
+   "kl": 0.0244,
+   "epochs": 2,
+   "val": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "update": 1301,
+   "steps": 9991680,
+   "wall_s": 17620.7,
+   "success": 0.0,
+   "episodes": 17157,
+   "kl": 0.022,
+   "epochs": 1
+  },
+  {
+   "update": 1302,
+   "steps": 9999360,
+   "wall_s": 17630.7,
+   "success": 0.0,
+   "episodes": 17169,
+   "kl": 0.021,
+   "epochs": 2
+  },
+  {
+   "update": 1303,
+   "steps": 10007040,
+   "wall_s": 17640.5,
+   "success": 0.0,
+   "episodes": 17181,
+   "kl": 0.0247,
+   "epochs": 2,
+   "val": [
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "best_update": 0,
+ "best_val": 0.0,
+ "trainable": [
+  "blocks.2",
+  "blocks.3",
+  "ada_f",
+  "out"
+ ],
+ "trainable_params": 2505242
+}

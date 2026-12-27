@@ -1,5 +1,6 @@
-"""Day 5: the consolidated results table (all common metrics M1-M6 and the assignment-specific metrics)
-and the evaluation plots, from the saved evaluation runs in results/eval/.
+"""The consolidated results table for the DiT design (all common metrics M1-M6 and the assignment-specific
+metrics) and the evaluation plots, from the saved evaluation runs in results/eval/. Rows whose evaluation files
+do not exist yet are skipped. The MLP-source results are in scripts/make_results_mlp.py (appendix).
 
 Writes results/RESULTS.md, results/plots/success_by_stage.png, results/plots/failure_modes.png and
 results/plots/tracking_error.png.
@@ -15,18 +16,20 @@ from failure_analysis import classify, MODES  # noqa: E402
 
 E = ROOT / "results" / "eval"
 STAGES = [  # (label, files)
-    ("A: Dex3 source", ["stageA.json"]),
-    ("B before: Revo2 retarget (joint-state map)", ["stageB_chain_contact.json"]),
-    ("B: Revo2 retarget only (grasp frame)", ["stageB_grasp_frame.json"]),
-    ("C: Revo2 retarget + PPO residual (3 training seeds pooled)", [f"stageC_ppo_s{i}.json" for i in range(3)]),
+    ("A: Dex3 DiT source", ["dit_stageA_eval_matrix.json"]),
+    ("B before: Revo2, MLP translator", ["dit_stageB_eval_matrix.json"]),
+    ("B: Revo2, DiT translator", ["dit_stageB_tdit_eval_matrix.json"]),
+    ("C: B + DPPO fine-tuning (2 training seeds pooled)", ["dit_dppo_tdit_eval_matrix.json", "dit_dppo_tdit_s1_eval_matrix.json"]),
 ]
-REFS = [("C, released checkpoint: seed 0", ["stageC_ppo_s0.json"]),
-        ("C, seed 1", ["stageC_ppo_s1.json"]),
-        ("C, seed 2", ["stageC_ppo_s2.json"]),
-        ("Side experiment (not deployed): 3-seed ensemble", ["stageC_ppo_ens.json"]),
-        ("Side experiment (not deployed): ensemble distilled into one network", ["stageC_ppo_distilled.json"]),
-        ("C ablation: residual without the source action (seed 0)", ["ablation_stageC_s0_zero_source.json"]),
-        ("Baseline: PPO from scratch, no source (same budget)", ["baseline_scratch_ppo_s0.json"]),
+REFS = [("C, released checkpoint: seed 0", ["dit_dppo_tdit_eval_matrix.json"]),
+        ("C, seed 1", ["dit_dppo_tdit_s1_eval_matrix.json"]),
+        ("Ablation: C with the MLP translator", ["dit_dppo_eval_matrix.json"]),
+        ("Ablation: B without a translator (name-matched joints)", ["dit_stageB_naive_eval_matrix.json"]),
+        ("Ablation: C without a translator", ["dit_dppo_naive_eval_matrix.json"]),
+        ("Appendix: MLP source, Stage A", ["stageA.json"]),
+        ("Appendix: MLP source, Stage B (MLP translator)", ["stageB_grasp_frame.json"]),
+        ("Appendix: MLP source, Stage C (PPO on last 2 layers)", ["mlp_srcft_eval_matrix.json"]),
+        ("Appendix: MLP source, Stage C (PPO residual, seed 0; shelved)", ["stageC_ppo_s0.json"]),
         ("Revo2 scripted teacher (reference, not a policy stage)", ["expert_revo2.json"])]
 CFGS = ["C1_nominal", "C2_pose_shift", "C3_physics_shift", "C4_heldout_object", "C5_heldout_pose"]
 SHORT = ["C1 nominal", "C2 pose shift", "C3 physics shift", "C4 held-out object", "C5 held-out pose"]
@@ -42,7 +45,12 @@ def wilson(k, n, z=1.96):
     return (max(0.0, c - h), min(1.0, c + h))
 
 
+def have(files):
+    return all((E / f).exists() for f in files)
+
+
 def load(files):
+    files = [f for f in files if (E / f).exists()]
     eps = {c: [] for c in CFGS}
     for f in files:
         d = json.loads((E / f).read_text())["configs"]
@@ -81,20 +89,24 @@ def row(label, eps):
     return r
 
 
-X = ROOT / "results" / "heldout_ext"
+X = ROOT / "results"
 XCFGS = ["C6_heldout_ellipsoid", "C7_heldout_thin_rod", "C8_heldout_tall_plank", "C9_heldout_pose_near",
          "C10_heldout_pose_far", "C11_heldout_pose_outer", "C12_heldout_pose_inner"]
 XSHORT = ["C6 ellipsoid", "C7 thin rod", "C8 tall plank", "C9 near", "C10 far", "C11 outer", "C12 inner"]
-XROWS = [("A: Dex3 source", "stageA"), ("B: retarget only (grasp frame)", "stageB_grasp_frame"),
-         ("**C: PPO residual, 3 seeds pooled**", ["stageC_ppo_s0", "stageC_ppo_s1", "stageC_ppo_s2"]),
-         ("C, released checkpoint: seed 0", "stageC_ppo_s0"), ("C, seed 1", "stageC_ppo_s1"), ("C, seed 2", "stageC_ppo_s2"),
-         ("Side experiment: 3-seed ensemble", "stageC_ppo_ens"), ("Side experiment: ensemble distilled into one network", "stageC_ppo_distilled"),
-         ("Baseline: PPO from scratch", "baseline_scratch_ppo_s0"), ("Revo2 scripted teacher (reference)", "expert_revo2")]
+XROWS = [("A: Dex3 DiT source", "eval/dit_stageA_heldout_extended"), ("B: Revo2, DiT translator", "eval/dit_stageB_tdit_heldout_extended"),
+         ("**C: DPPO fine-tuning, 2 seeds pooled**", ["eval/dit_dppo_tdit_heldout_extended", "eval/dit_dppo_tdit_s1_heldout_extended"]),
+         ("C, released checkpoint: seed 0", "eval/dit_dppo_tdit_heldout_extended"), ("C, seed 1", "eval/dit_dppo_tdit_s1_heldout_extended"),
+         ("Ablation: C with the MLP translator", "eval/dit_dppo_heldout_extended"),
+         ("Ablation: C without a translator", "eval/dit_dppo_naive_heldout_extended"),
+         ("Appendix: MLP source, Stage A", "heldout_ext/stageA"),
+         ("Appendix: MLP source, Stage C (PPO on last 2 layers)", "eval/mlp_srcft_heldout_extended"),
+         ("Revo2 scripted teacher (reference)", "heldout_ext/expert_revo2")]
 
 
 def xload(f):
     fs = f if isinstance(f, list) else [f]
-    if not all((X / f"{g}.json").exists() for g in fs):
+    fs = [g for g in fs if (X / f"{g}.json").exists()]
+    if not fs:
         return None
     ds = [json.loads((X / f"{g}.json").read_text())["configs"] for g in fs]
     out = {}
@@ -107,7 +119,7 @@ def xload(f):
 def extended_section():
     md = ["", "## M1 on the extended held-out set (`configs/heldout_extended.yaml`, DEVIATIONS L24)", "",
           "Seven more test configurations, defined by fixed rules before any policy was scored on them: three new objects outside "
-          "the training family (C6–C8) and the object 3 cm beyond each face of the training box (C9–C12). 150 episodes per cell (450 for the pooled row).", "",
+          "the training family (C6–C8) and the object 3 cm beyond each face of the training box (C9–C12). 150 episodes per cell per training seed.", "",
           "| Stage | " + " | ".join(XSHORT) + " | mean |", "|---|" + "---|" * (len(XCFGS) + 1)]
     data = {}
     for label, f in XROWS:
@@ -119,13 +131,13 @@ def extended_section():
                   + f" | {np.mean([r[c][0] for c in XCFGS]):.1f} |")
     P = ROOT / "results" / "plots"
     fig, ax = plt.subplots(figsize=(10, 4)); style(ax)
-    show = [("stageA", "A: Dex3 source"), ("stageB_grasp_frame", "B: retarget only (grasp frame)"),
-            ("stageC_pooled", "C: + PPO residual (3 training seeds pooled)"), ("expert_revo2", "Revo2 scripted teacher (reference)")]
+    show = [("eval/dit_stageA_heldout_extended", "A: Dex3 DiT source"), ("eval/dit_stageB_tdit_heldout_extended", "B: Revo2, DiT translator"),
+            ("stageC_pooled", "C: DPPO fine-tuning (training seeds pooled)"), ("heldout_ext/expert_revo2", "Revo2 scripted teacher (reference)")]
     w = 0.2; x = np.arange(len(XCFGS))
     for i, (f, name) in enumerate(show):
         r = data[f][1]
         v = np.array([r[c][0] for c in XCFGS]); lo = v - np.array([r[c][1] for c in XCFGS]); hi = np.array([r[c][2] for c in XCFGS]) - v
-        ax.bar(x + (i - 1.5) * w, v, w * 0.9, color={"stageA": COL[0], "stageB_grasp_frame": COL[2], "stageC_pooled": COL[3]}.get(f, "#9a9a9a"), label=name, yerr=[lo, hi],
+        ax.bar(x + (i - 1.5) * w, v, w * 0.9, color={"eval/dit_stageA_heldout_extended": COL[0], "eval/dit_stageB_tdit_heldout_extended": COL[2], "stageC_pooled": COL[3]}.get(f, "#9a9a9a"), label=name, yerr=[lo, hi],
                ecolor=INK2, capsize=2, error_kw=dict(lw=0.8))
         for xi, vi in zip(x + (i - 1.5) * w, v):
             if vi < 0.5:
@@ -150,14 +162,15 @@ def style(ax):
 
 def main():
     rows = [row(l, load(f)) for l, f in STAGES]
-    refs = [row(l, load(f)) for l, f in REFS]
-    lat = json.loads((ROOT / "results" / "latency_M4.json").read_text())
-    md = ["# Results (Day 5): all required metrics", "",
+    refs = [row(l, load(f)) for l, f in REFS if have(f)]
+    lat = json.loads((ROOT / "results" / "latency_M4_dit.json").read_text())
+    n_c = len([f for f in STAGES[-1][1] if (E / f).exists()])
+    md = ["# Results: all required metrics (DiT design)", "",
           "Generated by `scripts/make_results.py` from `results/eval/*.json`. 50 trials × 3 evaluation seeds per configuration "
-          "(150 episodes per cell; the pooled single-seed Stage C row has 450 per cell). Evaluation seeds are fixed and shared across stages. "
-          "Brackets are 95% Wilson intervals. Stage C is ONE PPO residual run; its row pools 3 independent training seeds (450 episodes per cell) "
-          "to show the method's result and its seed spread. The released checkpoint is seed 0 (`checkpoints/revo2_gf_ppo_s0`), named the export "
-          "before any test result as the first run (DEVIATIONS L26). The ensemble and distillation rows are a variance-reduction side experiment, not the deployed system.", "",
+          "(150 episodes per cell per training seed). Evaluation seeds are fixed and shared across stages. Brackets are 95% Wilson intervals. "
+          f"The Stage C row pools {n_c} independent training seed(s) of the same DPPO recipe to show the method's result and its spread; "
+          "the released checkpoint is seed 0 (`checkpoints/revo2_dit_dppo_tdit/policy.pt`), the first run, chosen before the other seeds existed. "
+          "Ablations and the MLP-source rows (appendix) follow the method rows.", "",
           "## M1: task success by configuration (%)", "",
           "| Stage | " + " | ".join(SHORT) + " | mean |", "|---|" + "---|" * 6]
     for r in rows + refs:
@@ -171,28 +184,29 @@ def main():
                   f"{r['hand_table']:.1f} | {r['excess']:.1f} | {r['peak_force']:.1f} | {r['jl']:.1f} | {r['tip']:.1f} | {r['wrist']:.1f} | {tstr(r['t'])} |")
     md += ["",
            "- **M2 tracking error** is measured against the commanded targets of each stage (Stage A: the Dex3 policy's own commands; "
-           "Stages B/C: the retargeted fingertip and wrist targets). Stage C's residual moves commands away from the retargeted targets on purpose, "
-           "so its error is larger by construction.",
+           "Stages B/C: the retargeted fingertip and wrist targets).",
            "- **M3 balance:** the base is fixed (allowed by the assignment), so falls do not apply; undesired contacts, drops, force and joint limits are reported above.",
            "", "## M4: timing", "",
-           "| Policy | inference median (ms) | p99 (ms) | sim step (ms) | control period (ms) |", "|---|---|---|---|---|"]
+           "| Policy | per-step median (ms) | p99 (ms) | worst step: one network call (ms) | control period (ms) |", "|---|---|---|---|---|"]
     for k, v in lat.items():
-        md.append(f"| {k} | {v['policy_ms_median']:.2f} | {v['policy_ms_p99']:.2f} | {v['sim_step_ms_median']:.2f} | {v['control_period_ms']:.0f} (50 Hz) |")
-    md += ["", "Single CPU thread on a shared machine. Physics runs at 500 Hz (10 substeps per 50 Hz control step).", "",
-           "## M5: adaptation cost", "", "See `results/stageC_summary.md` (simulated steps, episodes, wall clock per run; 0 real or teleoperation samples) "
-           "and the learning curve `results/plots/stageC_ppo_curve.png`.", "",
+        md.append(f"| {k} | {v['policy_ms_median']:.2f} | {v['policy_ms_p99']:.2f} | {v['policy_ms_max']:.1f} | {v['control_period_ms']:.0f} (50 Hz) |")
+    md += ["", "One CPU thread on a shared, loaded machine, 5 flow steps. The DiT runs its network once per 8-step chunk, so most steps "
+           "only pop a queued action and the worst step is one network call. On a GPU one call takes 14 ms (p95 19 ms). "
+           "On hardware the next chunk is computed while the current one executes (8 × 20 ms = 160 ms).", "",
+           "## M5: adaptation cost", "", "Per training seed: 10 M simulated control steps (about 35 k episodes), about 3.3 h on one GPU with 16 "
+           "parallel simulations; 0 real or teleoperation samples. Learning curves: `results/plots/stageC_dppo_curve.png`.", "",
            "## M6: failure analysis (counts over all failed episodes, C1–C5)", "",
            "| Stage | failures | " + " | ".join(MODES) + " | dominant |", "|---|---|" + "---|" * (len(MODES) + 1)]
     for r in rows + refs:
         fc = r["fail_counts"]
         md.append(f"| {r['label']} | {sum(fc.values())} | " + " | ".join(str(fc[m] or "") for m in MODES) + f" | {r['dominant']} |")
     md += ["", "Mode definitions: " + "; ".join(f"{k} {v}" for k, v in MODES.items()) + " (`scripts/failure_analysis.py`). "
-           "Mechanistic explanation of the Stage B failures: `results/failures/stageB_failure_analysis.md`; discoveries and fixes: `docs/FINDINGS.md`.", "",
+           "Mechanistic explanation of the Stage B failures: `results/failures/stageB_failure_analysis.md`.", "",
            "## Plots", "", "- `results/plots/success_by_stage.png`: M1 by stage and configuration with 95% intervals",
            "- `results/plots/failure_modes.png`: M6 failure modes per stage",
            "- `results/plots/tracking_error.png`: M2 fingertip and wrist error distributions",
            "- `results/plots/heldout_extended.png`: M1 on the extended held-out set (3 more objects, 4 more poses)",
-           "- `results/plots/stageC_ppo_curve.png`: M5 learning curve", "- `results/analysis/fingertip_workspace.png`: Dex3 vs Revo2 fingertip workspace"]
+           "- `results/plots/stageC_dppo_curve.png`: M5 learning curves", "- `results/analysis/fingertip_workspace.png`: Dex3 vs Revo2 fingertip workspace"]
     (ROOT / "results" / "RESULTS.md").write_text("\n".join(md) + "\n")
     print("\n".join(md))
 
@@ -231,7 +245,7 @@ def main():
         bp = ax.boxplot([r[key] for r in rows], patch_artist=True, showfliers=False, widths=0.6, medianprops=dict(color=INK))
         for i, b in enumerate(bp["boxes"]):
             b.set_facecolor(COL[i]); b.set_edgecolor(INK2)
-        ax.set_xticks(range(1, len(rows) + 1), ["A", "B before", "B", "C"], color=INK); ax.set_ylabel(name, color=INK)
+        ax.set_xticks(range(1, len(rows) + 1), ["A", "B, MLP tr.", "B", "C"], color=INK); ax.set_ylabel(name, color=INK)
     axs[0].set_title("M2: tracking error per episode", color=INK, fontsize=10, loc="left")
     fig.text(0.01, 0.01, "A: against the Dex3 policy's commands; B/C: against the retargeted targets. Whiskers 1.5 IQR, outliers hidden.", color=INK2, fontsize=8)
     fig.tight_layout(rect=(0, 0.05, 1, 1)); fig.savefig(P / "tracking_error.png", dpi=150); plt.close(fig)

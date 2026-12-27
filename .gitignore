@@ -21,3 +21,25 @@ results/eval_quick/
 # Assignment 2 sim implementation and demos (local only)
 assignment2/
 what_to_read.txt
+
+# head-swap ablation: keep the BC init, final actors and logs; not the rollout data or PPO optimiser state
+checkpoints/headswap/*.npz
+checkpoints/headswap/bc_r[0234].*
+checkpoints/headswap/bc.*
+checkpoints/headswap/*/ppo*.zip
+checkpoints/headswap/*/policy_last.pt
+
+# private notes (local only)
+docs/FINDINGS.md
+docs/REVIEWER_QA.md
+# DiT checkpoints: ship the released policies, not resume state or run logs
+!checkpoints/dex3_source_dit.pt
+checkpoints/*/last.pt
+checkpoints/**/watchdog.log
+checkpoints/source_ft/*.sh
+checkpoints/source_ft/*/source_ft_last.*
+checkpoints/dit_clone/*/policy.pt
+checkpoints/revo2_dit_*/stdout.txt
+
+# internal plan (local only)
+PLAN.md

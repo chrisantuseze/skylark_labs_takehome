@@ -1,0 +1,23 @@
+{
+ "A: DiT source on Dex3": {
+  "policy_ms_median": 0.005575013346970081,
+  "policy_ms_p99": 48.85259745409714,
+  "policy_ms_max": 59.45687205530703,
+  "control_period_ms": 20.0,
+  "flow_steps": 5
+ },
+ "B: DiT source + DiT translator": {
+  "policy_ms_median": 1.320071518421173,
+  "policy_ms_p99": 64.06016886234285,
+  "policy_ms_max": 73.07118410244584,
+  "control_period_ms": 20.0,
+  "flow_steps": 5
+ },
+ "C: fine-tuned DiT + DiT translator (released, seed 0)": {
+  "policy_ms_median": 2.7863389113917947,
+  "policy_ms_p99": 72.09831340005623,
+  "policy_ms_max": 78.03224097006023,
+  "control_period_ms": 20.0,
+  "flow_steps": 5
+ }
+}

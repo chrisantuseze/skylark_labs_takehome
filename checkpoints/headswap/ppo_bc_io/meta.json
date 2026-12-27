@@ -1,0 +1,12 @@
+{
+ "init": "bc",
+ "train": "io",
+ "steps": 10000000,
+ "n_envs": 36,
+ "seed": 0,
+ "lr": 0.0001,
+ "trainable_actor_params": 90160,
+ "episodes": 20133,
+ "wall_s": 8363.618582725525,
+ "real_or_teleop_samples": 0
+}

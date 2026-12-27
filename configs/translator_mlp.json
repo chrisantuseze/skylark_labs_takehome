@@ -1,0 +1,5 @@
+{
+ "mode": "chain",
+ "contact_aware": true,
+ "grasp_frame": true
+}

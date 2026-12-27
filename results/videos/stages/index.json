@@ -5,15 +5,15 @@
   "seed": 1000000,
   "panels": [
    {
-    "stage": "Stage A: Dex3 source policy",
+    "stage": "Stage A: Dex3 DiT source policy",
     "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage B: retargeting only (grasp frame)",
-    "outcome": "SUCCESS"
+    "stage": "Stage B: DiT translator only",
+    "outcome": "FAILED (stuck in grasp_R)"
    },
    {
-    "stage": "Stage C: + PPO residual (seed 0)",
+    "stage": "Stage C: last layers fine-tuned (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -24,15 +24,15 @@
   "seed": 1000001,
   "panels": [
    {
-    "stage": "Stage A: Dex3 source policy",
+    "stage": "Stage A: Dex3 DiT source policy",
     "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage B: retargeting only (grasp frame)",
+    "stage": "Stage B: DiT translator only",
     "outcome": "FAILED (stuck in reach)"
    },
    {
-    "stage": "Stage C: + PPO residual (seed 0)",
+    "stage": "Stage C: last layers fine-tuned (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -43,15 +43,15 @@
   "seed": 1000002,
   "panels": [
    {
-    "stage": "Stage A: Dex3 source policy",
+    "stage": "Stage A: Dex3 DiT source policy",
     "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage B: retargeting only (grasp frame)",
-    "outcome": "SUCCESS"
+    "stage": "Stage B: DiT translator only",
+    "outcome": "FAILED (stuck in reach)"
    },
    {
-    "stage": "Stage C: + PPO residual (seed 0)",
+    "stage": "Stage C: last layers fine-tuned (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -62,16 +62,16 @@
   "seed": 1000000,
   "panels": [
    {
-    "stage": "Stage A: Dex3 source policy",
+    "stage": "Stage A: Dex3 DiT source policy",
     "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage B: retargeting only (grasp frame)",
-    "outcome": "DROPPED (release_R)"
+    "stage": "Stage B: DiT translator only",
+    "outcome": "FAILED (stuck in grasp_R)"
    },
    {
-    "stage": "Stage C: + PPO residual (seed 0)",
-    "outcome": "DROPPED (release_R)"
+    "stage": "Stage C: last layers fine-tuned (seed 0)",
+    "outcome": "SUCCESS"
    }
   ]
  },
@@ -81,15 +81,15 @@
   "seed": 1000001,
   "panels": [
    {
-    "stage": "Stage A: Dex3 source policy",
+    "stage": "Stage A: Dex3 DiT source policy",
     "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage B: retargeting only (grasp frame)",
-    "outcome": "FAILED (stuck in place)"
+    "stage": "Stage B: DiT translator only",
+    "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage C: + PPO residual (seed 0)",
+    "stage": "Stage C: last layers fine-tuned (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -100,15 +100,15 @@
   "seed": 1000002,
   "panels": [
    {
-    "stage": "Stage A: Dex3 source policy",
-    "outcome": "DROPPED (lift)"
+    "stage": "Stage A: Dex3 DiT source policy",
+    "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage B: retargeting only (grasp frame)",
-    "outcome": "DROPPED (lift)"
+    "stage": "Stage B: DiT translator only",
+    "outcome": "FAILED (stuck in reach)"
    },
    {
-    "stage": "Stage C: + PPO residual (seed 0)",
+    "stage": "Stage C: last layers fine-tuned (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -119,15 +119,15 @@
   "seed": 1000000,
   "panels": [
    {
-    "stage": "Stage A: Dex3 source policy",
+    "stage": "Stage A: Dex3 DiT source policy",
     "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage B: retargeting only (grasp frame)",
-    "outcome": "SUCCESS"
+    "stage": "Stage B: DiT translator only",
+    "outcome": "FAILED (stuck in reach)"
    },
    {
-    "stage": "Stage C: + PPO residual (seed 0)",
+    "stage": "Stage C: last layers fine-tuned (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -138,15 +138,15 @@
   "seed": 1000001,
   "panels": [
    {
-    "stage": "Stage A: Dex3 source policy",
-    "outcome": "SUCCESS"
+    "stage": "Stage A: Dex3 DiT source policy",
+    "outcome": "DROPPED (release_R)"
    },
    {
-    "stage": "Stage B: retargeting only (grasp frame)",
-    "outcome": "FAILED (stuck in reach)"
+    "stage": "Stage B: DiT translator only",
+    "outcome": "FAILED (stuck in place)"
    },
    {
-    "stage": "Stage C: + PPO residual (seed 0)",
+    "stage": "Stage C: last layers fine-tuned (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -157,15 +157,15 @@
   "seed": 1000002,
   "panels": [
    {
-    "stage": "Stage A: Dex3 source policy",
+    "stage": "Stage A: Dex3 DiT source policy",
     "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage B: retargeting only (grasp frame)",
-    "outcome": "SUCCESS"
+    "stage": "Stage B: DiT translator only",
+    "outcome": "FAILED (stuck in grasp_R)"
    },
    {
-    "stage": "Stage C: + PPO residual (seed 0)",
+    "stage": "Stage C: last layers fine-tuned (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -176,15 +176,15 @@
   "seed": 1000000,
   "panels": [
    {
-    "stage": "Stage A: Dex3 source policy",
+    "stage": "Stage A: Dex3 DiT source policy",
     "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage B: retargeting only (grasp frame)",
-    "outcome": "SUCCESS"
+    "stage": "Stage B: DiT translator only",
+    "outcome": "DROPPED (lift)"
    },
    {
-    "stage": "Stage C: + PPO residual (seed 0)",
+    "stage": "Stage C: last layers fine-tuned (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -195,15 +195,15 @@
   "seed": 1000001,
   "panels": [
    {
-    "stage": "Stage A: Dex3 source policy",
+    "stage": "Stage A: Dex3 DiT source policy",
     "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage B: retargeting only (grasp frame)",
-    "outcome": "SUCCESS"
+    "stage": "Stage B: DiT translator only",
+    "outcome": "DROPPED (lift)"
    },
    {
-    "stage": "Stage C: + PPO residual (seed 0)",
+    "stage": "Stage C: last layers fine-tuned (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -214,15 +214,15 @@
   "seed": 1000002,
   "panels": [
    {
-    "stage": "Stage A: Dex3 source policy",
+    "stage": "Stage A: Dex3 DiT source policy",
     "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage B: retargeting only (grasp frame)",
-    "outcome": "SUCCESS"
+    "stage": "Stage B: DiT translator only",
+    "outcome": "DROPPED (lift)"
    },
    {
-    "stage": "Stage C: + PPO residual (seed 0)",
+    "stage": "Stage C: last layers fine-tuned (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -233,15 +233,15 @@
   "seed": 1000000,
   "panels": [
    {
-    "stage": "Stage A: Dex3 source policy",
+    "stage": "Stage A: Dex3 DiT source policy",
     "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage B: retargeting only (grasp frame)",
+    "stage": "Stage B: DiT translator only",
     "outcome": "DROPPED (lift)"
    },
    {
-    "stage": "Stage C: + PPO residual (seed 0)",
+    "stage": "Stage C: last layers fine-tuned (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -252,15 +252,15 @@
   "seed": 1000001,
   "panels": [
    {
-    "stage": "Stage A: Dex3 source policy",
+    "stage": "Stage A: Dex3 DiT source policy",
     "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage B: retargeting only (grasp frame)",
-    "outcome": "FAILED (stuck in reach)"
+    "stage": "Stage B: DiT translator only",
+    "outcome": "DROPPED (lift)"
    },
    {
-    "stage": "Stage C: + PPO residual (seed 0)",
+    "stage": "Stage C: last layers fine-tuned (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -271,15 +271,15 @@
   "seed": 1000002,
   "panels": [
    {
-    "stage": "Stage A: Dex3 source policy",
-    "outcome": "SUCCESS"
+    "stage": "Stage A: Dex3 DiT source policy",
+    "outcome": "DROPPED (place)"
    },
    {
-    "stage": "Stage B: retargeting only (grasp frame)",
-    "outcome": "FAILED (stuck in grasp_R)"
+    "stage": "Stage B: DiT translator only",
+    "outcome": "DROPPED (grasp_R)"
    },
    {
-    "stage": "Stage C: + PPO residual (seed 0)",
+    "stage": "Stage C: last layers fine-tuned (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -290,15 +290,15 @@
   "seed": 1000000,
   "panels": [
    {
-    "stage": "Stage A: Dex3 source policy",
+    "stage": "Stage A: Dex3 DiT source policy",
     "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage B: retargeting only (grasp frame)",
-    "outcome": "SUCCESS"
+    "stage": "Stage B: DiT translator only",
+    "outcome": "DROPPED (lift)"
    },
    {
-    "stage": "Stage C: + PPO residual (seed 0)",
+    "stage": "Stage C: last layers fine-tuned (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -309,15 +309,15 @@
   "seed": 1000001,
   "panels": [
    {
-    "stage": "Stage A: Dex3 source policy",
+    "stage": "Stage A: Dex3 DiT source policy",
     "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage B: retargeting only (grasp frame)",
-    "outcome": "SUCCESS"
+    "stage": "Stage B: DiT translator only",
+    "outcome": "DROPPED (lift)"
    },
    {
-    "stage": "Stage C: + PPO residual (seed 0)",
+    "stage": "Stage C: last layers fine-tuned (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -328,15 +328,15 @@
   "seed": 1000002,
   "panels": [
    {
-    "stage": "Stage A: Dex3 source policy",
+    "stage": "Stage A: Dex3 DiT source policy",
     "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage B: retargeting only (grasp frame)",
+    "stage": "Stage B: DiT translator only",
     "outcome": "DROPPED (lift)"
    },
    {
-    "stage": "Stage C: + PPO residual (seed 0)",
+    "stage": "Stage C: last layers fine-tuned (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -347,15 +347,15 @@
   "seed": 1000000,
   "panels": [
    {
-    "stage": "Stage A: Dex3 source policy",
+    "stage": "Stage A: Dex3 DiT source policy",
     "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage B: retargeting only (grasp frame)",
+    "stage": "Stage B: DiT translator only",
     "outcome": "FAILED (stuck in reach)"
    },
    {
-    "stage": "Stage C: + PPO residual (seed 0)",
+    "stage": "Stage C: last layers fine-tuned (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -366,16 +366,16 @@
   "seed": 1000001,
   "panels": [
    {
-    "stage": "Stage A: Dex3 source policy",
+    "stage": "Stage A: Dex3 DiT source policy",
     "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage B: retargeting only (grasp frame)",
+    "stage": "Stage B: DiT translator only",
+    "outcome": "FAILED (stuck in reach)"
+   },
+   {
+    "stage": "Stage C: last layers fine-tuned (seed 0)",
     "outcome": "DROPPED (lift)"
-   },
-   {
-    "stage": "Stage C: + PPO residual (seed 0)",
-    "outcome": "SUCCESS"
    }
   ]
  },
@@ -385,16 +385,16 @@
   "seed": 1000002,
   "panels": [
    {
-    "stage": "Stage A: Dex3 source policy",
+    "stage": "Stage A: Dex3 DiT source policy",
     "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage B: retargeting only (grasp frame)",
+    "stage": "Stage B: DiT translator only",
+    "outcome": "FAILED (stuck in reach)"
+   },
+   {
+    "stage": "Stage C: last layers fine-tuned (seed 0)",
     "outcome": "DROPPED (lift)"
-   },
-   {
-    "stage": "Stage C: + PPO residual (seed 0)",
-    "outcome": "SUCCESS"
    }
   ]
  },
@@ -404,15 +404,15 @@
   "seed": 1000000,
   "panels": [
    {
-    "stage": "Stage A: Dex3 source policy",
+    "stage": "Stage A: Dex3 DiT source policy",
     "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage B: retargeting only (grasp frame)",
-    "outcome": "FAILED (stuck in place)"
+    "stage": "Stage B: DiT translator only",
+    "outcome": "FAILED (stuck in grasp_R)"
    },
    {
-    "stage": "Stage C: + PPO residual (seed 0)",
+    "stage": "Stage C: last layers fine-tuned (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -423,16 +423,16 @@
   "seed": 1000001,
   "panels": [
    {
-    "stage": "Stage A: Dex3 source policy",
+    "stage": "Stage A: Dex3 DiT source policy",
     "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage B: retargeting only (grasp frame)",
-    "outcome": "FAILED (stuck in grasp_R)"
+    "stage": "Stage B: DiT translator only",
+    "outcome": "FAILED (stuck in reach)"
    },
    {
-    "stage": "Stage C: + PPO residual (seed 0)",
-    "outcome": "SUCCESS"
+    "stage": "Stage C: last layers fine-tuned (seed 0)",
+    "outcome": "FAILED (stuck in place)"
    }
   ]
  },
@@ -442,15 +442,15 @@
   "seed": 1000002,
   "panels": [
    {
-    "stage": "Stage A: Dex3 source policy",
+    "stage": "Stage A: Dex3 DiT source policy",
     "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage B: retargeting only (grasp frame)",
+    "stage": "Stage B: DiT translator only",
     "outcome": "FAILED (stuck in reach)"
    },
    {
-    "stage": "Stage C: + PPO residual (seed 0)",
+    "stage": "Stage C: last layers fine-tuned (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -461,15 +461,15 @@
   "seed": 1000000,
   "panels": [
    {
-    "stage": "Stage A: Dex3 source policy",
+    "stage": "Stage A: Dex3 DiT source policy",
     "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage B: retargeting only (grasp frame)",
-    "outcome": "FAILED (stuck in reach)"
+    "stage": "Stage B: DiT translator only",
+    "outcome": "DROPPED (release_R)"
    },
    {
-    "stage": "Stage C: + PPO residual (seed 0)",
+    "stage": "Stage C: last layers fine-tuned (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -480,16 +480,16 @@
   "seed": 1000001,
   "panels": [
    {
-    "stage": "Stage A: Dex3 source policy",
-    "outcome": "SUCCESS"
-   },
-   {
-    "stage": "Stage B: retargeting only (grasp frame)",
+    "stage": "Stage A: Dex3 DiT source policy",
     "outcome": "FAILED (stuck in reach)"
    },
    {
-    "stage": "Stage C: + PPO residual (seed 0)",
+    "stage": "Stage B: DiT translator only",
     "outcome": "SUCCESS"
+   },
+   {
+    "stage": "Stage C: last layers fine-tuned (seed 0)",
+    "outcome": "FAILED (stuck in place)"
    }
   ]
  },
@@ -499,15 +499,15 @@
   "seed": 1000002,
   "panels": [
    {
-    "stage": "Stage A: Dex3 source policy",
+    "stage": "Stage A: Dex3 DiT source policy",
     "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage B: retargeting only (grasp frame)",
-    "outcome": "FAILED (stuck in reach)"
+    "stage": "Stage B: DiT translator only",
+    "outcome": "DROPPED (reach)"
    },
    {
-    "stage": "Stage C: + PPO residual (seed 0)",
+    "stage": "Stage C: last layers fine-tuned (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -518,16 +518,16 @@
   "seed": 1000000,
   "panels": [
    {
-    "stage": "Stage A: Dex3 source policy",
+    "stage": "Stage A: Dex3 DiT source policy",
+    "outcome": "FAILED (stuck in grasp_R)"
+   },
+   {
+    "stage": "Stage B: DiT translator only",
     "outcome": "DROPPED (lift)"
    },
    {
-    "stage": "Stage B: retargeting only (grasp frame)",
-    "outcome": "DROPPED (lift)"
-   },
-   {
-    "stage": "Stage C: + PPO residual (seed 0)",
-    "outcome": "DROPPED (lift)"
+    "stage": "Stage C: last layers fine-tuned (seed 0)",
+    "outcome": "SUCCESS"
    }
   ]
  },
@@ -537,15 +537,15 @@
   "seed": 1000001,
   "panels": [
    {
-    "stage": "Stage A: Dex3 source policy",
+    "stage": "Stage A: Dex3 DiT source policy",
     "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage B: retargeting only (grasp frame)",
-    "outcome": "SUCCESS"
+    "stage": "Stage B: DiT translator only",
+    "outcome": "FAILED (stuck in grasp_R)"
    },
    {
-    "stage": "Stage C: + PPO residual (seed 0)",
+    "stage": "Stage C: last layers fine-tuned (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -556,16 +556,16 @@
   "seed": 1000002,
   "panels": [
    {
-    "stage": "Stage A: Dex3 source policy",
-    "outcome": "DROPPED (reach)"
+    "stage": "Stage A: Dex3 DiT source policy",
+    "outcome": "FAILED (stuck in reach)"
    },
    {
-    "stage": "Stage B: retargeting only (grasp frame)",
+    "stage": "Stage B: DiT translator only",
+    "outcome": "FAILED (stuck in reach)"
+   },
+   {
+    "stage": "Stage C: last layers fine-tuned (seed 0)",
     "outcome": "FAILED (stuck in grasp_R)"
-   },
-   {
-    "stage": "Stage C: + PPO residual (seed 0)",
-    "outcome": "DROPPED (lift)"
    }
   ]
  },
@@ -575,16 +575,16 @@
   "seed": 1000000,
   "panels": [
    {
-    "stage": "Stage A: Dex3 source policy",
+    "stage": "Stage A: Dex3 DiT source policy",
     "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage B: retargeting only (grasp frame)",
+    "stage": "Stage B: DiT translator only",
+    "outcome": "DROPPED (reach)"
+   },
+   {
+    "stage": "Stage C: last layers fine-tuned (seed 0)",
     "outcome": "DROPPED (lift)"
-   },
-   {
-    "stage": "Stage C: + PPO residual (seed 0)",
-    "outcome": "SUCCESS"
    }
   ]
  },
@@ -594,15 +594,15 @@
   "seed": 1000001,
   "panels": [
    {
-    "stage": "Stage A: Dex3 source policy",
+    "stage": "Stage A: Dex3 DiT source policy",
     "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage B: retargeting only (grasp frame)",
-    "outcome": "SUCCESS"
+    "stage": "Stage B: DiT translator only",
+    "outcome": "FAILED (stuck in reach)"
    },
    {
-    "stage": "Stage C: + PPO residual (seed 0)",
+    "stage": "Stage C: last layers fine-tuned (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -613,16 +613,16 @@
   "seed": 1000002,
   "panels": [
    {
-    "stage": "Stage A: Dex3 source policy",
-    "outcome": "SUCCESS"
-   },
-   {
-    "stage": "Stage B: retargeting only (grasp frame)",
+    "stage": "Stage A: Dex3 DiT source policy",
     "outcome": "DROPPED (both_hold)"
    },
    {
-    "stage": "Stage C: + PPO residual (seed 0)",
-    "outcome": "DROPPED (lift)"
+    "stage": "Stage B: DiT translator only",
+    "outcome": "FAILED (stuck in grasp_R)"
+   },
+   {
+    "stage": "Stage C: last layers fine-tuned (seed 0)",
+    "outcome": "SUCCESS"
    }
   ]
  },
@@ -632,16 +632,16 @@
   "seed": 1000000,
   "panels": [
    {
-    "stage": "Stage A: Dex3 source policy",
+    "stage": "Stage A: Dex3 DiT source policy",
     "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage B: retargeting only (grasp frame)",
-    "outcome": "DROPPED (lift)"
+    "stage": "Stage B: DiT translator only",
+    "outcome": "FAILED (stuck in reach)"
    },
    {
-    "stage": "Stage C: + PPO residual (seed 0)",
-    "outcome": "DROPPED (lift)"
+    "stage": "Stage C: last layers fine-tuned (seed 0)",
+    "outcome": "DROPPED (both_hold)"
    }
   ]
  },
@@ -651,15 +651,15 @@
   "seed": 1000001,
   "panels": [
    {
-    "stage": "Stage A: Dex3 source policy",
+    "stage": "Stage A: Dex3 DiT source policy",
     "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage B: retargeting only (grasp frame)",
-    "outcome": "FAILED (stuck in reach)"
+    "stage": "Stage B: DiT translator only",
+    "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage C: + PPO residual (seed 0)",
+    "stage": "Stage C: last layers fine-tuned (seed 0)",
     "outcome": "SUCCESS"
    }
   ]
@@ -670,15 +670,15 @@
   "seed": 1000002,
   "panels": [
    {
-    "stage": "Stage A: Dex3 source policy",
+    "stage": "Stage A: Dex3 DiT source policy",
     "outcome": "SUCCESS"
    },
    {
-    "stage": "Stage B: retargeting only (grasp frame)",
-    "outcome": "FAILED (stuck in reach)"
+    "stage": "Stage B: DiT translator only",
+    "outcome": "DROPPED (lift)"
    },
    {
-    "stage": "Stage C: + PPO residual (seed 0)",
+    "stage": "Stage C: last layers fine-tuned (seed 0)",
     "outcome": "SUCCESS"
    }
   ]

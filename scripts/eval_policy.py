@@ -91,8 +91,14 @@ class SourceAgent(Agent):
         from policies.mlp import MLPPolicy
         import torch
         torch.set_num_threads(1)
-        self.pol = MLPPolicy.load(ckpt)
+        from policies.chunk_dit import load_source
+        self.pol = load_source(ckpt)
         assert self.pol.meta["hand"] == hand, f"source policy is for {self.pol.meta['hand']}, env is {hand}"
+
+    def reset(self, env):
+        self.env = env
+        if hasattr(self.pol, "reset"):                  # DiT source: history + action queue per episode
+            self.pol.reset(int(getattr(self, "seed", 0)))
 
     def act(self, obs):
         return self.pol.act(obs)
@@ -116,7 +122,7 @@ class ExpertAgent(Agent):
 
 
 def _load_stage_agents():
-    for mod in ("policies.retarget", "policies.residual"):
+    for mod in ("policies.retarget", "policies.residual", "policies.headswap", "policies.chunk_dit"):
         try:
             m = __import__(mod, fromlist=["STAGE_AGENTS"])
         except ImportError:

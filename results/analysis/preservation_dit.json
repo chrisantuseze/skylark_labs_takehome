@@ -1,0 +1,72 @@
+{
+ "source": "checkpoints/dex3_source_dit.pt",
+ "fine_tuned": "checkpoints/revo2_dit_dppo_tdit/policy.pt",
+ "weights": {
+  "pos": {
+   "params": 4096,
+   "identical": true,
+   "rel_change": 0.0
+  },
+  "obs_mean": {
+   "params": 137,
+   "identical": true,
+   "rel_change": 0.0
+  },
+  "obs_std": {
+   "params": 137,
+   "identical": true,
+   "rel_change": 0.0
+  },
+  "enc": {
+   "params": 203520,
+   "identical": true,
+   "rel_change": 0.0
+  },
+  "temb": {
+   "params": 131584,
+   "identical": true,
+   "rel_change": 0.0
+  },
+  "inp": {
+   "params": 6912,
+   "identical": true,
+   "rel_change": 0.0
+  },
+  "blocks.0": {
+   "params": 1183488,
+   "identical": true,
+   "rel_change": 0.0
+  },
+  "blocks.1": {
+   "params": 1183488,
+   "identical": true,
+   "rel_change": 0.0
+  },
+  "blocks.2": {
+   "params": 1183488,
+   "identical": false,
+   "rel_change": 0.023342942415107783
+  },
+  "blocks.3": {
+   "params": 1183488,
+   "identical": false,
+   "rel_change": 0.02349343842374673
+  },
+  "ada_f": {
+   "params": 131584,
+   "identical": false,
+   "rel_change": 0.02507777740222956
+  },
+  "out": {
+   "params": 6682,
+   "identical": false,
+   "rel_change": 0.03624238605754438
+  }
+ },
+ "behaviour": {
+  "palm_share": 0.2592669129371643,
+  "finger_share": 0.04208122193813324,
+  "total_share": 0.09174475818872452,
+  "chunks": 783
+ }
+}

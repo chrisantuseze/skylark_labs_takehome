@@ -80,7 +80,8 @@ class ResidualRevo2Env(gym.Env):
         torch.set_num_threads(1)
         self.env = HandoverEnv("revo2")
         self.rt = Retargeter(self.env, **(retarget_kw or {"mode": "chain"}))
-        self.src = MLPPolicy.load(source_ckpt)
+        from policies.chunk_dit import load_source
+        self.src = load_source(source_ckpt)
         self.config = config
         self.nh = self.env.n_hand
         L = self.env.obs_layout()
@@ -110,8 +111,11 @@ class ResidualRevo2Env(gym.Env):
         opts = dict(options or {})
         if self.config is not None:
             opts.setdefault("config", self.config)
-        obs, info = self.env.reset(seed=int(self._rng.integers(2**31)) if seed is None else seed, options=opts)
+        ep_seed = int(self._rng.integers(2**31)) if seed is None else seed
+        obs, info = self.env.reset(seed=ep_seed, options=opts)
         self.rt.reset()
+        if hasattr(self.src, "reset"):
+            self.src.reset(ep_seed)
         self._prev_res = np.zeros(self.action_space.shape, np.float32)
         return self._residual_obs(obs), info
 
@@ -153,7 +157,8 @@ class ResidualAgent:
         torch.set_num_threads(1)
         assert hand == "revo2"
         import pathlib, pickle
-        self.src = MLPPolicy.load(ckpt)
+        from policies.chunk_dit import load_source
+        self.src = load_source(ckpt)
         # residual: one checkpoint directory, or a list of them (ensemble: the corrections are averaged)
         dirs = [pathlib.Path(r) for r in (residual if isinstance(residual, (list, tuple)) else [residual])]
         rdir = dirs[0]
@@ -186,6 +191,8 @@ class ResidualAgent:
             if self.variant["no_source"]:
                 self.scale = np.ones_like(self.scale)
         self.rt.reset()
+        if hasattr(self.src, "reset"):                    # DiT source: history + action queue per episode
+            self.src.reset(int(getattr(self, "seed", 0)))
 
     def act(self, obs):
         if self.variant["no_source"]:

@@ -108,7 +108,8 @@ def chain_point(chain: list[np.ndarray], k: float, sq: float = 0.0) -> np.ndarra
 class Retargeter:
     def __init__(self, env_tgt: HandoverEnv, mode: str = "opt", rp: str = "follow", depth_offset: float | None = None,
                  contact_aware: bool = False, grip_offset: float = 0.0, palm_offset=None,
-                 hold_offset=None, held_object: bool = False, echo_free: bool = False, grasp_frame: bool = False):
+                 hold_offset=None, held_object: bool = False, echo_free: bool = False, grasp_frame: bool = False,
+                 hold_frame: str = "configs/dex3_hold_frame.json"):
         import json, pathlib
         assert env_tgt.hand == "revo2"
         self.env = env_tgt
@@ -144,7 +145,7 @@ class Retargeter:
         self.grasp_frame = grasp_frame
         self.gf = {s: None for s in SIDES}
         if held_object or grasp_frame:
-            hf = json.loads((pathlib.Path(__file__).resolve().parents[1] / "configs" / "dex3_hold_frame.json").read_text())
+            hf = json.loads((pathlib.Path(__file__).resolve().parents[1] / hold_frame).read_text())   # per-source calibration
             self.held = {s: (np.array(hf[s]["pos"]), np.array(hf[s]["rot"])) for s in SIDES}
             self.held_q = {s: np.array(hf[s]["hand_q"]) for s in SIDES}
         # free-space hand state: with no fingertip contact a position-servoed Dex3 hand sits at its
@@ -336,16 +337,18 @@ class RetargetAgent:
     """Stage B: frozen Dex3 source policy + retargeting layer, no fine-tuning."""
 
     def __init__(self, hand, ckpt, mode="opt", rp="follow", depth_offset=None, contact_aware=False, grip_offset=0.0,
-                 palm_offset=None, hold_offset=None, held_object=False, echo_free=False, grasp_frame=False, **kw):
+                 palm_offset=None, hold_offset=None, held_object=False, echo_free=False, grasp_frame=False,
+                 hold_frame="configs/dex3_hold_frame.json", **kw):
         import torch
         from policies.mlp import MLPPolicy
         torch.set_num_threads(1)
         assert hand == "revo2"
-        self.pol = MLPPolicy.load(ckpt)
+        from policies.chunk_dit import load_source
+        self.pol = load_source(ckpt)
         assert self.pol.meta["hand"] == "dex3"
         self.kw = dict(mode=mode, rp=rp, depth_offset=depth_offset, contact_aware=contact_aware, grip_offset=grip_offset,
                        palm_offset=palm_offset, hold_offset=hold_offset, held_object=held_object,
-                       echo_free=echo_free, grasp_frame=grasp_frame)
+                       echo_free=echo_free, grasp_frame=grasp_frame, hold_frame=hold_frame)
         self.rt = None
 
     def reset(self, env):
@@ -353,6 +356,8 @@ class RetargetAgent:
         if self.rt is None:
             self.rt = Retargeter(env, **self.kw)
         self.rt.reset()
+        if hasattr(self.pol, "reset"):                    # DiT source: history + action queue per episode
+            self.pol.reset(int(getattr(self, "seed", 0)))
 
     def act(self, obs):
         return self.rt.action_to_target(self.pol.act(self.rt.obs_to_source(obs)))

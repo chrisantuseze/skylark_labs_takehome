@@ -1,21 +1,15 @@
 ---
 title: "Assignment 2: Bottle into a holder with a GR00T / SONIC stack on G1 + Revo2 Touch"
 subtitle: "Technical pipeline: low-data fine-tuning and sim-to-real transfer"
-date: "December 2026"
 ---
 
 ## Summary
 
 The new capability is **bimanual bottle insertion**. The right hand picks a bottle up from the table and hands it to the left hand. The left hand turns it upright and lowers it into a tube holder with 4–8 mm of radial clearance. Compared with the Assignment 1 handover, the task adds two skills: in-hand reorientation, and a contact-rich insertion where touch matters.
 
-The control stack is used as NVIDIA releases it:
+The control stack is used as NVIDIA releases it: **GR00T N1.7-3B** plans action chunks from camera, language and proprioception, and **GEAR-SONIC** turns its motion tokens into 29 body joint targets at 50 Hz and keeps the robot balanced. The one structural change is the hands: the released G1 + SONIC embodiment has 7-joint Dex3 hands, while the Revo2 has 6 actuated joints and fingertip touch. We keep that embodiment and its pretrained encoders, remap the hand dimensions and add touch, and add a small tactile hand controller.
 
-- **GR00T N1.7-3B** (System 2) plans action chunks from camera, language and proprioception.
-- **GEAR-SONIC** (System 1) turns its 64-D motion tokens into 29 body joint targets at 50 Hz and keeps the robot balanced.
-
-The one structural change is the hands. The released G1 + SONIC action space carries 7 joints per hand, the size of the Dex3. The Revo2 has 6 actuated joints and fingertip touch. We keep the G1 + SONIC embodiment and its pretrained encoders, remap the hand dimensions onto the Revo2 and add touch, and add a small tactile hand controller.
-
-Training uses mostly simulation. Synthetic episodes are generated from 20 simulated teleoperation demos and mixed with about 70 real teleoperation demos. Only the action head and the embodiment encoders are fine-tuned; the vision-language model and SONIC stay frozen. Hardware validation runs in six gated stages, each with an explicit pass criterion.
+Training is mostly in simulation: episodes generated from 20 simulated teleoperation demos, mixed with about 70 real ones. Only the action head and the embodiment encoders are fine-tuned; the vision-language model and SONIC stay frozen. Hardware validation runs in six gated stages, each with an explicit pass criterion.
 
 ## 1. Chosen task
 
@@ -29,22 +23,22 @@ Training uses mostly simulation. Synthetic episodes are generated from 20 simula
 
 **Why this task.**
 
-- **The new skills are bounded.** The first half is the handover, which Assignment 1 shows this robot can do. The new parts, turning the bottle upright and inserting it with millimetre clearance, are hard for exactly the reasons the assignment cares about. The policy has to use the Revo2's opposable thumb to hold a rotating object, and it needs touch to feel contact with the holder rim.
-- **It is measurable.** Success, tilt, contact forces and the failure mode are all measurable in simulation and on hardware.
+- **The new skills are bounded.** The first half is the handover, which Assignment 1 shows this robot can do. The new parts need exactly what the Revo2 adds: its opposable thumb to hold a rotating bottle, and touch to feel the holder rim.
+- **It is measurable** in simulation and on hardware: success, tilt, contact forces and the failure mode.
 
 ## 2. System architecture
 
-![System architecture. Top: offline data and training. The 20 simulated teleoperation demos are multiplied by the synthetic-data step; real demos go into the training mix directly. Middle: the deployed stack. Fine-tuning trains only the embodiment encoders and the DiT head. Colour shows what is frozen, new or fine-tuned.](assignment2_architecture.png){width=94%}
+![System architecture. Top: offline data and training. The 20 simulated teleoperation demos are multiplied by the synthetic-data step; real demos go into the training mix directly. Middle: the deployed stack. Fine-tuning trains only the embodiment encoders and the DiT head. Colour shows what is frozen, new or fine-tuned.](assignment2_architecture.png){width=90%}
 
 **Control stack.**
 
 - **Observations:** the G1 head RGB-D camera, a task prompt ("put the bottle in the holder"), the 29 body joint positions, 2 × 6 Revo2 joint positions, and 2 × 5 fingertip normal forces.
 - **GR00T N1.7** outputs action chunks (horizon 40 in the N1.7 default configuration). Each step is a 64-D SONIC motion token plus 2 × 6 Revo2 joint targets.
 - **GEAR-SONIC** decodes the token into 29 body joint targets at 50 Hz. It runs unchanged: the robot stands and SONIC owns balance. In NVIDIA's SONIC workflow the VLA re-plans at about 2.5 Hz while SONIC runs at 50 Hz.
-- **Hand controller (new, about 100 Hz, not learned):** passes the VLA's hand targets through, with one reflex. If tactile slip is detected (tangential force rising, or normal force dropping on a loaded finger), it tightens the grip along the current closing direction, up to a force cap. The handover and the reorientation are where the grip is most likely to slip. A chunk is executed without looking at the scene until the next re-plan, so the policy alone reacts to a slip late; the reflex covers that gap.
+- **Hand controller (new, about 100 Hz, not learned):** passes the VLA's hand targets through, with one reflex. If touch shows a slip (normal force dropping on a loaded finger), it tightens the grip, up to a force cap. A chunk runs without feedback until the next re-plan, so the policy alone reacts to a slip late; the reflex covers that gap.
 - **Safety supervisor:** sits between all commands and the robot (§7).
 
-**Plant.** Training and synthetic data run in Isaac Lab, which SONIC is trained in. A MuJoCo sim-to-sim check uses the Assignment 1 Revo2 assets; SONIC ships a MuJoCo sim-to-sim path. The real robot runs SONIC on the onboard Jetson and the VLA on a GPU server over Ethernet. Sim and real present the same interface, so the same evaluation harness runs on both.
+**Plant.** Training and synthetic data run in Isaac Lab, which SONIC is trained in; a MuJoCo check reuses the Assignment 1 Revo2 assets (§7). The real robot runs SONIC on the onboard Jetson and the VLA on a GPU server. Sim and real share one interface, so one evaluation harness runs on both.
 
 ## 3. Pretrained GR00T / SONIC adaptation strategy
 
@@ -67,66 +61,49 @@ Training uses mostly simulation. Synthetic episodes are generated from 20 simula
 | Control frequency | Embodiment-dependent; about 2.5 Hz re-planning in the SONIC workflow | 50 Hz |
 | Task distribution | About 20 k hours of egocentric human video plus robot demonstrations across many manipulation tasks | Large-scale human motion capture retargeted to the G1: tracking of whole-body motion, not manipulation |
 
-Other open-source components, pinned like the checkpoints: Isaac Lab 3.1 with Mimic / AutoData (BSD-3), Cosmos-Transfer (NVIDIA Open Model License), the LeRobot v2.1 data format (Apache-2.0), and the PICO teleoperation client from the SONIC repository.
+Also pinned: Isaac Lab 3.1 with Mimic / AutoData (BSD-3), Cosmos-Transfer (NVIDIA Open Model License), LeRobot v2.1 (Apache-2.0) and the SONIC PICO teleoperation client.
 
-The `UNITREE_G1_SONIC` embodiment tag is the documented collect → fine-tune → deploy path for the G1 with SONIC.
-
-**Reusing the embodiment encoders.** GR00T maps each embodiment's state and action into its shared token space with small embodiment-specific MLPs: a state encoder, an action encoder and an action decoder (GR00T N1 paper). Those for `UNITREE_G1_SONIC` are already trained for this robot's body. N1.7 pads state and action to a fixed maximum size, so we keep that embodiment and its weights rather than registering a new one:
+**Reusing the embodiment encoders.** GR00T maps each embodiment's state and action into its shared token space with small embodiment-specific MLPs: a state encoder, an action encoder and an action decoder. Those for `UNITREE_G1_SONIC` are already trained for this robot, and N1.7 pads state and action to a fixed size, so we keep that embodiment and its weights:
 
 - **Body:** the 64-D token and 29 body joints are identical, so those weights carry over unchanged.
 - **Hands:** each Revo2 joint is written into the Dex3 hand slot it corresponds to, using the Assignment 1 joint correspondence. The seventh slot is held at its mean value. The decoder's hand outputs are mapped back to the 6 Revo2 joints the same way.
 - **Touch:** the 2 × 5 fingertip forces fill unused, zero-padded state slots. Their encoder weights start near zero, so the pretrained behaviour is unchanged at the start of fine-tuning.
 
-This warm start keeps more of the pretrained policy and needs less data than training new encoders, and it reuses the Assignment 1 correspondence as the initialisation. If it proves impractical in the N1.7 code, the fallback is `NEW_EMBODIMENT` with its own `modality.json` and freshly trained encoders.
-
-Existing G1 + SONIC datasets recorded with 7-joint hands can still join the training mix: the Assignment 1 retargeting layer maps the 7 hand joints onto the 6 Revo2 joints. That data teaches arm and body motion; only Revo2 data teaches the grasp itself.
+This warm start keeps more of the pretrained policy and needs less data than new encoders. Assignment 1 is a warning about the alternative: new input and output layers on a pretrained policy broke the behaviour it relied on, and RL fine-tuning never recovered a single success. If it proves impractical in the N1.7 code, the fallback is `NEW_EMBODIMENT` with its own `modality.json` and freshly trained encoders.
 
 **Comparisons** (the same three-stage logic as Assignment 1). Every variant is evaluated on the same configurations:
 
 - the scripted privileged controller (sim upper bound);
-- a small per-step state-based policy (the Assignment 1 source architecture) trained on the same mix in simulation. It checks that the chunked flow head earns its cost: a flow head needs more data, and especially more recovery data, before it beats a simple regressor on a task like this;
+- the Assignment 1 architecture: a small flow-matching DiT (5 M parameters) on privileged object state, trained on the same mix in simulation. It checks that the 3B vision-language model earns its cost over a policy that is told where the bottle and holder are;
 - fine-tuning on real data only;
 - real + synthetic, without touch;
 - the full pipeline.
 
-This isolates the value of the synthetic data and of tactile sensing. If the frozen vision fails on the holder (M6 shows misaligned insertions), the next step is to unfreeze the top vision layers. Adapters are a fallback; the repo does not document LoRA, so we would have to add it.
+This isolates the value of the synthetic data and of tactile sensing. If the frozen vision fails on the holder (M6 shows misaligned insertions), the next step is to unfreeze the top vision layers.
 
 ## 4. Simulation fine-tuning strategy
 
-1. **Assets.** Replace the G1's hands with the Revo2 in Isaac Lab: kinematics, collision, inertia and actuator limits, as in Assignment 1 §1.2. Model the fingertip pads as contact sensors that report the normal force per finger, the same 5 channels per hand the real hand will provide after calibration. Sim and real then expose the same touch signal.
+1. **Assets.** No published Isaac Lab Revo2 asset exists, so we build one from the BrainCo URDF, as in Assignment 1, and check it against bench measurements: kinematics, collision, inertia and actuator limits. Model the fingertip pads as contact sensors that report the normal force per finger, the same 5 channels per hand the real hand will provide after calibration. Sim and real then expose the same touch signal.
 2. **Behaviour cloning fine-tune.** Fine-tune GR00T (`launch_finetune.py`) on the co-training mix (§5) for about 20 k steps (the documented SONIC recipe, 4+ GPUs).
 3. **Closed-loop correction.** Behaviour cloning alone drifts during long contact phases. A privileged state-based teacher trained with PPO in Isaac Lab labels the states the student actually visits (DAgger). Two Assignment 1 findings shaped this step:
-   - a bounded, zero-initialised correction on a frozen base kept the source behaviour intact;
-   - expressing the object in the grasp frame was what made the hand transfer work.
+   - fine-tuning only the later layers of a flow policy, with its early layers frozen, recovered the source's performance on the new hands while changing its commands by only 9%; RL fine-tuning of a flow head is practical with DPPO;
+   - expressing the object in the grasp frame was what made the hand transfer work, and that mapping had to be calibrated for each source policy.
 
-   So the teacher sees the bottle pose in the palm frame, and DAgger labels are only added for the phases where the student's success is lowest (M6).
+   So the teacher sees the bottle pose in the palm frame, and DAgger labels are only added for the phases where the student's success is lowest (M6). The teacher is a small Gaussian policy on privileged state, so it is trained with ordinary PPO.
 
-   The teacher must be memoryless: its label has to be a function of the current state only. A scripted controller with stage timers, retry counters or stored references gives wrong labels in the states the student reaches on its own, and DAgger then makes the student worse. Assignment 1 hit this: a memoryless rewrite of the scripted expert lost too much performance, and what worked was intervention-style DAgger, where the expert takes over from the student and only the expert's own steps are labelled. A PPO policy is memoryless by construction, which is one reason the teacher here is learned rather than scripted; intervention-style labelling remains the fallback.
-4. **Domain randomisation:**
+   The teacher's label must depend on the current state only. In Assignment 1 a scripted expert with stage timers gave wrong labels in the student's own states; a PPO teacher avoids this by construction, and intervention-style DAgger (the expert takes over and only its steps are labelled) is the fallback.
+4. **Optional RL on GR00T itself (DPPO).** If DAgger plateaus below the teacher, fine-tune the DiT action head directly on the task reward in simulation. A flow head has no action likelihood for PPO, so this uses DPPO (Ren et al., 2025): the last denoising steps are made Gaussian and the PPO ratio is computed from them. As in Assignment 1, only the head's later layers are trained, the VLM stays frozen, the force penalty stays in the reward, and checkpoints are chosen on a validation set.
+5. **Domain randomisation:**
    - bottle size, mass and friction;
    - holder pose (±10 × 15 cm), holder clearance (5–8 mm in training) and table height (±3 cm);
    - actuator gains (±20%) and hand speed;
    - control latency (0–60 ms) and tactile noise and bias;
    - camera pose (±1 cm, ±2°), lighting and textures, and distractor objects.
 
-   Latency is randomised because of Assignment 1: a 40 ms delay cut the source policy from 97% to 9%. The fine-tuned policy held 72%.
-5. **Evaluation in simulation.** Six configurations, each run over many seeds and reported in aggregate:
-   - C1 nominal;
-   - C2 holder pose shift;
-   - C3 physics shift (friction, mass, gains, +40 ms latency);
-   - C4 held-out bottles;
-   - C5 held-out 4 mm clearance;
-   - C6 visual shift.
+   Latency is randomised because of Assignment 1: a 40 ms delay cut the source policy from 92% to 44%, and the fine-tuned policy held 62%.
+6. **Evaluation in simulation.** Six configurations, each over many seeds: C1 nominal, C2 holder pose shift, C3 physics shift (friction, mass, gains, +40 ms latency), C4 held-out bottles, C5 held-out 4 mm clearance, C6 visual shift. Metrics: M1 success; M2 wrist tracking error and bottle-axis error at insertion; M3 falls, drops, rim strikes above a force threshold and joint-limit hits; M4 completion time and control rates; M5 teleop hours, sim episodes and GPU hours; M6 failure categories (grasp miss, handover drop, slip in reorientation, jam at the rim, topple on release).
 
-   Metrics M1–M6, mapped to this task:
-   - M1: success;
-   - M2: wrist tracking error against the SONIC command, and bottle-axis error at the moment of insertion;
-   - M3: falls, drops, holder-rim strikes above a force threshold, and joint-limit hits;
-   - M4: completion time and the control rates achieved;
-   - M5: teleop hours, sim episodes, GPU hours;
-   - M6: failure categories (grasp miss, handover drop, slip in reorientation, jam at the rim, topple on release).
-
-**Compute (planning estimate).** About 20 k fine-tuning steps on 4–8 H100-class GPUs (one to two days including DAgger rounds), plus about one GPU-day for the PPO teacher. Synthetic generation runs in parallel Isaac Lab environments.
+**Compute (planning estimate).** About 20 k fine-tuning steps on 4–8 H100-class GPUs (one to two days including DAgger rounds), plus about one GPU-day for the PPO teacher, and one to two more days if the optional DPPO step runs. Synthetic generation runs in parallel Isaac Lab environments.
 
 ## 5. Synthetic data generation strategy
 
@@ -140,11 +117,9 @@ This isolates the value of the synthetic data and of tactile sensing. If the fro
 
 - **Per-arm segments.** Each arm follows its own sequence of reference frames: the right hand works relative to the bottle's starting pose, and the left hand relative to the bottle at the moment it takes it, then relative to the holder. One shared frame per segment breaks the handover.
 - **Source selection.** Hand commands are replayed as recorded, so a grip recorded on a thick bottle does not close on a thin one. Each new scene draws its source demo from the few seeds closest in bottle size.
-- **Smooth joins.** Transformed segments do not meet exactly, so position and orientation are interpolated across each boundary.
-- **Same timing at record and replay.** The replay is open-loop, so the seed demos and their replays use the same control delay. Robustness to latency comes from randomisation in the teacher and DAgger data, not from generated episodes.
-- **Expect a modest yield.** Open-loop replay fails often, mostly by dropping the bottle in the handover, so the attempt budget is several times the target count.
+- **Modest yield.** Open-loop replay often drops the bottle in the handover, so the attempt budget is several times the target count.
 
-Replicated clean demos teach the nominal motion but not recovery. A policy trained on them alone tends to fail on the first drift it has never seen. That is why the noisy teacher rollouts and the real recovery demos (§6) are part of the mix from the start, not an afterthought.
+Replicated clean demos teach the nominal motion but not recovery, so the noisy teacher rollouts and the real recovery demos (§6) are in the mix from the start.
 
 Every synthetic episode is replayed in simulation. It is kept only if it succeeds, stays under the force limit and is smooth. Video world-model data (GR00T-Dreams: Cosmos Predict + inverse dynamics) is limited to the reach and handover phases. Those are mostly visual, while generated video cannot be trusted for millimetre-scale contact.
 
@@ -184,17 +159,17 @@ That is about 1.5 hours of operator time. The sampling ratio is roughly sim : re
 | Hand controller | ~100 Hz | Onboard |
 | GR00T | Re-plans at ~2.5 Hz | GPU server |
 
-GR00T's measured call time with TensorRT is about 23–25 ms on H100 / RTX PRO 6000, 77 ms on Jetson AGX Thor and 149 ms on Orin. An offboard GPU therefore keeps the whole replan cycle well inside 400 ms. Chunking hides that latency, and training with 0–60 ms randomised delay covers network jitter. A watchdog switches SONIC to a hold-pose command if no fresh chunk arrives within 1 s.
+GR00T's measured call time with TensorRT is about 23–25 ms on H100 / RTX PRO 6000, 77 ms on Jetson AGX Thor and 149 ms on Orin, so an offboard GPU keeps the replan cycle well inside 400 ms. Chunking hides that latency; the 0–60 ms randomised delay covers network jitter. A watchdog switches SONIC to a hold-pose command if no fresh chunk arrives within 1 s.
 
 **Safety limits** (enforced by the supervisor, independent of the learned policy):
 
-- **Grip force:** commanded fingertip force capped at 15 N (the Revo2 is rated to about 50 N).
+- **Grip force:** commanded fingertip force capped at 15 N (the Revo2 is rated to about 50 N). Assignment 1 shows why the cap sits outside the policy: RL fine-tuning learned to stop slips by squeezing, and exceeded 15 N in 47% of episodes against 4% for the source. The PPO teacher's reward therefore also penalises force above the cap.
 - **Joints:** joint and velocity limits at 80% of the hardware values.
 - **Workspace:** a wrist box above the table, so the hands cannot reach the body or under the table.
 - **Fall response:** tactile overload or SONIC fall detection triggers a damped stop.
 - **Operator:** a hardware e-stop, with an operator present for all runs.
 
-**Staged hardware validation.** Each gate must pass before the next stage. S0 is the only check that is not on hardware. All training stays in Isaac Lab; MuJoCo is a second physics engine with a different contact model. A policy that only works in Isaac Lab is exploiting that simulator's contact behaviour and would also fail on the robot, so this check catches it at no hardware cost. NVIDIA ships the same MuJoCo check for SONIC, and the Revo2 MuJoCo model from Assignment 1 already exists. MuJoCo renders differently, so S0 tests physics and control rather than vision.
+**Staged hardware validation.** Each gate must pass before the next stage. S0, the only check off hardware, runs the Isaac Lab policy in MuJoCo, a second physics engine with a different contact model: a policy that only works in Isaac Lab is exploiting its contact behaviour and would fail on the robot too. NVIDIA ships this check for SONIC, and the Revo2 MuJoCo model exists from Assignment 1. It tests physics and control, not vision.
 
 | Stage | Test | Pass criterion |
 |---|---|---|
@@ -209,15 +184,17 @@ GR00T's measured call time with TensorRT is about 23–25 ms on H100 / RTX PRO 6
 
 - **This is a proposed pipeline.** Data volumes, compute and the stage thresholds are planning estimates, to be revised after S0–S2.
 
-- **Tactile gap.** Simulated contact forces are idealised. Reducing touch to calibrated per-finger normal forces, and randomising its noise and bias, limits the gap. If S2 shows it is not enough, touch is dropped from the policy input and kept only in the reflex.
-- **Slow reaction of a chunked policy.** Executing chunks blind between re-plans delays the response to a slip in the handover. Mitigations: the tactile reflex, shorter execution windows during contact phases, and the per-step baseline (§3) as a fallback if the flow head does not catch up.
-- **Revo2 assets.** We found no published Isaac Lab Revo2 asset. We would build it from the BrainCo URDF as in Assignment 1 and check it against bench measurements.
-- **Moving targets.** Versions move quickly (Isaac Lab Mimic is already deprecated in favour of AutoData). The pipeline pins exact tags and checkpoints.
+- **Tactile gap.** Simulated contact forces are idealised; calibrated per-finger normal forces with randomised noise and bias limit the gap. If S2 shows it is not enough, touch is used only in the reflex.
+- **Slow reaction of a chunked policy.** Chunks run blind between re-plans, delaying the response to a slip; the tactile reflex and shorter execution windows in contact phases mitigate it.
 
 ## Sources
 
+\begingroup\footnotesize
+
 - GR00T-WholeBodyControl / GEAR-SONIC: <https://github.com/NVlabs/GR00T-WholeBodyControl>. Docs and VLA workflow: <https://nvlabs.github.io/GR00T-WholeBodyControl/>. Model card: <https://huggingface.co/nvidia/GEAR-SONIC>. Paper: arXiv 2511.07820.
 - Isaac-GR00T (N1.7, fine-tuning, embodiment tags, deployment latency): <https://github.com/NVIDIA/Isaac-GR00T>.
-- Isaac Lab Mimic and its deprecation notice: <https://isaac-sim.github.io/IsaacLab/release/3.1.0/source/features/imitation-learning/teleop_imitation.html>.
+- Isaac Lab Mimic: <https://isaac-sim.github.io/IsaacLab/release/3.1.0/source/features/imitation-learning/teleop_imitation.html>.
 - GR00T-Dreams / Cosmos: <https://developer.nvidia.com/blog/enhance-robot-learning-with-synthetic-trajectory-data-generated-by-world-foundation-models/>.
 - Revo2 Touch specifications (reseller data): <https://www.americansatellite.us/Brainco-Revo2touch-Revo-2-Touch.htm>.
+
+\endgroup

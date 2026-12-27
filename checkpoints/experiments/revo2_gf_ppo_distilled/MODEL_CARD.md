@@ -36,7 +36,7 @@ action removed it scores 0% (`results/eval/ablation_stageC_s0_zero_source.json`)
 - Correction share of the executed action: 0.40 (palm 0.88, fingers 0.27).
 
 ## Limitations
-- Thin objects (rod radius 1.0 cm) are dropped during the two-hand hold. Seed 0 alone handles them, but the averaged correction does not (`docs/FINDINGS.md` §15).
+- Thin objects (rod radius 1.0 cm) are dropped during the two-hand hold. Seed 0 alone handles them, but the averaged correction does not.
 - Object poses closer to the body than the training range fail at reach and grasp (47%).
 - The policy uses privileged object state from the simulator. A real deployment needs a perception estimate; a 1 cm constant bias costs 4 points (`results/ROBUSTNESS.md`).
 - Success falls to 78% with 40 ms of added action latency; this sensitivity is inherited from the source.

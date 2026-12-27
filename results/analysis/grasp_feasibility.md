@@ -1,4 +1,4 @@
-# Day 1 grasp feasibility and morphology findings
+# Grasp feasibility and morphology findings
 
 Reproduce: `OMP_NUM_THREADS=1 python scripts/grasp_feasibility.py {dex3 pinch | revo2 power | revo2 pinch}`
 and `python scripts/fingertip_workspace.py`. Numbers are with vendor-derived actuation (Dex3 PD gains from Unitree; URDF torque and velocity limits enforced). Task object: the 24 cm `bar`, scripted right-hand

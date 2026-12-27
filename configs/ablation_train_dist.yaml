@@ -1,0 +1,34 @@
+# Training distribution itself, on seeds disjoint from training, test (0-2) and validation (10, 11).
+# Used only to score where the head-swap / DiT-clone ablations start; never for the reported method.
+configs:
+  T_train_dist:
+    objects:
+    - bar
+    - plank
+    - rod
+    - thick_rod
+    obj_xy_noise: 0.05
+    obj_yaw_range:
+    - -0.52
+    - 0.52
+    target_noise: 0.04
+    mass_scale:
+    - 0.5
+    - 2.0
+    friction:
+    - 0.6
+    - 1.2
+    actuator_gain_scale:
+    - 0.8
+    - 1.2
+    size_scale:
+    - 0.85
+    - 1.15
+    length_scale:
+    - 0.92
+    - 1.08
+eval:
+  trials_per_config: 50
+  seeds:
+  - 20
+  - 21

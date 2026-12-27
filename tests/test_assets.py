@@ -1,4 +1,4 @@
-"""Asset validation (PLAN.md Day 1, item 1.2). Run: pytest -q tests/test_assets.py"""
+"""Asset validation (assignment item 1.2). Run: pytest -q tests/test_assets.py"""
 import json
 import pathlib
 

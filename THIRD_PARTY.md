@@ -27,7 +27,7 @@ Every external repository, model, and dataset used, with version and license.
 | PyYAML | 6.0.5 | MIT | configs |
 | tqdm | 4.70.2 | MPL-2.0 AND MIT | progress bars |
 | pytest | 9.2.0 | MIT | tests |
-| mink, dex-retargeting, pandas, pyarrow, huggingface_hub | 1.5.0, 0.5.0, 3.1.2, 27.0.0, 2.8.0 | Apache-2.0, MIT, BSD-3-Clause, Apache-2.0, Apache-2.0 | installed by `environment.yml` but **not imported** by any code in this repository. They were candidates on Day 0; retargeting is our own (`policies/retarget.py`) |
+| mink, dex-retargeting, pandas, pyarrow, huggingface_hub | 1.5.0, 0.5.0, 3.1.2, 27.0.0, 2.8.0 | Apache-2.0, MIT, BSD-3-Clause, Apache-2.0, Apache-2.0 | installed by `environment.yml` but **not imported** by any code in this repository. They were candidates at the start; retargeting is our own (`policies/retarget.py`) |
 
 ## What this repository redistributes
 - Our own code, configs, checkpoints, evaluation files and rendered videos.

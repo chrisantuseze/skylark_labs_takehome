@@ -1,0 +1,13 @@
+{
+ "method": "PPO on source weights through the fixed grasp-frame translators (Revo2)",
+ "train_layers": "6,9",
+ "steps": 10000000,
+ "n_envs": 16,
+ "lr": 1e-05,
+ "critic_warmup": 300000,
+ "seed": 0,
+ "trainable_actor_params": 277018,
+ "episodes": 33482,
+ "wall_s": 15850.834316253662,
+ "real_or_teleop_samples": 0
+}

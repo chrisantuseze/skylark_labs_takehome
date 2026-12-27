@@ -1,0 +1,75 @@
+{
+ "name": "dex3_source_dit",
+ "embodiment": "Unitree G1_29DoF (fixed base) + dex3",
+ "obs_dim": 137,
+ "act_dim": 26,
+ "control_hz": 50,
+ "architecture": "flow-matching DiT, 4 blocks x 256, action chunk 16, execute 8, 10 Euler steps",
+ "task": "bimanual handover",
+ "train_config": {
+  "objects": [
+   "bar",
+   "plank",
+   "rod",
+   "thick_rod"
+  ],
+  "obj_xy_noise": 0.05,
+  "obj_yaw_range": [
+   -0.52,
+   0.52
+  ],
+  "target_noise": 0.04,
+  "mass_scale": [
+   0.5,
+   2.0
+  ],
+  "friction": [
+   0.6,
+   1.2
+  ],
+  "actuator_gain_scale": [
+   0.8,
+   1.2
+  ],
+  "size_scale": [
+   0.85,
+   1.15
+  ],
+  "length_scale": [
+   0.92,
+   1.08
+  ]
+ },
+ "method": "BC + takeover DAgger from the scripted expert (same recipe as dex3_source_v3)",
+ "selected_round": 1,
+ "history": [
+  {
+   "round": 0,
+   "samples": 321666,
+   "student_success": 0.8733333333333333
+  },
+  {
+   "round": 1,
+   "samples": 426409,
+   "student_success": 0.9033333333333333
+  },
+  {
+   "round": 2,
+   "samples": 540214,
+   "student_success": 0.8766666666666667
+  },
+  {
+   "round": 3,
+   "samples": 651604,
+   "student_success": 0.8933333333333333
+  }
+ ],
+ "obs_mask_groups": [
+  "arm_q",
+  "arm_qd"
+ ],
+ "samples": 426409,
+ "frozen": true,
+ "wall_s": 6855.555584907532,
+ "sha256": "2eeee2907d76c12c3b3b19b33dccce7afe410f8873b885b09d6063d9f9dc25d7"
+}

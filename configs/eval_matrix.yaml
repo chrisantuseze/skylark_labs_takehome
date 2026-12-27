@@ -1,4 +1,4 @@
-# Evaluation configurations (PLAN.md Day 5). Keys map 1:1 onto envs.handover.TaskConfig.
+# Evaluation configurations (C1-C5). Keys map 1:1 onto envs.handover.TaskConfig.
 # Training uses `train` (C1+C2+C3 ranges, train objects only). C4/C5 are held out of training.
 train:
   objects: [bar, plank, rod, thick_rod]

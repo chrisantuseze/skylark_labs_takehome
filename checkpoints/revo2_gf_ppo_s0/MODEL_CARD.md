@@ -6,7 +6,7 @@ Dex3 source policy so that they work on BrainCo Revo2 Touch hands. It is used wi
 action removed it scores 0% (`results/eval/ablation_stageC_s0_zero_source.json`).
 
 Seed 0 is one of three identical training runs (seeds 0, 1, 2). It was named the exported checkpoint as the
-first run, before any test result existed (`docs/FINDINGS.md` §12, DEVIATIONS L26). The method's result is
+first run, before any test result existed (DEVIATIONS L26). The method's result is
 reported over all three seeds.
 
 | Field | Value |

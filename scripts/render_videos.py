@@ -8,7 +8,7 @@ not picked by outcome).
 Rendering runs on the CPU (Mesa llvmpipe through EGL), so it leaves the GPUs alone.
 
 Usage:
-  OMP_NUM_THREADS=1 python scripts/render_videos.py --set before_after --configs C1_nominal --n 1
+  OMP_NUM_THREADS=1 python scripts/render_videos.py --set appendix_mlp/before_after --configs C1_nominal --n 1
 Output: results/videos/<set>/<config>_ep<i>.mp4
 """
 from __future__ import annotations
@@ -24,16 +24,23 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
-SRC = "checkpoints/dex3_source_v3.pt"
+SRC = "checkpoints/dex3_source_v3.pt"         # MLP source (appendix sets)
+DIT = "checkpoints/dex3_source_dit.pt"        # DiT source (main design)
+TDIT = json.loads((ROOT / "configs" / "translator_dit.json").read_text())
 # panel = (label, agent, hand, ckpt, agent kwargs)
 SETS = {
-    "before_after": [
+    "appendix_mlp/before_after": [
         ("Stage A: Dex3 source policy", "source", "dex3", SRC, {}),
         ("Stage B before: retargeting, joint-state map", "retarget", "revo2", SRC, {"mode": "chain", "contact_aware": True}),
         ("Stage B after: + grasp-frame retargeting", "retarget", "revo2", SRC,
          {"mode": "chain", "contact_aware": True, "grasp_frame": True}),
     ],
-    "stages": [
+    "stages": [   # the main design: DiT source, DiT translator, fine-tuned last layers (seed 0)
+        ("Stage A: Dex3 DiT source policy", "source", "dex3", DIT, {}),
+        ("Stage B: DiT translator only", "retarget", "revo2", DIT, TDIT),
+        ("Stage C: last layers fine-tuned (seed 0)", "retarget", "revo2", "checkpoints/revo2_dit_dppo_tdit/policy.pt", TDIT),
+    ],
+    "appendix_mlp/stages": [
         ("Stage A: Dex3 source policy", "source", "dex3", SRC, {}),
         ("Stage B: retargeting only (grasp frame)", "retarget", "revo2", SRC,
          {"mode": "chain", "contact_aware": True, "grasp_frame": True}),
@@ -41,8 +48,8 @@ SETS = {
          {"residual": "checkpoints/revo2_gf_ppo_s0", "mode": "chain", "contact_aware": True, "grasp_frame": True}),
     ],
     # side experiment (not the deployed system): the 3-seed ensemble distilled into one network.
-    # Rendered output kept in results/videos/stages_distilled/; the ensemble's in results/videos/stages_ensemble/.
-    "stages_distilled": [
+    # Rendered output kept in results/videos/appendix_mlp/stages_distilled/ and appendix_mlp/stages_ensemble/.
+    "appendix_mlp/stages_distilled": [
         ("Stage A: Dex3 source policy", "source", "dex3", SRC, {}),
         ("Stage B: retargeting only (grasp frame)", "retarget", "revo2", SRC,
          {"mode": "chain", "contact_aware": True, "grasp_frame": True}),
@@ -55,6 +62,7 @@ W, H, EVERY = 480, 360, 2          # 50 Hz control, every 2nd step -> 25 fps rea
 
 def env_setup():
     os.environ.setdefault("MUJOCO_GL", "egl")
+    os.environ.setdefault("DIT_FLOW_STEPS", "5")
     mesa = "/usr/share/glvnd/egl_vendor.d/50_mesa.json"
     if os.path.exists(mesa):
         os.environ.setdefault("__EGL_VENDOR_LIBRARY_FILENAMES", mesa)   # software rendering, no GPU
@@ -75,6 +83,7 @@ def run(args):
     env = HandoverEnv(hand, render_size=(H, W))
     agent = AGENTS[agent_name](hand=hand, ckpt=str(ROOT / ckpt), **kw)
     obs, info = env.reset(seed=seed, options={"config": M["configs"][cfg_name]})
+    agent.seed = seed                     # DiT sources seed their sampling noise per episode
     agent.reset(env)
     import mujoco
     rend = mujoco.Renderer(env.model, H, W)
@@ -121,7 +130,7 @@ def annotate(frame, lines, banner=None, ok=None):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--set", default="before_after", choices=list(SETS))
+    ap.add_argument("--set", default="stages", choices=list(SETS))
     ap.add_argument("--configs", default="C1_nominal,C2_pose_shift,C3_physics_shift,C4_heldout_object,C5_heldout_pose")
     ap.add_argument("--n", type=int, default=1, help="episodes per configuration")
     ap.add_argument("--procs", type=int, default=12)
